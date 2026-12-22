@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.4
+2026-12-22 / v0.5
 
 ## 研究固有の方針
 
@@ -15,16 +15,18 @@
 - **仮定なしの代数側**。[§12](papers/sections/resolution.tex) で七成分の解消 Y∗ と二本の (−1,−1) 曲線を構成。二球状対象の自己射 dg 代数は形式的で、変形の二変数 α, β に対し q=0, p=αβ。商数値格子 D₆ で二本は ε₀±ε₅ となる。幾何的ミラーの存在問題はこの解消への HMS に帰着したが、同値の構成は未解決。
 - **三対象の部分圏の HMS**。全圏の同値を仮定せず、[§13](papers/sections/pair.tex) の二角形から [§14](papers/sections/neck.tex) で閉入力と自己射の出力を順に取り出し、p=cαβ の c≠0 を証明。[§15](papers/sections/pair-center.tex) は冪零根基と Gerstenhaber 括弧まで調べる。[定理16.1](papers/sections/third.tex) では第三の弧を加え、三つの球面の生成する部分圏と [三曲線 L₊, E₂, L₋](papers/sections/axes.tex) 上の次数 −1 の直線束の生成する部分圏を同定した。二方向の三角形のポテンシャルが高次積を消す。主な入力は Ganatra の巡回模型と Davison の単位の厳密化。
 - **中心上の比較**。[定理16.7](papers/sections/detection.tex) は三組の二対象への制限が全ての非正次数の Hochschild コホモロジーで同時に単射であることを示す。系16.8で三対象の中心の被約化は三本の形式軸。被約化前に p↦U, q↦V+W、核は (pq)。三項の複体での q の零ホモトピーの二乗も両側で非零かつ一致する（式 (16.3)）。R 線形 dg 同値の十分条件は未確立。
-- [§17](papers/sections/fricke.tex) は D₄ 型の中心を六係数の二重被覆に絞り、単元を決定。楕円型・D₄ 型・単元階数二以上のリストは二周期化の後も区別できる。二周期化は整数次数付き圏の係数拡大。[§18](papers/sections/period.tex) は二族の局所周期座標を与える。周期は付加データである。
+- **楕円型の全圏での比較**。[定理17.1](papers/sections/cocores.tex) で八つの実余芯が分裂生成し、固有対象に対する数値評価は整数基底。[定理17.4](papers/sections/ovals.tex) により有界な余芯は一般階数・次数が零となる。[§18](papers/sections/bounded.tex) の自己射と積から、[§19](papers/sections/generators.tex) の八本の直線束の代わりに、[式 (20.1)](papers/sections/comparison.tex) の一因子と七直線束で比較する。こちらも全圏を分裂生成する。定理19.2はこの解消の完全圏からの充満忠実な dg 準関手が同値となることを示す。
+- **射と積**。[系20.5](papers/sections/corner.tex) で一般点での Euler 形式をミラーの仮定なしにユニモジュラーな交代形式と同定。[定理20.6](papers/sections/faces.tex) で八行の全ての順序対の射複体が D(R) で個別に一致。[定理20.9–命題20.11](papers/sections/products.tex) でコホモロジー代数の比較を一つの合成の非消滅に帰着。Ganatra–Pardon–Shende、Lazarev の幾何的交点による関係、Pomerleano §4.4 の短い弦の議論と中心上での有限性・双対性を使う。全圏の同値を与える高次積の比較は未完。
+- [§21](papers/sections/fricke.tex) は D₄ 型の中心を六係数の二重被覆に絞り、単元を決定。楕円型・D₄ 型・単元階数二以上のリストは二周期化の後も区別できる。二周期化は整数次数付き圏の係数拡大。[§22](papers/sections/period.tex) は二族の局所周期座標を与える。周期は付加データである。
 - [§3](papers/sections/proper.tex) の固有非零次数写像の不等式と等号剛性、[§4](papers/sections/center.tex) の二周期化により、面非退化な二次元多角形で固有ホモトピー型と圏の分類が一致する。[§5](papers/sections/nccr.tex) は台形の全 wrapped HMS の必要十分条件を証明。所要の切断族の存在は未証明。
 - Floer 理論は Chan–Pomerleano–Ueda、Ganatra–Pomerleano、Pomerleano、Ganatra と Zhao の巡回理論、Bosshard のコボルディズム定理などに依存する。参照箇所は主稿と [文献](papers/references.bib) を参照。全て未査読。新規性の確定と形式検証は未実施。
 
 ### 次の課題と到達基準
 
-1. 楕円型で全 wrapped HMS を目指す。三対象の閉包では pq が消えるので、一般点まで届く非固有対象が必要である。[ノート](01_research_notes.md) の三つの球面からの射を使い、候補となる余芯と解消上の直線束の比較から始める。全圏では生成と射複体上の同値をともに要求する。
+1. 楕円型で全 wrapped HMS を目指す。[ノート](01_research_notes.md) の半回転と角の弦から、[式 (20.2)](papers/sections/products.tex) の $u_{X'}t$ が非零となることを示す。二項積を揃えた後、七直線束の次数零代数の双対を使い、高次積をまず二頂点、次いで全生成系で比較する。目標は生成元の自己射 dg 代数の擬同型であり、コホモロジー代数の一致だけでは不十分。
    - 並行して、三対象に対する R 線形構造の高次の比較を進める。定理16.7から、負次数の Hochschild 類に入る障害は三つの二対象で同時に検査できる。各対の比較で使うホモトピーの選択を揃える必要がある。
-   - 独立検証では [§14](papers/sections/neck.tex) の有限長の評価と二種類の退化の貼り合わせを最優先とし、[補題9.2](papers/sections/numerical.tex) の負の巡回理論と局所化、余芯による分裂、[§10](papers/sections/generic.tex) の巻き数と括弧の比較も確認する。
-2. D₄ の式 (17.1) の係数を決める。まず平方完成後の重み差一の二項を調べ、中央ファイバーで現れる曲線と特異点の型を決定する。随伴次数だけでは積の低次項は決まらない。
+   - 独立検証では [補題20.8](papers/sections/faces.tex) の角での正の移動、Pomerleano の第一頁の生成と [命題20.11](papers/sections/products.tex) の有限傾きの比較を優先する。[§14](papers/sections/neck.tex) の有限長の評価と二種類の退化の貼り合わせを最優先とし、[補題9.2](papers/sections/numerical.tex) の負の巡回理論と局所化、余芯による分裂、[§10](papers/sections/generic.tex) の巻き数と括弧の比較も確認する。
+2. D₄ の式 (21.1) の係数を決める。まず平方完成後の重み差一の二項を調べ、中央ファイバーで現れる曲線と特異点の型を決定する。随伴次数だけでは積の低次項は決まらない。
 3. 台形では系5.6を使い、一つのコンパクト対象による試験と射の次数集中を先に示す。全圏の同値には定理5.1の上限達成が必要。中心の同定だけでは足りない。
 4. 固有写像・圏の分類と楕円型のモノドロミーは独立に読める。証明の精査後、査読用には論理的なまとまりで分割を検討する。輪型全体、とくに非アフィンな直線除去例の wrapped 圏は未着手。
 

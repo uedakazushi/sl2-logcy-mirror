@@ -164,6 +164,82 @@ def three_spheres_check():
             turns=any(steps[j-1]==steps[j] for j in range(n))
             assert turns==(len(set(vertices))==3)
 
+
+def generators_check():
+    # Morse indices, signs of all the diagonal quadratic coefficients.
+    for alpha in combinations(range(1,10),4):
+        counts=[0]*4
+        for i,a in enumerate(alpha):
+            counts[sum(k>a for k in alpha)]+=2
+            for j,b in enumerate(alpha):
+                if j<=i:
+                    continue
+                r2=2+F(3*a,b-a)
+                assert a-(b-a)*r2==-2*b
+                assert r2>1 and 3*(1-r2)/(1+r2)**2<0
+                coeff=[v for c in alpha if c not in (a,b)
+                       for v in (F(c-a,b),F(b-c,b))]
+                assert 0 not in coeff
+                counts[1+sum(v<0 for v in coeff)]+=4
+        assert counts==[2,6,10,14]
+    disks={'A+','1++','1+-','1-+','2-+','2--','3-+','3--'}
+    for i,s,t in [(1,'+','+'),(1,'+','-'),(1,'-','+'),(2,'-','+'),(2,'-','-')]:
+        ends={str(i)+s+k for k in '+-'}|{str(i+1)+k+t for k in '+-'}
+        assert len(ends-disks)==1
+        disks.update(ends)
+    assert len(disks)==13
+    # Rows are multidegrees on C0, F1, E1, F2, E2, L+, L-.
+    O,T,H,P,E,S1,S2=tuple(tuple(int(i==j) for i in range(7)) for j in range(7))
+    def add(*rows):
+        return tuple(map(sum,zip(*rows)))
+    def neg(row):
+        return tuple(-x for x in row)
+    def sub(x,y):
+        return add(x,neg(y))
+    D=[(i,*v) for i,v in enumerate((
+        (-2,0,1,0,0,0,0),(0,-2,1,0,0,0,0),(1,1,-2,1,0,0,0),
+        (0,0,1,-2,1,0,0)))]
+    U,V,W,X,Y,Z1,Z2=lines=[(0,)*7,add(H,neg(T),neg(O)),sub(P,H),
+        sub(P,O),sub(P,T),add(P,neg(O),neg(S1)),add(P,neg(O),neg(S2))]
+    assert add(V,D[2][1:])==W
+    assert add(X,Y)==add(W,P,V)
+    mult=(1,1,2,2,2,1,1)
+    assert [sum(x*y for x,y in zip(row,mult)) for row in lines]==[0,0,0,1,1,0,0]
+    assert [row[3] for row in lines]==[0,0,1,1,1,1,1]
+    assert [row[4:] for row in lines]==[(0,0,0)]*5+[(0,-1,0),(0,0,-1)]
+    # The extra class O_D3[-1] contributes c1 = -D3.
+    matrix=[[F(x) for x in row] for row in
+            [(1,)+row for row in lines]+[(0,)+neg(D[3][1:])]]
+    det=1
+    for i in range(8):
+        j=next(k for k in range(i,8) if matrix[k][i])
+        matrix[i],matrix[j]=matrix[j],matrix[i]
+        pivot=matrix[i][i]
+        det*=pivot if i==j else -pivot
+        for k in range(i+1,8):
+            ratio=matrix[k][i]/pivot
+            matrix[k]=[x-ratio*y for x,y in zip(matrix[k],matrix[i])]
+    assert abs(det)==1
+    def reflect(a,b,indices,target,sign=1):
+        v=sub(a,b)
+        for i in indices:
+            axis,*d=D[i]
+            assert v[axis]==sign
+            v=add(v,d if sign==1 else neg(d))
+        assert v==target
+    reflect(U,V,[1],sub(O,T))
+    reflect(U,W,[2,1],sub(O,T))
+    for Z,S in [(Z1,S1),(Z2,S2)]:
+        reflect(Z,U,[0,2,1],sub(T,S),-1)
+        reflect(Z,V,[2,0],sub(O,S),-1)
+        reflect(Z,W,[0],sub(O,S),-1)
+        assert sub(Z,X)==neg(S) and sub(Z,Y)==add(T,neg(O),neg(S))
+    assert sub(Z1,Z2)==sub(S2,S1) and sub(X,Y)==sub(T,O)
+    for a,b,steps,target in [(U,X,[0,2,1],T),(U,Y,[1,2,0],O),
+                              (V,X,[2,0],O),(V,Y,[2,1],T),
+                              (W,X,[0],O),(W,Y,[1],T)]:
+        reflect(a,b,steps,neg(target))
+
 def fricke_check():
     terms={(i,j,k) for i,j,k in product(range(7),repeat=3) if i+j+k<=6 and j-2*i-k==-4}
     top={v for v in terms if sum(v)==6}
@@ -183,5 +259,6 @@ if __name__=="__main__":
     elliptic_check()
     model_check()
     three_spheres_check()
+    generators_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, D4 weights")
