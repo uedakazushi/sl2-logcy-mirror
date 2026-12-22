@@ -1,7 +1,7 @@
 """Exact checks for selected identities for SL2 log CY mirrors. Python >=3.9."""
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import gcd, prod
+from math import factorial, gcd, prod
 
 def polygon_check(vertices):
     normals = []
@@ -115,6 +115,55 @@ def model_check():
         assert eq1(x,x*a,x*b,q)==x*x*eq2(x,a,b,q)
         assert eq2(x,a,a*b,a*q)==a*a*(b*b-x-(1-x*a)**2*q*q)
         assert eq2(x,q*a,q*b,q)==q*q*(b*b-x*a*a-(1-x*q*a)**2)
+
+def compactification_check():
+    # Exact samples on the torus and its inverse, including q = 0.
+    nz = [F(j) for j in (-3,-2,-1,1,2,3)]
+    saw_zero = False
+    for p,u,v in product(nz+[F(1,2)],nz,nz):
+        if u==1:
+            continue
+        q=(v+1/(p*u*(1-u)*v))/2
+        saw_zero |= (q==0)
+        x=p*(1-1/u)
+        y=-p*x*(v-q)
+        assert y*y==x*(x-p)**2+(p*q*x)**2
+        assert (p/(p-x),q-y/(p*x))==(u,v)
+        # Jacobian times the two residue denominators, without dividing by y.
+        assert -(v-q)/v*p/u**2 * p*u*(1-u)*v == -y
+        d=1/(1-u)
+        A,B,C=(1-d)*(2*q-v),-(1-d)*v,p/(1-d)
+        assert d*d==A*B*C and C==x
+        assert (C*(1-d),(A-B)/(2*(1-d)))==(p,q)
+    assert saw_zero
+    # Central chart, including the three axes, and all cyclic permutations.
+    for r,s,w in product(range(-2,3),repeat=3):
+        A,B,C,d=s*w,r*w,r*s,r*s*w
+        assert (B*C,A*C,A*B)==(r*d,s*d,w*d)
+        assert A*B*C==d*d
+        if r:
+            T=F(1,r)
+            assert (T*C*B,T*T*C*B)==(d,A)
+    # The two charts over finite z of the common blow-up of the flop.
+    for a,b,z in product(range(-2,3),repeat=3):
+        R=a*b
+        A,B,C,d=z*b,b,a*a*z*b*b,a*z*b*b
+        assert (R*R*z,R*z*B,z*B)==(C,d,A)
+        assert d*d==A*B*C
+    # Independent Laurent expansion of the sum of the two potentials.
+    P={(1,0,0):1,(0,1,0):1,(-1,-1,1):1,(-1,-1,0):2,(-1,-1,-1):1}
+    origin=(0,0,0)
+    power={origin:1}
+    for k in range(19):
+        m=k//3
+        expected=0 if k%3 else factorial(k)*factorial(2*m)//factorial(m)**5
+        assert power.get(origin,0)==expected
+        nxt={}
+        for i,c in power.items():
+            for j,e in P.items():
+                h=tuple(x+y for x,y in zip(i,j))
+                nxt[h]=nxt.get(h,0)+c*e
+        power=nxt
 
 def three_spheres_check():
     # Angles and phase lifts in units of pi, with the middle arc shifted by one.
@@ -417,10 +466,11 @@ if __name__=="__main__":
     polygon_check([(0,0),(2,0),(0,2)])
     elliptic_check()
     model_check()
+    compactification_check()
     three_spheres_check()
     generators_check()
     marked_check()
     node_check()
     mckay_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")

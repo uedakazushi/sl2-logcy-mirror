@@ -1,110 +1,95 @@
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
-\usepackage[margin=24mm]{geometry}
-\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\setlength{\emergencystretch}{2em}
-\numberwithin{equation}{section}
-\newtheorem{theorem}{定理}[section]
-\newtheorem{proposition}[theorem]{命題}
-\newtheorem{lemma}[theorem]{補題}
-\newtheorem{corollary}[theorem]{系}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{定義}
-\newtheorem{example}[theorem]{例}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{注意}
-\renewcommand{\proofname}{証明}
-\newcommand{\C}{\mathbb C}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\A}{\mathbb A}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Gm}{\mathbb G_m}
-\newcommand{\R}{\mathbb R}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\SH}{\operatorname{SH}}
-\newcommand{\HH}{\operatorname{HH}}
-\newcommand{\cW}{\mathcal W}
-\title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分のミラー対称性\\楕円型の wrapped HMS と固有写像の剛性}
-\author{}
-\date{2026年12月22日\quad v0.9（研究草稿）}
+\input{sections/preamble}
+\theoremstyle{plain}
+\newtheorem*{mainmirror}{定理 A}
+\newtheorem*{mainmarked}{定理 B}
+\title{三次元二次曲面の楕円型境界補空間の\\ホモロジー的ミラー対称性}
 \begin{document}
 \maketitle
 \begin{abstract}
-三次元アフィン二次曲面の log Calabi--Yau 開部分について、wrapped 深谷圏を
-単独で見たときと、族として移送したときに残る情報を調べる。
-トーラス上の円錐曲線束では、非零次数の固有写像に対して基本群の像の指数を
-含む面積不等式を証明し、等号なら局所系を係数とする交叉形式から向き付きの
-Newton 多角形を復元する。固有ホモトピー型と二周期化した圏の分類が一致する。
-台形については全圏のミラー同値を、射の次数が揃う切断の個数で特徴付ける。
-一方、無限遠の交線が楕円曲線となる二次切断の補空間では、実三球面の
-整数モノドロミーと七つの変形パラメータの標識付き周期を決定する。
-この族で wrapped 深谷圏の完全包と、中心 $\C[p,q]$ 上の三次曲線
-$y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の
-完全複体の圏との整数次数付き同値を示す。証明では五つの余芯の高次積から
-四点付き種数一曲線を復元し、固有対象の数値格子で余分な可約ファイバーを排除する。
-この曲線族の特異直線と、部分解消上の一つの節点で、
-制限米田加群と dg 商から順に生成元の自己射代数を復元する。
-この同値で十四個の実余芯の像を決定する。通常の積が全て一致しても、生成元の
-指定が同値に延びない例がある。符号反転した余芯の間の射の錐が
-相対球状捻りの二乗を検出し、生成元の選び直しを決める。
-さらに、三本の弧から作った三球面は、同じ同値で中央ファイバーの一点で交わる
-三本の射影直線上の次数 $-1$ の直線束に移る。三対象上での中心の作用と
-零ホモトピーから定まる二次不変量も計算する。
-五つの余芯の右直交圏を Klein 四元群の導来 McKay 対応で記述し、
-その原点台の部分がちょうど三球面の生成する圏であることを示す。
+滑らかな三次元射影二次曲面から、滑らかな超平面切断と、それに横断する
+滑らかな二次切断を除く。補空間の wrapped 深谷圏の完全包を、二変数
+$p,q$ 上の平面三次曲線 $y^2=x(x-p)^2+(pqx)^2$ のクレパント解消上の
+完全複体の圏と同定する。解消は階数二の Hori--Vafa 模型を
+二つの射影直線でコンパクト化し、被約特異集合を吹いても得られる。
+同値の構成では五つの余芯から四点付き種数一曲線を復元し、二つの特異な模型上で
+制限米田加群と dg 商を用いて生成元を追加する。
+通常の積が全て一致しても高次積を保てない対応を示し、
+相対球状捻りの二乗により十四余芯の像を決定する。
+さらに三つの実球面が生成する部分圏を、ミラーの一つの収縮と対応させる。
 \end{abstract}
-\tableofcontents
 
 \section{Introduction}
-$G=\mathrm{SL}_2(\C)\simeq\{\sum_{i=1}^4 x_i^2=1\}$ の開部分で、滑らかな射影コンパクト化に
-被約単純正規交叉の反標準境界を持つものを考える。代数的な同型類の分類
-\cite{sl} では連続パラメータが現れる。同じ対の滑らかな変形であれば、
-標準的な完全シンプレクティック構造を使った wrapped 深谷圏は変化しない。
-この圏に何が残るか。多角形のような離散データの復元と、係数を動かして戻す
-自己同値の検出という二つの観点から調べる。
+$\mathrm{SL}_2(\C)$ をアファイン二次曲面 $G=\{\sum_{i=1}^4 x_i^2=1\}$ と書く。
+その射影閉包を $Q\subset\PP^4$、無限遠を $H$ とする。
+$Q$ の滑らかな二次切断 $S$ が $H$ と横断するとき、
+$H+S$ は反標準で、交線 $E=H\cap S$ は楕円曲線である。
+本稿の対象は
+\[
+ X=Q\setminus(H\cup S)=G\setminus\{f=0\}
+\]
+の wrapped 深谷圏である。ここで $f$ は $S$ のアファイン方程式である。
+標準のアファイン Liouville 完備化を用い、係数を $\C$、背景類を零とし、
+$G$ の留数形式を $f$ で割って整数次数を入れる。
+係数の変形でこの次数付き圏は変化しないが、閉路を一周する移送が
+自己同値を与える。その作用と余芯の相互射から、ミラーの方程式と
+特異ファイバー上の対象の両方を決定する。
 
 \subsection{主結果}
-第一の対象は $(\C^*)^2$ 上の $uv=F(x,y)$ であり、全ての面で非退化性を仮定する。
-$P,Q$ を二次元の Newton 多角形とする。定理\ref{th:proper}は、
-対応する三次元多様体の間の非零次数 $k$ の固有連続写像が基本群に
-$A$ を誘導するとき
-\[
- \operatorname{Area}(P)\ge|\det A|\operatorname{Area}(Q),\qquad
- \text{等号なら}\quad P\equiv\operatorname{sgn}(k)A^t Q
-\]
-を与える。$\equiv$ は格子平行移動を許す。通常のホモトピー型には面積しか残らない。
-固有写像の下ではコンパクト台コホモロジーの交叉数が次数倍される。
-指標を動かすと、交叉形式の根基が平行な二辺の長さの和を、
-符号数の跳びが差を記録する。ここに Floer 理論は要らない。
+$\mathcal C=\operatorname{Perf}\cW(X)$ を冪等完備な完全包とする。
+次数零の中心は $R=\HH^0(\mathcal C)\simeq\SH^0(X)=\C[p,q]$ である。
+$p,q$ は $H,S$ の法円の初項を持ち、$f$ の巻き数は順に $-2,1$ である。
+以下それぞれの非零定数倍を許す。
 
-他方、定理\ref{th:equiv}では同じ多角形を二周期化した圏から読み戻す。
-台形 $Q_{a,1}$ について、ミラー候補は重み $(1,a,-1,-a)$ の商スタックの開部分である。
-定理\ref{th:nccr}により全圏の同値に必要十分なのは、全ての相互射が次数零に
-集中する互いに非同型なホモロジー的切断が $a+1$ 個存在することである。
-その個数が上限でもある。存在は本稿で一般には証明していない。
-
-第二の対象は $G$ から二次式の零点を除き、無限遠の交線が楕円曲線となる族である。
-この場合の中心は単なる多項式環 $\C[p,q]$ である。
-それにもかかわらず、滑らかな準射影ミラーを仮定すると、その一般ファイバーは
+\begin{mainmirror}[定理\ref{th:elliptic-hms}、系\ref{cor:full-linear}]
+$\A^2_{p,q}$ 上の平面三次曲線族
 \[
- y^2=x(x-p)^2+(pqx)^2
+              y^2=x(x-p)^2+(pqx)^2
 \]
-に決まる（定理\ref{th:unique-model}）。ここで $p,q$ は法円の巻き数に関して
-斉次な生成元であり、定数倍を許す。定理\ref{th:resolution}では中央ファイバーが
-七本の曲線からなる滑らかな解消 $Y_*$ を作る。幾何的ミラーが存在すれば
-必ず $\operatorname{Perf}(Y_*)$ との同値がある（系\ref{cor:only-category}）。
-本稿の楕円型の主結果は、存在を仮定せずにこの同値を構成することである。
-すなわち $S$ と $S\cap H$ がともに滑らかなとき、定理\ref{th:elliptic-hms}で
+の射影閉包に対し、定理\ref{th:resolution}の射影的クレパント解消を $Y_*$ とする。
+底全体で整数次数付き $R$ 線形 dg 森田同値
 \[
-       \mathcal C=\operatorname{Perf}\cW(G\setminus S^\circ)
-           \simeq\operatorname{Perf}(Y_*)
+           \mathcal C \simeq \operatorname{Perf}(Y_*)
 \]
-を得る。係数は $\C$、次数は $\Omega/f$ による整数次数である。
-証明の途中では定理\ref{th:open-mirror}により $p\ne0$ での同値を、
-五つの実余芯の像を指定して構成する。
+が存在する。実基点 \eqref{eq:real-sphere} では生成する八余芯の像を
+式\eqref{eq:actual-disks}の一つの因子上の層と七本の直線束に指定できる。
+\end{mainmirror}
 
-この制約が現れる過程を説明する。定理\ref{th:elliptic-spheres}では
+\begin{mainmarked}[定理\ref{th:bidegree}、系\ref{cor:marked-spheres}、定理\ref{th:five-orthogonal}]
+$pu(1-u)v(2q-v)=1$ の $\PP^1_u\times\PP^1_v\times\A^2_{p,q}$ での
+閉包を $\mathfrak B$ とする。$Y_*$ は $\mathfrak B$ の被約特異集合のブローアップである。
+$(u,v,p,q)=(\infty,0,0,0)$ の上の三本の曲線は一点で交わる。
+定理 A の同値で、三本の弧から作る三球面はこれらの曲線上の
+次数 $-1$ の直線束に移る。三球面が生成する完全部分圏は、指定した五余芯の
+右直交圏で $p,q$ がともに冪零に作用する対象全体に等しい。
+\end{mainmarked}
+
+三本の曲線にはコンパクト化の解消の選択という意味もある。
+特異集合の三軸のうちどれを先に吹くかに応じて、一本をフロップした
+三通りの模型が得られる。系\ref{cor:hv-null}では
+Addington--Donovan--Meachan \cite[Theorem A]{adm} の公式を用い、
+このフロップの往復と三球面の逆球状捻りを一対一に対応させる。
+また五余芯の右直交圏は三軸への収縮の導来直像の核である。
+
+\subsection{ミラーの予測と同値の構成}
+Hori--Vafa \cite[(7.83)--(7.85)]{hori-vafa} の完全交叉の模型では、
+$\PP^4$ の五変数の積を定数に固定し、二次曲面のために二変数の和を固定する。
+残る三変数を境界の次数 $1,2$ に従って分けると、
+Doran--Kostiuk--You \cite[§5.1, pp.~19--20]{dky} の階数二の模型 $h_1$ を得る。
+実際、同所で $Y=\PP^4,\ s=0$、二つの次数を $2,2$ とし、残す一項を $p$ とする。
+積を $1$ に規格化し、最初の二変数の符号を必要に応じ同時に替えると、
+五変数は $u,1-u,p,v,2q-v$、二つのポテンシャルは $p,2q$ となる。
+Lee \cite[§3.1(B), Example 3.8 の直前]{lee-hybrid} の射影空間の構成でも
+次数を $(2,1,2)$ とし、最初の成分を $1$ に固定すると、解消前の
+$\mathfrak B$ が得られる。従って開模型とコンパクト化は既知の構成の特殊例である。
+本稿では解消の選択を明示し、補空間の全 wrapped 圏とこの解消上の圏を比較する。
+和 $p+2q$ の周期との整合性は\ref{sec:bidegree}項で確認する。
+
+\paragraph{方程式を強制する条件}
+滑らかな準射影ミラーの存在を仮定すると、その一般ファイバーは定理 A の
+楕円曲線に限られ、圏も決まる（定理\ref{th:unique-model}、系\ref{cor:only-category}）。
+定理\ref{th:elliptic-spheres}では
 実球面の周期を不完全楕円積分で表す。さらに二つの境界の貼り合わせにより
 中間ホモロジーを階数二の格子 $A_\Z$ と商 $D_6$ で記述する。
 定理\ref{th:full-integral}で移送の像は
@@ -123,30 +108,8 @@ $D_5$ の重み格子の中で指数二の群が指数四の群に入ること�
 その自己射 dg 代数の形式性と、二つの相互一次変形の積として中心座標が現れる
 平坦族も得られる（定理\ref{th:formal}、命題\ref{prop:deform}）。
 
-定理\ref{th:pair}は二つの球状対象を同時に実現する部分圏のミラー同値である。
-アファイン二次曲面を一座標に射影し、補助的な二次式の二つの零点を囲む
-二本の弧を使う。両端の交点次数は二と一で、巻き数の差の絶対値が二である。
-この差が全ての高次積を消し、上の代数側の計算と一致する。
-この議論は幾何的ミラーの存在を仮定しない。
-形式変形上の中心指標の比較は一つの係数の非消滅に帰着する（命題\ref{prop:one-coefficient}）。
-命題\ref{prop:bigon}でこれに関係する正則二角形を分類し、
-定理\ref{th:nonzero}で非消滅を示す。定理\ref{th:pair-center}では
-二対象の Hochschild 中心の冪零根基も計算し、全圏からこの中心への
-二つの準同型を一致させる。さらに定理\ref{th:three}で、
-二つの零点を分ける第三の弧を入れ、この同値を三対象に拡張する。
-対応する三本の曲線は $L_+,E_2,L_-$ である。三対象の極小模型は、
-二方向の三角形の和をポテンシャルとする箙で与えられる。
-外側の二対象では $p$、内側の二組では $q$ がそれぞれ一次変形の積となる。
-外側で零となる $q$ の零ホモトピーの二乗を、内側の二つの係数の積として
-検出するのが \eqref{eq:square-factor} である。
-さらに定理\ref{th:detect}は三対象の Hochschild 中心が三組への制限で検出できることを示す。
-従って同値は三対象全体で中心写像を保ち、その核は $(pq)$ となる。
-部分圏の中心の被約化は三本の形式的な軸の和であり、$p$ 軸の上には一本、
-$q$ 軸の上には二本がある（系\ref{cor:axes-support}）。
-この計算と独立に、系\ref{cor:marked-spheres}で全圏の同値を制限することにより
-三対象上の $R$ 線形 dg 同値も得る。
-
-全圏を扱うには、三つの球面だけでは見えない一般ファイバーを捉える必要がある。
+\paragraph{余芯と通常の積}
+定理 A の証明では幾何的ミラーの存在を仮定しない。
 定理\ref{th:eight-disks}で十四個の実余芯から八個を選び、生成性を示す。
 このうち一つは無限遠に達しない。その自己射は
 $\C[q,\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=2$ であり、
@@ -155,7 +118,6 @@ $\C[q,\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=2$ であり、
 その交点で二つの法方向を巻き付けると、自由階数一の射加群が現れる
 （定理\ref{th:corner}）。系\ref{cor:generic-euler}はミラーを仮定せず、
 全圏の射の交代階数がこれらの円の交叉形式に一致することを示す。
-
 一方、定理\ref{th:bundles}は $Y_*$ 上で七成分への次数と階数に双対な
 八本の直線束を与える。これを用いて、全 HMS には
 $\operatorname{Perf}(Y_*)$ からの充満忠実な関手を構成すれば十分であることを示す
@@ -175,6 +137,7 @@ $\operatorname{Perf}(Y_*)$ からの充満忠実な関手を構成すれば十�
 通常の積が全て一致する（定理\ref{th:graded-eight}）。
 しかし解消側の生成系の自己射代数は既に二頂点で非形式的である。
 
+\paragraph{高次積と生成元の指定}
 そこで五対象 \eqref{eq:five} を選び、四つの錐を取る。
 Lekili--Polishchuk \cite[Theorems 1.4.2, 2.2.8]{lp} は構造層と四つの点層の
 なす代数の極小 $A_\infty$ 構造を、退化も許した四点付き種数一曲線と微分で分類した。
@@ -221,6 +184,7 @@ Drinfeld \cite[§1.3]{drinfeld} の商の射複体の公式から、
 もう一つの有界な余芯の像を判別するには、節点への直像を揃えた後に
 解消上で射を一つ持ち上げる必要がある。
 
+\subsection{部分圏、中心と周期}
 この対応には部分圏を内在的に認識する応用がある。
 定理\ref{th:five-orthogonal}では、式\eqref{eq:actual-disks}から三球面と交わらない
 五本を選び、その右直交圏を決定する。四点付き曲線の復元に使った五本とは異なる。
@@ -228,6 +192,29 @@ Drinfeld \cite[§1.3]{drinfeld} の商の射複体の公式から、
 右直交圏全体には、原点の外でも二本の座標軸に沿って単純対象が残る。
 系\ref{cor:mckay-heart}の心で五段の表現を取ると、三組の二対象上での
 中心指標の非消滅について、第\ref{sec:neck}節と独立な証明が得られる。
+以下の部分圏の直接計算は、全圏の同値を経由せずに中心の作用を調べる。
+定理\ref{th:pair}は二つの球状対象を同時に実現する部分圏のミラー同値である。
+アファイン二次曲面を一座標に射影し、補助的な二次式の二つの零点を囲む
+二本の弧を使う。両端の交点次数は二と一で、巻き数の差の絶対値が二である。
+この差が全ての高次積を消し、上の代数側の計算と一致する。
+この議論は幾何的ミラーの存在を仮定しない。
+形式変形上の中心指標の比較は一つの係数の非消滅に帰着する（命題\ref{prop:one-coefficient}）。
+命題\ref{prop:bigon}でこれに関係する正則二角形を分類し、
+定理\ref{th:nonzero}で非消滅を示す。定理\ref{th:pair-center}では
+二対象の Hochschild 中心の冪零根基も計算し、全圏からこの中心への
+二つの準同型を一致させる。さらに定理\ref{th:three}で、
+二つの零点を分ける第三の弧を入れ、この同値を三対象に拡張する。
+対応する三本の曲線は $L_+,E_2,L_-$ である。三対象の極小模型は、
+二方向の三角形の和をポテンシャルとする箙で与えられる。
+外側の二対象では $p$、内側の二組では $q$ がそれぞれ一次変形の積となる。
+外側で零となる $q$ の零ホモトピーの二乗を、内側の二つの係数の積として
+検出するのが \eqref{eq:square-factor} である。
+さらに定理\ref{th:detect}は三対象の Hochschild 中心が三組への制限で検出できることを示す。
+従って同値は三対象全体で中心写像を保ち、その核は $(pq)$ となる。
+部分圏の中心の被約化は三本の形式的な軸の和であり、$p$ 軸の上には一本、
+$q$ 軸の上には二本がある（系\ref{cor:axes-support}）。
+この計算と独立に、系\ref{cor:marked-spheres}で全圏の同値を制限することにより
+三対象上の $R$ 線形 dg 同値も得る。
 
 無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
 定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
@@ -235,26 +222,15 @@ Drinfeld \cite[§1.3]{drinfeld} の商の射複体の公式から、
 定理\ref{th:period}は、楕円型と $D_4$ 型で圏の同値類から消えた変形パラメータが
 標識付きの周期に残ることを示す。
 
-\subsection{先行研究と範囲}
-Chan--Pomerleano--Ueda \cite[Theorems 1.2--1.6]{cpu} は多角形の一般係数で
-閉開写像と零切断の自己射を計算した。研究稿 \cite[第7,9節]{ak} は単体型と
-三次元の面非退化な場合の整数次数付き圏から格子図形を復元する。
-本稿ではこの結果を再掲して用い、固有写像と二周期化に範囲を広げる。
-Varolg\"une\c{s} \cite[Theorem 1.1]{var} の変形定理の仮定を各族で確認する。
+\subsection{関連する結果と証明の依存関係}
+アファイン log Calabi--Yau 曲面では
+Varolg\"une\c{s} \cite{var} が次数付きの完全シンプレクティック模型を用いて
+ミラーを構成している。本稿で扱う三次元の族では、対の移送を
+補題\ref{lem:transport}で直接構成し、通常のホモロジーへの作用も追跡する。
 Ganatra--Pomerleano \cite{gp} のスペクトル系列と
 Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の有限性、次数零の計算、
 滑らかな Calabi--Yau 圏としての構造を使う。後者の Example 5.1 で扱う
 圏論的クレパント解消と、指定した幾何的ミラーとの同値を区別する。
-Fang--Sun--Zhou \cite[Theorem 1.2]{fsz} はトーリック Fano 軌道体の標準束と
-Givental ポテンシャルの場合に、RSTZ 骨格の Weinstein 近傍とマイクロ局所層の圏を扱う。
-本稿の台形には内部格子点がなく、同定すべき対象はアファイン完備化の全圏である。
-
-台形の代数側について、Iyama--Wemyss \cite[Theorem 1.12]{iw} は
-完備局所 $cA_n$ で因子の旗により modifying generator を分類し、
-Tomonaga \cite[Theorem 0.1]{tom} は類群の階数一のトーリックな場合に
-非可換クレパント解消の因子類の集合を記述した。本稿では高さの単項式から
-一を引いた元を可逆にした環で直接議論し、圏の対象の個数と次数から
-合成と生成性までを導く。既知の代数そのものの構成を新規な結果とはしない。
 三次元の自己同値の比較として Keating--Smith \cite[Theorems 1.1, 1.3]{ks} は
 conifold の平滑化に関してコンパクト台の写像類と球状対象を調べている。
 本稿の楕円型での移送は無限遠にも作用し得る。一般の HMS をその検出の前提にしない。
@@ -303,10 +279,18 @@ Davison の単位の厳密化 \cite[Proposition 4.8]{davison} を使う。
 
 \cite{sl} の未査読の分類結果は対象の選択と網羅性、代数的モジュライの説明に使う。
 以下の個別の方程式に対する証明には分類の完成を仮定しない。
+
+\paragraph{定理 A を読む順序}
+第\ref{sec:geometry}--\ref{sec:numerical}節で移送と数値格子を、
+第\ref{sec:resolution}節で解消を準備する。
+第\ref{sec:cocores}--\ref{sec:comparison}節で生成と二項積を比較し、
+第\ref{sec:marked}節で五対象の高次積を復元する。第\ref{sec:seven}節で
+七対象、次いで全圏へ同値を延ばす。第\ref{sec:neck}節の二角形と
+閉開写像の比較はこの同値にも、そこから導く三球面の像の決定にも必要ない。
+
+\setcounter{tocdepth}{1}
+\tableofcontents
 \input{sections/geometry}
-\input{sections/proper}
-\input{sections/center}
-\input{sections/nccr}
 \input{sections/elliptic}
 \input{sections/hidden}
 \input{sections/lattice}
@@ -314,6 +298,7 @@ Davison の単位の厳密化 \cite[Proposition 4.8]{davison} を使う。
 \input{sections/generic}
 \input{sections/models}
 \input{sections/resolution}
+\input{sections/bidegree}
 \input{sections/pair}
 \input{sections/neck}
 \input{sections/pair-center}

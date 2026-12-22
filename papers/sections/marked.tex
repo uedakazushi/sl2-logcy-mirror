@@ -1,5 +1,6 @@
 % !TeX root = ../sl2-logcy-mirror.tex
-\subsection{四つの錐と中心の主開集合上のミラー}\label{sec:marked}
+\section{四点付き曲線による高次積の復元}\label{sec:marked}
+\subsection{四つの錐と中心の主開集合上のミラー}
 
 $R^\circ=R[p^{-1}]$、$B^\circ=\operatorname{Spec}R^\circ$ とし、
 $\mathcal C^\circ$ は中心を $p$ で局所化して冪等完備化した圏とする。
@@ -107,7 +108,7 @@ $\C(p,q)$ 上の自己同型がある。
 \end{lemma}
 \begin{proof}
 \paragraph{滑らかさ}
-補題\ref{lem:nccr-open}の証明の対角加群の局所化により
+補題\ref{lem:shared-localization}により
 $\mathcal C^\circ$ は $\C$ 上滑らかである。
 従って $D_A^\circ$ の各閉点の剰余体は完全複体である。
 実際、完全生成元から剰余体への射複体は $\C$ 上有限であるから、
@@ -173,7 +174,7 @@ $D_A$ の一般ファイバーの $j$ は非定数である。
 $\SH^*$ の階数公式と $\SH^1$ の斉次自由基底についての結論が成り立つ。
 \end{corollary}
 \begin{proof}
-補題\ref{lem:nccr-open}の証明から
+補題\ref{lem:shared-localization}から
 $\SH^*(X)[p^{-1}]=\HH^*(\operatorname{Perf}(D_A^\circ))$ である。
 従って定理\ref{th:generic-rank}の証明で、階数を計算する部分には
 滑らかな準射影多様体 $D_A^\circ$ を使える。

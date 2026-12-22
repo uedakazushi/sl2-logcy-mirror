@@ -1,0 +1,78 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{sections/preamble}
+\title{トーラス上の円錐曲線束の固有写像と\\二周期化した wrapped 深谷圏}
+\begin{document}
+\maketitle
+\begin{abstract}
+二次元トーラス上で $uv=F(x,y)$ と書ける滑らかなアファイン三次元多様体を考える。
+$F$ の Newton 多角形は二次元とし、全ての面で非退化性を仮定する。
+非零次数の固有写像に対して基本群の像の指数を
+含む面積不等式を証明し、等号なら局所系を係数とする交叉形式から向き付きの
+Newton 多角形を復元する。固有ホモトピー型と二周期化した圏の分類が一致する。
+台形については全圏のミラー同値を、射の次数が揃う切断の個数で特徴付ける。
+\end{abstract}
+
+\section{Introduction}
+二つの Laurent 多項式 $F,G$ が定める円錐曲線束
+\[
+ W_F=\{uv=F(x,y)\}\subset\A^2\times(\C^*)^2,\qquad W_G=\{uv=G(x,y)\}
+\]
+の通常のホモトピー型は Newton 多角形の面積が等しければ一致する。
+例えば $1+x^2+y$ と $1+x+y+2xy$ では三角形と正方形が同じ型を与える。
+ところがこの二つの間には、どちら向きにも非零次数の固有連続写像はない。
+無限遠で固有性を課すことで、失われていた辺の向きと長さを読み取れるからである。
+
+\subsection{主結果}
+以下、Newton 多角形は二次元とし、各面について面多項式の零集合が
+トーラス内で滑らかかつ被約であると仮定する。面には多角形全体も含める。
+$P,Q$ を順に $F,G$ の Newton 多角形とする。定理\ref{th:proper}は、
+対応する三次元多様体の間の非零次数 $k$ の固有連続写像が基本群に
+$A$ を誘導するとき
+\[
+ \operatorname{Area}(P)\ge|\det A|\operatorname{Area}(Q),\qquad
+ \text{等号なら}\quad P\equiv\operatorname{sgn}(k)A^t Q
+\]
+を与える。$\equiv$ は格子平行移動を許す。通常のホモトピー型には面積しか残らない。
+固有写像の下ではコンパクト台コホモロジーの交叉数が次数倍される。
+指標を動かすと、交叉形式の根基が平行な二辺の長さの和を、
+符号数の跳びが差を記録する。ここに Floer 理論は要らない。
+さらに $|\det A|$ は $|k|$ を割り、等号条件を満たす格子写像は
+所定の符号で絶対次数 $|\det A|$ の被覆として実現できる。
+
+他方、定理\ref{th:equiv}では同じ多角形を二周期化した圏から読み戻す。
+平行な二辺の格子長が $a,1$、高さが一の台形 $Q_{a,1}$ について、ミラー候補は重み $(1,a,-1,-a)$ の商スタックの開部分である。
+定理\ref{th:nccr}により全圏の同値に必要十分なのは、全ての相互射が次数零に
+集中する互いに非同型なホモロジー的切断が $a+1$ 個存在することである。
+その個数が上限でもある。存在は本稿で一般には証明していない。
+
+\subsection{先行研究と範囲}
+Chan--Pomerleano--Ueda \cite[Theorems 1.2--1.6]{cpu} は多角形の一般係数で
+閉開写像と零切断の自己射を計算した。研究稿 \cite[第7,9節]{ak} は単体型と
+三次元の面非退化な場合の整数次数付き圏から格子図形を復元する。
+本稿ではこの結果を再掲して用い、固有写像と二周期化に範囲を広げる。
+Ganatra--Pomerleano \cite{gp} のスペクトル系列と
+Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の有限性、次数零の計算、
+滑らかな Calabi--Yau 圏としての構造を使う。後者の Example 5.1 で扱う
+圏論的クレパント解消と、指定した幾何的ミラーとの同値を区別する。
+Fang--Sun--Zhou \cite[Theorem 1.2]{fsz} はトーリック Fano 軌道体の標準束と
+Givental ポテンシャルの場合に、RSTZ 骨格の Weinstein 近傍とマイクロ局所層の圏を扱う。
+本稿の台形には内部格子点がなく、同定すべき対象はアファイン完備化の全圏である。
+
+台形の代数側について、Iyama--Wemyss \cite[Theorem 1.12]{iw} は
+完備局所 $cA_n$ で因子の旗により modifying generator を分類し、
+Tomonaga \cite[Theorem 0.1]{tom} は類群の階数一のトーリックな場合に
+非可換クレパント解消の因子類の集合を記述した。本稿では高さの単項式から
+一を引いた元を可逆にした環で直接議論し、圏の対象の個数と次数から
+合成と生成性までを導く。既知の代数そのものの構成を新規な結果とはしない。
+分類稿 \cite{sl} は $\mathrm{SL}_2$ の開部分として現れる例を与える。
+定理\ref{th:proper}と定理\ref{th:equiv}は任意の二次元多角形を扱い、分類の網羅性には依存しない。
+
+\input{sections/geometry}
+\input{sections/conic-geometry}
+\input{sections/proper}
+\input{sections/center}
+\input{sections/nccr}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

@@ -1,31 +1,5 @@
-% !TeX root = ../sl2-logcy-mirror.tex
+% !TeX root = ../conic-bundles.tex
 \section{二周期化した圏と二成分以上の分類}\label{sec:center}
-正の対の補空間 $X$ に対し $\mathcal C(X)=\operatorname{Perf}(\cW(X))$ と書き、
-冪等完備な導来圏をその dg 強化とともに扱う。
-整数次数付き圏の\emph{二周期化}とは $S=\C[\beta,\beta^{-1}]$、$|\beta|=2$
-に沿って係数拡大してから完全包を取ることとする。比較は $S$ 線形の森田同値で行う。
-全ての次数付け不能な Lagrangian を加えた圏については主張しない。
-
-\begin{proposition}\label{prop:fold}
-正の対の補空間に対し
-$\HH^0_S(\mathcal C(X)_{\mathrm{per}})_{\mathrm{red}}\simeq \SH^0(X)_{\mathrm{red}}$
-が成り立つ。右辺は整数次数付きで計算する。
-\end{proposition}
-\begin{proof}
-\cite[Theorem 5.5, (5.13)]{pom} によりコンパクト生成元の自己射 dg 代数 $B$ は
-滑らかで、閉開写像は $\SH^*(X)\simeq\HH^*(B)$ である。
-$B_S=B\otimes_\C S$ と置く。相対包絡代数は $B^e\otimes_\C S$ であり、
-対角加群が完全なので、対角の導来自己射を取る操作は $S$ への係数拡大と可換である。
-実際、第一変数が自由加群のときの同型を有限個の錐と直和因子に延ばせばよく、
-係数拡大の写像は合成を保つ。従って
-$\HH^0_S(B_S)=\bigoplus_{i\in\Z}\HH^{2i}(B)\beta^{-i}$ である。
-一方 \cite[Theorem 1.1, (4.97)]{gp} のスペクトル系列で、各極は一位なので
-巻き数による総次数の補正は零である。零巻き数は $X$ のコホモロジー、
-他の項は各開層の法円束の積のコホモロジーで、総次数は
-$0$ から $2\dim_\C X$ に入る。従って上の直和に負の $i$ は現れず、
-正の $i$ の和は冪零イデアルである。被約化すればよい。
-\end{proof}
-
 \subsection{錐の局所化}
 二次元格子多角形 $P\subset M_\R$ に対して
 \[

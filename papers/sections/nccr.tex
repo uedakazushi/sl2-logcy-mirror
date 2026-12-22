@@ -1,4 +1,4 @@
-% !TeX root = ../sl2-logcy-mirror.tex
+% !TeX root = ../conic-bundles.tex
 \section{台形の全 wrapped HMS を判定する対象数}\label{sec:nccr}
 
 $a\ge 1$ とし、$P=Q_{a,1}$ の場合を扱う。
@@ -31,9 +31,6 @@ $a>1$ では $b=c=z=0$ の直線である。超曲面で余次元一で正則な
 $\mathcal O(-1)\oplus\mathcal O(-a)$ の全空間の開部分である。
 
 $\mathcal C=\operatorname{Perf}(\cW(W_F))$ とする。次数は留数形式のものを使う。
-対象 $E$ が\emph{ホモロジー的切断}であるとは、中心の作用
-$R=\HH^0(\mathcal C)\to\operatorname{Hom}^0(E,E)$ が同型で、
-他の次数の自己射が消えることとする。幾何的な切断であることは要求しない。
 この意味での一つの切断は \cite[Theorems 1.2, 1.5]{cpu} によって得られる。
 
 \begin{theorem}\label{th:nccr}
@@ -56,12 +53,6 @@ $R=\HH^0(\mathcal C)\to\operatorname{Hom}^0(E,E)$ が同型で、
 
 \subsection{滑らかな開集合と極大 Cohen--Macaulay 性}
 
-使う圏論的入力を明記する。正の log Calabi--Yau 対の補空間について、
-\cite[Theorem 5.5, Corollaries 5.8, 5.46]{pom} により $\mathcal C$ は
-コンパクト生成元を持つ滑らかな $3$-Calabi--Yau 圏で、$R$ 線形の
-dg 模型が取れ、二対象間の全コホモロジーは $R$ 上有限生成である。
-以下 $\operatorname{RHom}$ で射複体を表す。
-
 \begin{lemma}\label{lem:nccr-open}
 $E$ を一つのホモロジー的切断とする。
 $f\in R\setminus\{0\}$ について $\operatorname{Spec} R_f$ が滑らかならば、
@@ -69,17 +60,8 @@ $\operatorname{RHom}(E,-)$ は中心を $f$ で局所化した圏の冪等完備
 $\operatorname{Perf}(R_f)$ への同値を与える。
 \end{lemma}
 \begin{proof}
-生成元の dg 代数を $B$ とし、$B_f=B\otimes_R R_f$ と置く。
-$B^e=B^{\mathrm{op}}\otimes_\C B$ から $B_f^e$ への移行は
-左右の $f$ を可逆にする平坦局所化である。
-対角加群 $B$ は $B_f$ に移り、完全加群の双対はこの局所化と可換である。
-従って滑らかさと Calabi--Yau 同型は保たれる。
-同様に対角加群から自分自身への導来射を取ると
-$\HH^*(B_f)=\HH^*(B)_f$ を得る。ここで左右の $f$ は対角上で一致する。
-特に次数零は整域 $R_f$ である。
-完全加群の間の射は局所化と可換なので、全次数の射空間の有限生成性も
-有限個の錐と直和因子への移行により従う。
-
+補題\ref{lem:shared-localization}により局所化した圏は滑らかな
+$3$-Calabi--Yau 圏で、次数零の中心は整域 $R_f$ である。
 $E_f$ の自己射 dg 代数は次数零に集中するコホモロジーを持ち、
 切断によって $R_f$ と擬同型である。$R_f$ は正則であるから
 $\operatorname{RHom}(E_f,-)$ は完全加群に値を取り、
@@ -110,22 +92,11 @@ $E_i$ の像は $(M_{0i})_f$ であり、その導来自己射は $R_f$ に等�
 $R$ は三次元の Cohen--Macaulay 環で $D$ は有限次元だから、
 この列は正則列である。対象 $K=E_i\otimes_R^{\mathbf L}D$ は Koszul 複体で作れ、
 どの対象との射も全コホモロジーが $\C$ 上有限次元となる。
-従って滑らかな Calabi--Yau 圏の固有対象に対する双対性により
+従って補題\ref{lem:shared-duality}により
 \[
  \operatorname{RHom}(E_j,K)^{\vee_\C}
  \simeq\operatorname{RHom}(K,E_j[3]).
 \]
-実際、$B$ の完全右加群 $P$ と $\C$ 上完全な右加群 $K$ に対して、
-対角の双対 $B^!=\operatorname{RHom}_{B^e}(B,B^e)$ を用いると
-\[
- \operatorname{RHom}_B(P,K)^{\vee_\C}
- \simeq P\otimes_B^{\mathbf L}K^{\vee_\C}
- \simeq \operatorname{RHom}_B(K\otimes_B^{\mathbf L}B^!,P).
-\]
-第二の同型は対角の完全分解に対するテンソルと Hom の随伴であり、
-自由両側加群の項では $\operatorname{RHom}_\C(K,P)=P\otimes_\C K^{\vee_\C}$
-である。$B^!\simeq B[-3]$ を代入すればよい。
-
 Koszul 複体の自己双対性 $\operatorname{RHom}_R(D,R)\simeq D[-3]$ と
 \eqref{eq:nccr-conc} により上の双対性は
 \[

@@ -1,5 +1,5 @@
 % !TeX root = ../sl2-logcy-mirror.tex
-\section{正の境界と移送}\label{sec:geometry}
+\section{正の境界、移送と圏の中心}\label{sec:geometry}
 以下では複素数体を用いる。滑らかな射影多様体 $Y$ の被約単純正規交叉因子
 $D=\bigcup D_i$ が反標準で、正の整数係数を持つある $\sum m_i D_i$ が豊富なとき
 $(Y,D)$ を正の対と呼ぶ。$X=Y\setminus D$ に標準アファイン Liouville 完備化を取り、
@@ -15,7 +15,7 @@ $(Y,D)$ を正の対と呼ぶ。$X=Y\setminus D$ に標準アファイン Liouvi
 閉路の場合は基点で同じ正の計量を使える。
 \end{lemma}
 \begin{proof}
-型の不変性は \cite[Theorem 1.1]{var} である。作用の同定のため、構成を記す。
+ホモロジー上の作用も同時に定めるため、完備化の同型を構成する。
 区分的に滑らかな経路を取る。偏極の正の Hermite 計量を選び、
 境界切断 $s$ に対して $\phi=-\log\|s\|^2$ と置く。ファイバー方向で
 $\lambda=-d^c\phi$ とし $d\lambda$ が正となる符号を取る。
@@ -37,43 +37,83 @@ $\iota_{V_t}d\lambda_t=-\dot\lambda_t$ の解は円筒の十分先で平行移�
 正の計量は対数を補間でき、閉路の両端の選択を一致させられる。
 \end{proof}
 
-\subsection{トーラス上の円錐曲線束}
-$M=\Z^2$、$N=M^\vee$、$T=\operatorname{Spec}\C[M]$ とする。
-非定数 Laurent 多項式 $F$ の Newton 多角形を $P$ とし、
-各面（全体を含む）の項だけからなる多項式の零集合がトーラス内で
-滑らかかつ被約であることを面非退化と呼ぶ。空集合を許す。
-\[
- C_F=\{F=0\}\subset T,\quad
- W_F=\{uv=F(x,y)\}\subset\A^2\times T,\qquad
- \eta_F=d\log u\wedge d\log x\wedge d\log y .
-\]
-$\eta_F$ は留数表示から $u=0$ にも消えずに延びる。
+\subsection{中心と二周期化}
+正の対の補空間 $X$ に対し $\mathcal C(X)=\operatorname{Perf}(\cW(X))$ と書き、
+冪等完備な導来圏をその dg 強化とともに扱う。
+整数次数付き圏の\emph{二周期化}とは $S=\C[\beta,\beta^{-1}]$、$|\beta|=2$
+に沿って係数拡大してから完全包を取ることとする。比較は $S$ 線形の森田同値で行う。
+全ての次数付け不能な Lagrangian を加えた圏については主張しない。
 
-\begin{lemma}\label{lem:deform}
-$P$ が二次元で $F$ が面非退化なら、$W_F$ は正の対の補空間であり、
-その次数付き強完全型は $P$ の整数アフィン同値類だけで決まる。
-固定した多角形での係数変形による微分同相は底への射影とホモトピーの範囲で可換である。
+\begin{proposition}\label{prop:fold}
+正の対の補空間に対し
+$\HH^0_S(\mathcal C(X)_{\mathrm{per}})_{\mathrm{red}}\simeq \SH^0(X)_{\mathrm{red}}$
+が成り立つ。右辺は整数次数付きで計算する。
+\end{proposition}
+\begin{proof}
+\cite[Theorem 5.5, (5.13)]{pom} によりコンパクト生成元の自己射 dg 代数 $B$ は
+滑らかで、閉開写像は $\SH^*(X)\simeq\HH^*(B)$ である。
+$B_S=B\otimes_\C S$ と置く。相対包絡代数は $B^e\otimes_\C S$ であり、
+対角加群が完全なので、対角の導来自己射を取る操作は $S$ への係数拡大と可換である。
+実際、第一変数が自由加群のときの同型を有限個の錐と直和因子に延ばせばよく、
+係数拡大の写像は合成を保つ。従って
+$\HH^0_S(B_S)=\bigoplus_{i\in\Z}\HH^{2i}(B)\beta^{-i}$ である。
+一方 \cite[Theorem 1.1, (4.97)]{gp} のスペクトル系列で、各極は一位なので
+巻き数による総次数の補正は零である。零巻き数は $X$ のコホモロジー、
+他の項は各開層の法円束の積のコホモロジーで、総次数は
+$0$ から $2\dim_\C X$ に入る。従って上の直和に負の $i$ は現れず、
+正の $i$ の和は冪零イデアルである。被約化すればよい。
+\end{proof}
+
+\subsection{中心の局所化と固有対象の双対性}
+以下 $X$ は三次元とし、$\mathcal C=\mathcal C(X)$、$R=\HH^0(\mathcal C(X))$ と置く。
+\cite[Theorem 5.5, Corollaries 5.8, 5.46]{pom} により $\mathcal C(X)$ は
+コンパクト生成元を持つ滑らかな $3$-Calabi--Yau 圏で、$R$ 線形の
+dg 模型が取れ、二対象間の全コホモロジーは $R$ 上有限生成である。
+以下 $\operatorname{RHom}$ で射複体を表す。
+対象 $E$ が\emph{ホモロジー的切断}であるとは、中心の作用
+$R=\HH^0(\mathcal C)\to\operatorname{Hom}^0(E,E)$ が同型で、
+他の次数の自己射が消えることとする。幾何的な切断であることは要求しない。
+
+\begin{lemma}\label{lem:shared-localization}
+$f\in R$ とする。中心で局所化して冪等完備化した圏は滑らかな
+$3$-Calabi--Yau 圏で、Hochschild コホモロジー環は
+$\HH^*(\mathcal C(X))_f$ に等しい。射複体のコホモロジーは $R_f$ 上有限生成である。
 \end{lemma}
 \begin{proof}
-$P$ の法扇の滑らかな射影細分に対応する曲面を $V$ とする。$C_F$ の閉包は
-$P$ の線束 $L$ の切断 $s_F$ の零集合で、滑らかで境界に横断し固定点を避ける。
-これは各頂点の単項式で割ったときの境界上の式が面多項式になることによる。
-直線をパラメータとする射影束 $\PP_V(\mathcal O\oplus L\oplus\mathcal O)$ で
-\[
- uv=s_F t^2,\qquad [u:v:t]
-\]
-を考える。$t\ne0$ では $ds_F$ の条件から滑らかで、$t=0$ は二つの互いに
-交わらない切断からなる。この二切断と底の境界の逆像が単純正規交叉をなす。
-特に $u=v=0$ で底の境界に載る点では $s_F$ と境界方程式を同時に座標とできる。
-底の対数二形式と $d\log(u/t)$ の積は、$v\ne0$ の側では
-$-d\log(v/t)$ を用いて同じ形に書ける。$u=v=0$ では $ds_F$ を代入して
-確認でき、全境界に単純極を持つ対数体積形式である。
-$t=0$ は相対豊富で、これに底の全境界を台とする豊富因子の十分大きな倍数を加えればよい。
-後者は豊富な格子多角形を拡大し、内部格子点を原点に取れば得られる。
+生成元の dg 代数を $B$ とし、$B_f=B\otimes_R R_f$ と置く。
+$B^e=B^{\mathrm{op}}\otimes_\C B$ から $B_f^e$ への移行は
+左右の $f$ を可逆にする平坦局所化である。
+対角加群 $B$ は $B_f$ に移り、完全加群の双対はこの局所化と可換である。
+従って滑らかさと Calabi--Yau 同型は保たれる。
+同様に対角加群から自分自身への導来射を取ると
+$\HH^*(B_f)=\HH^*(B)_f$ を得る。ここで左右の $f$ は対角上で一致する。
+特に次数零は $R_f$ である。
+完全加群の間の射は局所化と可換なので、全次数の射空間の有限生成性も
+有限個の錐と直和因子への移行により従う。
+\end{proof}
 
-この構成は全格子点の係数空間で頂点係数が非零かつ面非退化な開集合上で同時にできる。
-開性は射影曲面上の各閉軌道閉包での横断性から従う。この空でない Zariski 開集合は
-弧状連結であり、補題\ref{lem:transport}を適用できる。経路上の族に底への射影があるので
-最後の主張も従う。整数基底変換は底の同型であり、単項式倍は $u$ に吸収できる。
-このとき体積形式は符号を除いて保たれる。
+\begin{lemma}\label{lem:shared-duality}
+$P,K\in\mathcal C(X)$ とし、$K$ は固有とする。すなわち、
+任意の対象から $K$ への全射空間は $\C$ 上有限次元である。このとき自然に
+\[
+ \operatorname{RHom}(P,K)^{\vee_\C}\simeq\operatorname{RHom}(K,P[3]).
+\]
+特に $D$ が $R$ 上完全で $\C$ 上有限次元の商環ならば、任意の $E$ について
+$K=E\otimes_R^{\mathbf L}D$ にこれを適用できる。
+\end{lemma}
+\begin{proof}
+生成元の dg 代数 $B$ 上の加群に移る。固有性は生成元からの射で判定できる。
+実際、$B$ の完全右加群 $P$ と $\C$ 上完全な右加群 $K$ に対して、
+対角の双対 $B^!=\operatorname{RHom}_{B^e}(B,B^e)$ を用いると
+\[
+ \operatorname{RHom}_B(P,K)^{\vee_\C}
+ \simeq P\otimes_B^{\mathbf L}K^{\vee_\C}
+ \simeq \operatorname{RHom}_B(K\otimes_B^{\mathbf L}B^!,P).
+\]
+第二の同型は対角の完全分解に対するテンソルと Hom の随伴であり、
+自由両側加群の項では $\operatorname{RHom}_\C(K,P)=P\otimes_\C K^{\vee_\C}$
+である。$B^!\simeq B[-3]$ を代入すればよい。
+最後の主張では、$D$ の完全性から
+$\operatorname{RHom}(P,K)\simeq\operatorname{RHom}(P,E)\otimes_R^{\mathbf L}D$
+であり、右辺は有界で各コホモロジーが $D$ 上有限生成である。
 \end{proof}

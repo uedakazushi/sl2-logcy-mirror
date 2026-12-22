@@ -1,5 +1,5 @@
 % !TeX root = ../sl2-logcy-mirror.tex
-\subsection{五つの余芯の右直交圏と McKay 対応}\label{sec:mckay}
+\section{五つの余芯の右直交圏と McKay 対応}\label{sec:mckay}
 
 三球面は全圏のどの部分を生成するか。式\eqref{eq:actual-disks}の八つから
 三球面と交わる三つを除き、残る五つの直交条件だけを課す。
@@ -36,7 +36,7 @@
 
 \begin{proof}
 \paragraph{四つのチャート}
-命題\ref{prop:axes}のトーリック模型 $Z$ は
+定理\ref{th:bidegree}の証明で構成したトーリック模型 $Z$ は
 $G_2\text{-}\operatorname{Hilb}(\A^3)$ である。
 これは closed topological vertex と呼ばれる解消である
 \cite[§4, Figure 3]{bc-vertex}。底の二函数と頂点の対応のため座標を確認する。
@@ -58,7 +58,7 @@ $\xi_1=b\xi_2\xi_3,\ \xi_2^2=u,\ \xi_3^2=v$ の三式で任意の $b,u,v$ を許
 どの二つの遠端チャートの共通部分でも三つの一次単項式が基底に入る。
 各非自明指標の単項式は平方を除けば $\xi_i$ または $\xi_j\xi_k$ だから、
 一次単項式の二つが零になることはない。従って四チャートで全体を覆う。
-命題\ref{prop:axes}の遷移と一致し、$Z'=Z[(1-d)^{-1}]$ を $1-d\ne0$ の
+定理\ref{th:bidegree}の証明の表にある遷移と一致し、$Z'=Z[(1-d)^{-1}]$ を $1-d\ne0$ の
 開部分の意味で使えば、そこは $Y_*$ の開部分で、底の二函数は
 式\eqref{eq:mckay-base}の通りである。
 
@@ -281,3 +281,48 @@ $Y'$ の試験の全次元も一なので $c=0$ となり、五本の寄与を�
 自明指標成分だけが零次に一次元となる。
 これが原点の自明指標単純加群であることから主張が従う。
 \end{proof}
+
+\subsection{コンパクト化の収縮と三つのフロップ}
+$\mathfrak B^\dagger$ を $\mathfrak B$ の二直線 $\Sigma_0,\Sigma_1$ だけを吹いたものとし、
+$g:Y_*\to\mathfrak B^\dagger$ を定理\ref{th:bidegree}から得られる射とする。
+定理\ref{th:elliptic-hms}、系\ref{cor:marked-spheres}の同値を $\Phi$ と書く。
+
+\begin{corollary}\label{cor:hv-null}
+五余芯の右直交圏と、三球面の生成する部分圏の像はそれぞれ
+\[
+ \begin{aligned}
+ \Phi(\mathcal K)&=\ker(\mathbf R g_*\colon
+       \operatorname{Perf}(Y_*)\longrightarrow D^b\operatorname{Coh}(\mathfrak B^\dagger)),\\
+ \Phi(\mathcal K_0)&=\{F\in\ker\mathbf R g_*\mid
+                      \operatorname{Supp}F\subseteq L_+\cup E_2\cup L_-\}
+ \end{aligned}
+\]
+である。また命題\ref{prop:hv-flops}の各フロップで、共通のブローアップの
+構造層を核とする変換で往復した自己同値は、$\Phi$ の下で次のものに対応する。
+\[
+ \begin{array}{c|ccc}
+ \text{先に吹く軸} & A & B & C\\ \hline
+ \text{往復の自己同値} & T_{K_1}^{-1}& T_{K_0}^{-1} & T_{K_m}^{-1}
+ \end{array}
+\]
+ここで $T_K$ は評価 $\operatorname{RHom}(K,-)\otimes K\to\operatorname{id}$
+の錐で定まる球状捻りである。
+\end{corollary}
+\begin{proof}
+$g$ は $\mathfrak U$ の外で同型であり、$\mathfrak U$ の上では
+定理\ref{th:five-orthogonal}の証明における $\rho|_{Z'}$ である。
+従って直像が零であることは台が $\mathcal E$ に入り、かつ
+$\mathbf R\Gamma(Z',F|_{Z'})=0$ となることと同値である。
+五つの試験による台の計算がちょうどこの条件を与えた。
+$\mathcal E$ のうち $p=q=0$ の上にある部分は三曲線の和である。
+有界連接複体では両函数の冪零性はこの台の条件と同値なので後半も従う。
+
+いずれも法束 $\mathcal O(-1)^{\oplus 2}$ を持つ一本の射影直線のフロップである。
+Addington--Donovan--Meachan \cite[Theorem A]{adm} で $n=1,\ k=-1$
+と取り、$\mathrm{BO}_j^{-1}=\mathrm{BO}'_{1-j}$ を使うと、
+曲線 $L$ に対して往復は
+$\mathrm{BO}'_0\circ\mathrm{BO}_0=T_{\mathcal O_L(-1)}^{-1}$ となる。
+系\ref{cor:marked-spheres}の対応と、同値による評価写像の自然性から表を得る。
+\end{proof}
+この系での捻りは個々の球面に付随する圏論的自己同値である。
+命題\ref{prop:twist-required}で余芯の指定に現れた相対球状捻りとは区別する。

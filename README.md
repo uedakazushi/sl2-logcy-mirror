@@ -1,24 +1,36 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.9　日本語研究草稿
+2026-12-22 / v0.10　日本語研究草稿
 
-[研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
+[研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[円錐曲線束の独立稿](papers/conic-bundles.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
 
-[分類側](https://github.com/uedakazushi/sl2-logcy) の具体的な開部分について、wrapped 深谷圏の同値類と、係数を動かすことで生じる自己同値を調べる。主稿には次の証明を収録した。査読・形式検証・新規性の確定は未実施。
+[分類側](https://github.com/uedakazushi/sl2-logcy) の具体的な開部分について、wrapped 深谷圏の同値類と、係数を動かすことで生じる自己同値を調べる。主稿は楕円型の全 wrapped HMS と三球面の対応を扱う。固有写像の剛性と台形の判定は独立稿の §§3–5 にまとめた。査読・形式検証・新規性の確定は未実施。
 
 | 問い | 現在の結論 |
 | --- | --- |
-| Newton 多角形は何で決まるか | [§3](papers/sections/proper.tex) の固有写像の面積不等式と等号剛性、[§4](papers/sections/center.tex) の二周期化。通常のホモトピー型は面積だけで決まる。 |
-| 台形の全 wrapped HMS に何が必要か | [§5](papers/sections/nccr.tex) で切断数の上限とその達成に同値な HMS を証明。一般の上限達成は未証明。 |
-| 楕円型の圏はどんな対称性を持つか | [§6](papers/sections/elliptic.tex)・[§7](papers/sections/hidden.tex) の球面と中心固定作用。[§8](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。 |
-| 滑らかな準射影ミラーがあるなら何か | [§9](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§10](papers/sections/generic.tex) で巻き数、[§11](papers/sections/models.tex) で一般ファイバーを決定。[§12](papers/sections/resolution.tex) の系12.5で一つの圏に帰着。 |
-| ミラー候補で何が計算できるか | [§12](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |
-| 三球面には何が対応するか | [§13](papers/sections/pair.tex)・[§14](papers/sections/neck.tex) の二球面の同値と閉開写像の比較から、[定理16.1](papers/sections/third.tex) で三球面と [三曲線](papers/sections/axes.tex) の生成する部分圏の同値を証明。 |
-| 中心の作用まで一致するか | [§15](papers/sections/pair-center.tex) の冪零項と二次不変量、[定理16.7](papers/sections/detection.tex) の全非正次数での制限の単射性を用いる。三対象上で p↦U、q↦V+W、核は (pq)。[系20.34](papers/sections/eighth.tex) は全圏の同値から三対象の R 線形同値を構成。 |
-| 全圏の生成元は何か | [§17](papers/sections/cocores.tex) で十四個の実余芯のうち八個を選んで生成。[§18](papers/sections/bounded.tex) で有界な余芯の自己射と半回転の積を計算。[§19](papers/sections/generators.tex) では八つの直線束で生成し、充満忠実な関手の存在に全 HMS を帰着。 |
-| 全圏での比較はどこまで進んだか | [定理20.12](papers/sections/half-square.tex) で一因子と七直線束、八余芯の通常の積を同定。[定理20.16](papers/sections/marked.tex) で五対象の R 線形 HMS と、p≠0 上の全圏の HMS。[定理20.23](papers/sections/obstruction.tex) で行の選択を判別。[定理20.24](papers/sections/seven.tex) で修正後の七対象、[定理20.28](papers/sections/eighth.tex) で楕円型の全 wrapped HMS の証明案を収録。 |
-| 三球面が生成するのはどの部分か | [定理20.36・系20.37–38](papers/sections/mckay.tex) で、五余芯の右直交圏を Klein 四元群の導来 McKay 対応で記述。その原点台が三球面の完全包に等しい。中心の軸上の単純対象と第四の球状対象も決まる。 |
+| Newton 多角形は何で決まるか | 独立稿 [§3](papers/sections/proper.tex) の固有写像の面積不等式と等号剛性、[§4](papers/sections/center.tex) の二周期化。通常のホモトピー型は面積だけで決まる。 |
+| 台形の全 wrapped HMS に何が必要か | 独立稿 [§5](papers/sections/nccr.tex) で切断数の上限とその達成に同値な HMS を証明。一般の上限達成は未証明。 |
+| 楕円型の圏はどんな対称性を持つか | [§3](papers/sections/elliptic.tex)・[§4](papers/sections/hidden.tex) の球面と中心固定作用。[§5](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。 |
+| 滑らかな準射影ミラーがあるなら何か | [§6](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§7](papers/sections/generic.tex) で巻き数、[§8](papers/sections/models.tex) で一般ファイバーを決定。[§9](papers/sections/resolution.tex) の系9.5で一つの圏に帰着。 |
+| ミラー候補で何が計算できるか | [§9](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |
+| 三球面には何が対応するか | [§10](papers/sections/pair.tex)・[§11](papers/sections/neck.tex) の二球面の同値と閉開写像の比較から、[定理13.1](papers/sections/third.tex) で三球面と [三曲線](papers/sections/axes.tex) の生成する部分圏の同値を証明。 |
+| 中心の作用まで一致するか | [§12](papers/sections/pair-center.tex) の冪零項と二次不変量、[定理13.7](papers/sections/detection.tex) の全非正次数での制限の単射性を用いる。三対象上で p↦U、q↦V+W、核は (pq)。[系19.11](papers/sections/eighth.tex) は全圏の同値から三対象の R 線形同値を構成。 |
+| 全圏の生成元は何か | [§14](papers/sections/cocores.tex) で十四個の実余芯のうち八個を選んで生成。[§15](papers/sections/bounded.tex) で有界な余芯の自己射と半回転の積を計算。[§16](papers/sections/generators.tex) では八つの直線束で生成し、充満忠実な関手の存在に全 HMS を帰着。 |
+| 全圏での比較はどこまで進んだか | [定理17.12](papers/sections/half-square.tex) で一因子と七直線束、八余芯の通常の積を同定。[定理18.1](papers/sections/marked.tex) で五対象の R 線形 HMS と、p≠0 上の全圏の HMS。[定理18.8](papers/sections/obstruction.tex) で行の選択を判別。[定理19.1](papers/sections/seven.tex) で修正後の七対象、[定理19.5](papers/sections/eighth.tex) で楕円型の全 wrapped HMS の証明案を収録。 |
+| 三球面が生成するのはどの部分か | [定理20.1・系20.2–3](papers/sections/mckay.tex) で、五余芯の右直交圏を Klein 四元群の導来 McKay 対応で記述。その原点台が三球面の完全包に等しい。中心の軸上の単純対象と第四の球状対象も決まる。 |
 | どの族が区別できるか | [§21](papers/sections/fricke.tex) の系21.3で楕円型、D₄ 型、単元階数二以上を整理。D₄ の中心の六係数は未決定。[§22](papers/sections/period.tex) は二つの二次切断族の標識付き局所周期座標。 |
+
+### 論文の読み方
+
+主稿の定理 A は全圏の同値、定理 B は階数二のミラーと三球面の対応である。解消の幾何だけを読むには [§9.4](papers/sections/bidegree.tex) から始められる。次の表の中央二列は圏同値の構成に依存しない。
+
+| 最初に吹く軸（式 (9.11)） | 対称な解消からフロップする曲線 | 最初に吹く軸の底での像 | 往復に対応する逆球状捻りの対象 |
+| --- | --- | --- | --- |
+| A | L₋ | p=0 | K₁ |
+| B | L₊ | p=0 | K₀ |
+| C | E₂ | q=0 | Kₘ |
+
+[定理9.7・命題9.8](papers/sections/bidegree.tex) は Hori–Vafa 模型 $pu(1-u)v(2q-v)=1$ の二重次数 (2,2) の閉包を使う。被約特異集合を一度に吹いた解消と三次曲線の解消が底上で同型になる。表の最後の列と、特異三軸への収縮の導来直像の核が五余芯の右直交圏に一致することは [系20.5](papers/sections/mckay.tex) による。球状捻りは圏論的に取る。
 
 ### 楕円型の主問題
 
@@ -26,21 +38,21 @@
 
 $y^2=x(x-p)^2+(pqx)^2$
 
-の平面三次曲線による射影閉包を解消した三次元多様体。**底全体での全圏の同値は [定理20.28](papers/sections/eighth.tex)** にまとめた。係数は複素数、次数は対数体積形式による整数次数。未査読の長い証明であり、個々の仮定の照合と独立検証を優先する。ミラーの決定と構成は [定理11.1](papers/sections/models.tex) と [定理12.1・12.3、命題12.4](papers/sections/resolution.tex) を参照。
+の平面三次曲線による射影閉包を解消した三次元多様体。**底全体での全圏の同値は [定理19.5](papers/sections/eighth.tex)** にまとめた。係数は複素数、次数は対数体積形式による整数次数。未査読の長い証明であり、個々の仮定の照合と独立検証を優先する。ミラーの決定と構成は [定理8.1](papers/sections/models.tex) と [定理9.1・9.3、命題9.4](papers/sections/resolution.tex) を参照。
 
-[§16](papers/sections/third.tex) の三対象は中央ファイバーの L₊、E₂、L₋ 上の次数 −1 の直線束に対応する。三対象の Hochschild 中心の被約化は三本の形式的な座標軸の和である。外側の対は p 軸へ、E₂ を含む二対はそれぞれ q 軸へ写る。全圏の比較では、三球面への射に加え、無限遠の楕円曲線上の [実閉曲線](papers/sections/ovals.tex) を使う。
+[§13](papers/sections/third.tex) の三対象は中央ファイバーの L₊、E₂、L₋ 上の次数 −1 の直線束に対応する。三対象の Hochschild 中心の被約化は三本の形式的な座標軸の和である。外側の対は p 軸へ、E₂ を含む二対はそれぞれ q 軸へ写る。全圏の比較では、三球面への射に加え、無限遠の楕円曲線上の [実閉曲線](papers/sections/ovals.tex) を使う。
 
-**中心を p で局所化すると全圏が同値になる。** [定理20.16・系20.19](papers/sections/marked.tex) は、一般ファイバーとともに q=0 の二成分、pq²=4 の節点も扱う。五対象の高次積を Lekili–Polishchuk の四点付き曲線で復元した。SH の階数は順に 1,3,4,3,1 で、一次の斉次自由基底の巻き数は 0,−1,−1 である。
+**中心を p で局所化すると全圏が同値になる。** [定理18.1・系18.4](papers/sections/marked.tex) は、一般ファイバーとともに q=0 の二成分、pq²=4 の節点も扱う。五対象の高次積を Lekili–Polishchuk の四点付き曲線で復元した。SH の階数は順に 1,3,4,3,1 で、一次の斉次自由基底の巻き数は 0,−1,−1 である。
 
-**底全体では対応の取り方が重要。** [式 (20.1)](papers/sections/comparison.tex) の二列はともに生成し、通常の積は全て一致するが、[式 (20.7)](papers/sections/obstruction.tex) の錐からの射の像が (p) と R になり、この八行を保つ同値は存在しない。最後の二つの余芯だけを $C_3^{++},C_3^{+-}$ に替えた式 (20.8) では、この像は両側で R になる。どちらの選択でも五対象 $X',V,U,Z_+,Z_-$ の生成する部分圏は底全体で同値である。五対象の曲線族の特異直線を含む開集合は $uv=qr^3,\ 1+2qr\ne0$ である。
+**底全体では対応の取り方が重要。** [式 (17.1)](papers/sections/comparison.tex) の二列はともに生成し、通常の積は全て一致するが、[式 (18.4)](papers/sections/obstruction.tex) の錐からの射の像が (p) と R になり、この八行を保つ同値は存在しない。最後の二つの余芯だけを $C_3^{++},C_3^{+-}$ に替えた式 (18.5) では、この像は両側で R になる。どちらの選択でも五対象 $X',V,U,Z_+,Z_-$ の生成する部分圏は底全体で同値である。五対象の曲線族の特異直線を含む開集合は $uv=qr^3,\ 1+2qr\ne0$ である。
 
-**全圏への拡張には dg 商を二度使う。** [定理20.24・補題20.27](papers/sections/seven.tex) で特異直線上の制限米田加群を同定し、商の正次数消滅から七対象の自己射 dg 代数を復元する。次に [補題20.29–20.31](papers/sections/eighth.tex) で $E_2$ を一点に縮約し、第八対象の制限を二候補に絞る。[系20.32](papers/sections/eighth.tex) で p,q の定数倍を許して全同値を R 線形に取る。
+**全圏への拡張には dg 商を二度使う。** [定理19.1・補題19.4](papers/sections/seven.tex) で特異直線上の制限米田加群を同定し、商の正次数消滅から七対象の自己射 dg 代数を復元する。次に [補題19.6–19.8](papers/sections/eighth.tex) で $E_2$ を一点に縮約し、第八対象の制限を二候補に絞る。[系19.9](papers/sections/eighth.tex) で p,q の定数倍を許して全同値を R 線形に取る。
 
-**八行を同時に指定できる対応は [式 (20.12)](papers/sections/eighth.tex)** にある。命題20.33で $C_1^{--}\to C_1^{++}$ の錐から第八対象への射を調べると、二候補では次数が 0 と 2 に分かれる。相対球状捻りの二乗が必要で、式 (20.8) の修正だけでは全八行は揃わない。さらに $C_1^{++}$ を $C_1^{--}$ に替え、対応する直線束を $\mathcal O(D_0+D_1+D_2)$ と取る。系20.34で同じ全同値が三球面を三曲線の次数 −1 の直線束へ移す。命題20.35は残る六余芯の像も与える。
+**八行を同時に指定できる対応は [式 (19.4)](papers/sections/eighth.tex)** にある。命題19.10で $C_1^{--}\to C_1^{++}$ の錐から第八対象への射を調べると、二候補では次数が 0 と 2 に分かれる。相対球状捻りの二乗が必要で、式 (18.5) の修正だけでは全八行は揃わない。さらに $C_1^{++}$ を $C_1^{--}$ に替え、対応する直線束を $\mathcal O(D_0+D_1+D_2)$ と取る。系19.11で同じ全同値が三球面を三曲線の次数 −1 の直線束へ移す。命題19.12は残る六余芯の像も与える。
 
-[命題20.11](papers/sections/products.tex) の積は、中心の p が可逆な固有対象の数値類が D₆ の中で張る階数が高々一であることから決まる。非消滅には [補題20.13](papers/sections/half-square.tex) が要る。全同値と三球面の像の証明に、§14 の二角形から閉開写像への比較は使わない。
+[命題17.11](papers/sections/products.tex) の積は、中心の p が可逆な固有対象の数値類が D₆ の中で張る階数が高々一であることから決まる。非消滅には [補題17.13](papers/sections/half-square.tex) が要る。全同値と三球面の像の証明に、§11 の二角形から閉開写像への比較は使わない。
 
-**五つの余芯の選び方は二種類ある。** 定理20.16は曲線の復元用。定理20.36は $C_1^{--},C_1^{+-},C_1^{-+},C_2^{-+},C_2^{--}$ からの射の消滅を課す。この右直交圏には三頂点の箙で表せる心があり、頂点単純は三球面である。心の有界導来圏と右直交圏は三角圏としても同値でない。原点で自明指標に対応する第四の球状対象は $\omega_{L_+\cup E_2\cup L_-}[1]$ で、埋め込み完全 Lagrangian 球面による実現は未解決。[命題20.39](papers/sections/mckay.tex) に余芯との射と四つの積を使う必要十分条件がある。
+**五つの余芯の選び方は二種類ある。** 定理18.1は曲線の復元用。定理20.1は $C_1^{--},C_1^{+-},C_1^{-+},C_2^{-+},C_2^{--}$ からの射の消滅を課す。この右直交圏には三頂点の箙で表せる心があり、頂点単純は三球面である。心の有界導来圏と右直交圏は三角圏としても同値でない。原点で自明指標に対応する第四の球状対象は $\omega_{L_+\cup E_2\cup L_-}[1]$ で、埋め込み完全 Lagrangian 球面による実現は未解決。[命題20.4](papers/sections/mckay.tex) に余芯との射と四つの積を使う必要十分条件がある。
 
 ## 再現方法
 
@@ -51,6 +63,6 @@ latexmk
 python3 scripts/check.py
 ```
 
-VS Code ではリポジトリ全体を開き、LaTeX Workshop から主稿をビルドする。出力は `build/sl2-logcy-mirror.pdf` と同名の SyncTeX。Git ではソースと[文献](papers/references.bib)を管理する。
+`latexmk` で両稿を組版する。個別には `latexmk papers/sl2-logcy-mirror.tex` または `latexmk papers/conic-bundles.tex` を使う。VS Code ではリポジトリ全体を開き、LaTeX Workshop から各稿をビルドする。共通の `preamble.tex` と `geometry.tex` の root は主稿を指す。出力は `build/sl2-logcy-mirror.pdf`、`build/conic-bundles.pdf` とそれぞれの SyncTeX。Git ではソースと[文献](papers/references.bib)を管理する。
 
-[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、三通りの余芯の消去順、三成分の鎖上の切断、三球面を認識する次数式、二つの生成系の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、McKay の乗法表、五段の表現、長さ30までの禁止道、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。
+[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、階数二の模型の逆写像・留数とフロップの座標、18次までの Laurent 定数項、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、三通りの余芯の消去順、三成分の鎖上の切断、三球面を認識する次数式、二つの生成系の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、McKay の乗法表、五段の表現、長さ30までの禁止道、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。
