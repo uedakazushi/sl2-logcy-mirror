@@ -27,7 +27,7 @@
 \newcommand{\cW}{\mathcal W}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分のミラー対称性\\固有写像の剛性と楕円型の算術的モノドロミー}
 \author{}
-\date{2026年12月22日\quad v0.1（研究草稿）}
+\date{2026年12月22日\quad v0.2（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,8 +37,9 @@
 含む面積不等式を証明し、等号なら局所系を係数とする交叉形式から向き付きの
 Newton 多角形を復元する。固有ホモトピー型と二周期化した圏の分類が一致する。
 台形については全圏のミラー同値を、射の次数が揃う切断の個数で特徴付ける。
-一方、楕円型では、実三球面の移送軌道が中間ホモロジーを有理数上で張り、
+一方、楕円型では、実三球面の移送軌道が中間ホモロジーを整数上で張り、
 中心を固定する自己同値の群が階数十二の平行移動部分を持つ算術群に全射する。
+滑らかな準射影ミラーがあれば平坦な楕円曲線族で有理切断を持つことを証明する。
 さらに二次切断の二族を二周期化の後も区別し、楕円型の七つの変形パラメータを
 八球面の射影周期から局所的に復元する。
 \end{abstract}
@@ -81,6 +82,11 @@ $A$ を誘導するとき
 中心が滑らかな平面にもかかわらず、非零対象は必ず正次数の自己射を持ち、
 滑らかな準射影ミラーは種数一の曲線の族となり、中央ファイバーが一次元なら少なくとも七成分を要する
 （命題\ref{prop:no-tilt}、定理\ref{th:fiber}）。
+定理\ref{th:full-integral}と系\ref{cor:comm-integral}では全平行移動を整数係数で決定する。
+定理\ref{th:marked-period}は楕円型の標識付き周期を大域的に解く。
+定理\ref{th:numerical}、\ref{th:flat-section}では固有対象の Euler 汎関数全体を
+中間ホモロジーと同定し、上の次元条件を除く。さらに定理\ref{th:generic-weights}で
+有理切断と巻き数の作用から一変数の Weierstrass 係数を得る。
 
 無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
 定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
@@ -120,6 +126,9 @@ conifold の平滑化に関してコンパクト台の写像類と球状対象�
 \input{sections/nccr}
 \input{sections/elliptic}
 \input{sections/hidden}
+\input{sections/lattice}
+\input{sections/numerical}
+\input{sections/generic}
 \input{sections/fricke}
 \input{sections/period}
 \bibliographystyle{alpha}
