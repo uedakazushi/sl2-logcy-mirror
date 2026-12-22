@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.5　日本語研究草稿
+2026-12-22 / v0.6　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
 
@@ -16,7 +16,7 @@
 | どこまで HMS が成立するか | [§13](papers/sections/pair.tex)・[§14](papers/sections/neck.tex) の二球面の同値と閉開写像の比較から、[定理16.1](papers/sections/third.tex) で三球面と [三曲線](papers/sections/axes.tex) の生成する部分圏の同値を証明。 |
 | 中心の作用まで一致するか | [§15](papers/sections/pair-center.tex) の冪零項と二次不変量、[定理16.7](papers/sections/detection.tex) の全非正次数での制限の単射性を用いる。三対象上で p↦U、q↦V+W、核は (pq)。強い R 線形性は未解決。 |
 | 全圏の生成元は何か | [§17](papers/sections/cocores.tex) で十四個の実余芯のうち八個を選んで生成。[§18](papers/sections/bounded.tex) で有界な余芯の自己射と半回転の積を計算。[§19](papers/sections/generators.tex) では八つの直線束で生成し、充満忠実な関手の存在に全 HMS を帰着。 |
-| 全圏での比較はどこまで進んだか | [式 (20.1)](papers/sections/comparison.tex) の一因子と七直線束も分裂生成する。[系20.5](papers/sections/corner.tex) は一般点の Euler 形式の行列式公式。[定理20.6](papers/sections/faces.tex) で全射複体を個別に同定。[命題20.11](papers/sections/products.tex) により二項積の比較に一つの非消滅が残る。 |
+| 全圏での比較はどこまで進んだか | [定理20.12](papers/sections/half-square.tex) で一因子と七直線束、八余芯の通常の積を同定。[定理20.16](papers/sections/marked.tex) で五対象の R 線形 HMS と、p≠0 上の全圏の HMS。[定理20.23](papers/sections/obstruction.tex) で行の選択を判別。底全体の全圏の HMS は未解決。 |
 | どの族が区別できるか | [§21](papers/sections/fricke.tex) の系21.3で楕円型、D₄ 型、単元階数二以上を整理。D₄ の中心の六係数は未決定。[§22](papers/sections/period.tex) は二つの二次切断族の標識付き局所周期座標。 |
 
 ### 楕円型の主問題
@@ -29,7 +29,9 @@ $y^2=x(x-p)^2+(pqx)^2$
 
 [§16](papers/sections/third.tex) の三対象は中央ファイバーの L₊、E₂、L₋ 上の次数 −1 の直線束に対応する。三対象の Hochschild 中心の被約化は三本の形式的な座標軸の和である。外側の対は p 軸へ、E₂ を含む二対はそれぞれ q 軸へ写る。全圏の比較では、三球面への射に加え、無限遠の楕円曲線上の [実閉曲線](papers/sections/ovals.tex) を使う。
 
-八対象の対応はまだ候補である。現在の核心は [式 (20.2)](papers/sections/products.tex) の積 $u_{X'}t$ が非零かどうかで、係数は $cp$、$c\in\mathbb C$ まで決まる。これが非零なら冪等元と中心を保ったコホモロジー代数の同型が得られる。全 wrapped HMS にはさらに高次積までの比較が必要である。特に [命題19.3](papers/sections/generators.tex) と系20.12により、各頂点の自己射が形式的でも生成系全体は形式的にならない。
+**中心を p で局所化すると全圏が同値になる。** [定理20.16・系20.19](papers/sections/marked.tex) は、一般ファイバーとともに q=0 の二成分、pq²=4 の節点も扱う。五対象の高次積を Lekili–Polishchuk の四点付き曲線で復元した。SH の階数は順に 1,3,4,3,1 で、一次の斉次自由基底の巻き数は 0,−1,−1 である。
+
+**底全体では対応の取り方が重要。** [式 (20.1)](papers/sections/comparison.tex) の二列はともに生成し、通常の積は全て一致するが、[式 (20.7)](papers/sections/obstruction.tex) の錐からの射の像が (p) と R になり、この八行を保つ同値は存在しない。最後の二つの余芯だけを $C_3^{++},C_3^{+-}$ に替えた式 (20.8) では、この像は両側で R になる。どちらの選択でも五対象 $X',V,U,Z_+,Z_-$ の生成する部分圏は底全体で同値である。次に扱うのは修正した五対象に $W',Y',A_+$ を加える問題である。五対象の曲線族の特異直線を含む開集合は $uv=qr^3,\ 1+2qr\ne0$ である。
 
 ## 再現方法
 
@@ -42,4 +44,4 @@ python3 scripts/check.py
 
 VS Code ではリポジトリ全体を開き、LaTeX Workshop から主稿をビルドする。出力は `build/sl2-logcy-mirror.pdf` と同名の SyncTeX。Git ではソースと[文献](papers/references.bib)を管理する。
 
-[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、余芯の消去順、八対象の多重次数の行列式、直像を保つ因子の加減、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。
+[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、余芯の消去順、八対象の多重次数の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。

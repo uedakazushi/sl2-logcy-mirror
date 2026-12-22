@@ -21,6 +21,10 @@ $H'=H_{E_1},\ F=H_{F_2}$ と略記する。
 \end{array}
 \end{equation}
 
+ここでは行ごとの比較を行う。全ての行を保った同値には
+定理\ref{th:cone-obstruction}の障害があり、そこで式\eqref{eq:new-choice}への
+変更も扱う。
+
 \begin{theorem}\label{th:match}
 \eqref{eq:match} の両列はそれぞれの圏を分裂生成する。
 次のデータは両列で一致する。
@@ -174,9 +178,9 @@ $\mathcal O(-D_2)$ の直像は零次で $pR$、一次で $R$ となる。
 \input{sections/corner}
 \input{sections/faces}
 \input{sections/products}
+\input{sections/half-square}
 
 \begin{corollary}\label{cor:matched-generator}
-\eqref{eq:match} の右列の和を $\mathcal G'$ とする。
 定理\ref{th:criterion}の第三条件で $\mathcal G$ を $\mathcal G'$ に替えてよい。
 $\operatorname{RHom}(\mathcal G',\mathcal G')$ も形式的でない。
 \end{corollary}
@@ -186,3 +190,6 @@ $\mathcal O\oplus\mathcal O(-S_+)$ である。
 命題\ref{prop:bundle-nonformal}の証明は、滑らかなファイバー上の次数一の切断を
 $S_+$ としてもそのまま成立する。
 \end{proof}
+
+\input{sections/marked}
+\input{sections/obstruction}

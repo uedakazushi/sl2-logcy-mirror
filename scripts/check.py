@@ -188,6 +188,13 @@ def generators_check():
         assert len(ends-disks)==1
         disks.update(ends)
     assert len(disks)==13
+    # With C3^{+tau} instead, the same last two relations recover C3^{-tau}.
+    alt={'A+','1++','1+-','1-+','2-+','2--','3++','3+-'}
+    for i,s,t in [(1,'+','+'),(1,'+','-'),(1,'-','+'),(2,'-','+'),(2,'-','-')]:
+        ends={str(i)+s+k for k in '+-'}|{str(i+1)+k+t for k in '+-'}
+        assert len(ends-alt)==1
+        alt.update(ends)
+    assert disks==alt
     # Rows are multidegrees on C0, F1, E1, F2, E2, L+, L-.
     O,T,H,P,E,S1,S2=tuple(tuple(int(i==j) for i in range(7)) for j in range(7))
     def add(*rows):
@@ -201,6 +208,8 @@ def generators_check():
         (0,0,1,-2,1,0,0)))]
     U,V,W,X,Y,Z1,Z2=lines=[(0,)*7,add(H,neg(T),neg(O)),sub(P,H),
         sub(P,O),sub(P,T),add(P,neg(O),neg(S1)),add(P,neg(O),neg(S2))]
+    assert sub(X,V)==add(O,D[0][1:],D[2][1:])
+    assert sub(X,U)==add(T,*(D[i][1:] for i in range(3)))
     assert add(V,D[2][1:])==W
     assert add(X,Y)==add(W,P,V)
     mult=(1,1,2,2,2,1,1)
@@ -240,6 +249,47 @@ def generators_check():
                               (W,X,[0],O),(W,Y,[1],T)]:
         reflect(a,b,steps,neg(target))
 
+def marked_check():
+    # Exact identities in independently chosen A,B,C,k and b=BC-AB.
+    for A,B,C,k in product(range(-3,4),repeat=4):
+        b=B*(C-A)
+        x=B*C
+        y=x*(F(k,2)-A)
+        rel=A*(C-B)-k*C
+        assert A*B**2-(A*A*B-k*A*B+b*A-k*b)==-B*rel
+        assert y*y-x*(x-b)**2-(F(k,2)*x)**2==x*A*B*rel
+        if rel==0 and x*(x-b)!=0:
+            assert A==F(k,2)-y/x
+            assert B==-(y+k*x/F(2))/(x-b) and C==-(y-k*x/F(2))/(x-b)
+    # Change of coordinates at the singular line, including the divisor d=0.
+    for A,r,C,q in product(map(F,range(-3,4)),repeat=4):
+        d=1+2*q*r
+        u=d*C-r
+        v=(d*d*A-2*q*r*(u+2*r))/2
+        p=r*(C-A)
+        assert d*d*(A*(C-r)-2*p*q*C)==2*(u*v-q*r**3)
+        if d:
+            assert C==(u+r)/d and A==(2*v+2*q*r*(u+2*r))/(d*d)
+        else:
+            assert u==-r and u
+    # The two sign changes on the four leaves after inverting p.
+    leaves=[(1,-1),(1,1),(3,-1),(3,1)]  # (i, product of the two signs)
+    for j,perm in [(1,[1,0,2,3]),(4,[0,1,3,2])]:
+        assert [leaves.index((i,-s if j in (i,i+1) else s))
+                for i,s in leaves]==perm
+
+    # Half-lines measured in counterclockwise quarters. The flow is clockwise.
+    def winding(start,end):
+        turns=(start-end)%4
+        assert turns in (1,3)
+        return (1-turns)//2
+    a=[winding(3,2),winding(1,2),winding(2,3),winding(0,3)]
+    b=[winding(3,2),winding(1,2),winding(2,1),winding(0,1)]
+    assert a==[0,-1,-1,0] and b==[0,-1,0,-1]
+    for j in [0,1]:
+        assert [-1-a[j]+b[j]+a[i]-b[i] for i in (2,3)]==[-2,0]
+    assert -1+a[3]-a[2]==0 and -1+b[3]-b[2]==-2
+
 def fricke_check():
     terms={(i,j,k) for i,j,k in product(range(7),repeat=3) if i+j+k<=6 and j-2*i-k==-4}
     top={v for v in terms if sum(v)==6}
@@ -260,5 +310,6 @@ if __name__=="__main__":
     model_check()
     three_spheres_check()
     generators_check()
+    marked_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, marked quadrics, uv=qr^3, cone weights, D4 weights")
