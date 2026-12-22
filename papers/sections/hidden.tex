@@ -7,7 +7,7 @@
 一意に構成する必要はない。
 
 \begin{theorem}\label{th:invisible}
-$\HH^0(\mathcal C)=\C[p,q]$ であり、全ての元が中心を点ごとに固定する部分群
+$\HH^0(\mathcal C)=\C[p,q]$ であり、中心を点ごとに固定する元のなす部分群
 $\mathcal M_0\subset\mathcal M$ の $\Gamma$ への像は $P_\Z$ に有限指数である。
 特に、$\mathcal M_0$ は非可換自由群を含み、そのホモロジー像の中の
 $\operatorname{Hom}(\Lambda/A_\Z,A_\Z)$ 方向の部分は階数十二である。
@@ -53,7 +53,7 @@ $0\ne D\in\mathcal C$ について $\operatorname{Hom}^i(D,D)\ne0$ となる
 $i>0$ がある。従ってホモロジー的切断も tilting 対象も存在しない。
 \end{proposition}
 \begin{proof}
-$R=\C[p,q]$ 上の線形模型と全射空間の有限生成性は
+$R=\C[p,q]$ 上の線形模型と全次数の射空間の有限生成性は
 \cite[Corollaries 5.8, 5.46]{pom} による。$M=\operatorname{RHom}(D,D)$ が
 非正次数に集中すると仮定する。$H^0(M)$ は単位射を含むので、その台の閉点 $z$ を取る。
 $D_z=D\otimes_R^{\mathbf L} k(z)$ を二変数の Koszul 複体で作る。
@@ -68,13 +68,28 @@ $H^0(M\otimes_R^{\mathbf L} k(z))=H^0(M)\otimes_R k(z)\ne0$ である。
 
 \begin{theorem}\label{th:fiber}
 $Y$ を滑らかな準射影多様体とし、$\mathcal C\simeq\operatorname{Perf}(Y)$ を仮定する。
-中心による射 $\pi:Y\to\operatorname{Spec}R=\A^2$ は射影的である。
+中心による射 $\pi:Y\to\operatorname{Spec}R=\A^2$ は射影的で、滑らかな一般ファイバーは連結な種数一の曲線である。切断の存在は仮定しない。
 上の斉次座標の原点におけるファイバーは、次元二以上の成分を含むか、
 少なくとも七つの既約曲線成分を持つ。
 \end{theorem}
 \begin{proof}
 次数零の対角層の自己射から $\Gamma(Y,\mathcal O_Y)=R$ であり、
-射影性は全射空間の有限生成性と \cite[Lemma A.1]{pom} による。
+射影性は全次数の射空間の有限生成性と \cite[Lemma A.1]{pom} による。
+$R$ は整域であり、$Y$ は連結である。射は支配的で、
+$\pi_*\mathcal O_Y=\mathcal O_{\A^2}$ なので Stein 分解によりファイバーは連結である。
+$d=\dim Y$ とする。固有台を持つ完全複体 $B$ と任意の完全複体 $P$ について
+Serre 双対性と前命題の Calabi--Yau 双対性を比較すると
+\[
+ \operatorname{RHom}(B\otimes\omega_Y^{-1},P[d])
+ \simeq\operatorname{RHom}(P,B)^{\vee_\C}
+ \simeq\operatorname{RHom}(B,P[3])
+\]
+である。最初の同型は滑らかな射影コンパクト化で $B$ を零延長し、$P$ を
+有界連接複体に延長して通常の双対性を適用しても得られる。
+米田の補題を点層に用いると $d=3$ である。一般滑らかさから一般ファイバー $C$ は
+滑らかな射影曲線で、$B=\mathcal O_C$ に用いると $\omega_Y|_C$ は自明である。
+法束も自明なので随伴公式から種数一となる。
+
 任意の移送球面 $K$ に対し中心は
 $HW^0(K,K)=\C$ に作用し、$p,q$ はともに零に写る。
 実際、閉開写像の零入力部分で、自己射には $K$ 上の微小摂動を使える。
@@ -83,7 +98,7 @@ $HW^0(K,K)=\C$ に作用し、$p,q$ はともに零に写る。
 従って対応する完全複体の各コホモロジー層は原点のファイバー上に支えられる。
 
 各 $K$ は $\chi\operatorname{Hom}^*(K,-)$ により $K_0(\mathcal C)$ 上の線形汎関数を与える。
-全射空間の有限次元性はコンパクトな側を巻かない計算と余芯生成
+全次数の射空間の有限次元性はコンパクトな側を巻かない計算と余芯生成
 \cite[Theorem 1.13]{gps} からも分かる。
 定理\ref{th:elliptic-spheres}の証明よりこれらの汎関数は有理数上で少なくとも八次元を張る。
 他方、ファイバーの次元が高々一で既約曲線成分が $r$ 個なら、この上に台を持つ

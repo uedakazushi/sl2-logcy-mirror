@@ -39,7 +39,8 @@ Newton 多角形を復元する。固有ホモトピー型と二周期化した�
 台形については全圏のミラー同値を、射の次数が揃う切断の個数で特徴付ける。
 一方、楕円型では、実三球面の移送軌道が中間ホモロジーを有理数上で張り、
 中心を固定する自己同値の群が階数十二の平行移動部分を持つ算術群に全射する。
-これから幾何的ミラーの一つのファイバーに対する制約を得る。
+さらに二次切断の二族を二周期化の後も区別し、楕円型の七つの変形パラメータを
+八球面の射影周期から局所的に復元する。
 \end{abstract}
 \tableofcontents
 
@@ -78,8 +79,14 @@ $A$ を誘導するとき
 有限指数を除いて現れ、しかも中心を固定する圏の自己同値で検出されることを示す。
 この群は自己同値群の部分群の\emph{商}である。
 中心が滑らかな平面にもかかわらず、非零対象は必ず正次数の自己射を持ち、
-滑らかな準射影ミラーの中央ファイバーが一次元なら少なくとも七成分を要する
+滑らかな準射影ミラーは種数一の曲線の族となり、中央ファイバーが一次元なら少なくとも七成分を要する
 （命題\ref{prop:no-tilt}、定理\ref{th:fiber}）。
+
+無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
+定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
+単元が定数だけであることを示す。これで系\ref{cor:list}の全ての行を区別できる。
+定理\ref{th:period}は、楕円型と $D_4$ 型で圏の同値類から消えた変形パラメータが
+標識付きの周期に残ることを示す。
 
 \subsection{先行研究と範囲}
 Chan--Pomerleano--Ueda \cite[Theorems 1.2--1.6]{cpu} は多角形の一般係数で
@@ -91,6 +98,9 @@ Ganatra--Pomerleano \cite{gp} のスペクトル系列と
 Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の有限性、次数零の計算、
 滑らかな Calabi--Yau 圏としての構造を使う。後者の Example 5.1 で扱う
 圏論的クレパント解消と、指定した幾何的ミラーとの同値を区別する。
+Fang--Sun--Zhou \cite[Theorem 1.2]{fsz} はトーリック Fano 軌道体の標準束と
+Givental ポテンシャルの場合に、RSTZ 骨格の Weinstein 近傍とマイクロ局所層の圏を扱う。
+本稿の台形には内部格子点がなく、同定すべき対象はアファイン完備化の全圏である。
 
 台形の代数側について、Iyama--Wemyss \cite[Theorem 1.12]{iw} は
 完備局所 $cA_n$ で因子の旗により modifying generator を分類し、
@@ -110,6 +120,8 @@ conifold の平滑化に関してコンパクト台の写像類と球状対象�
 \input{sections/nccr}
 \input{sections/elliptic}
 \input{sections/hidden}
+\input{sections/fricke}
+\input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
