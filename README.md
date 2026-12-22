@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.2　日本語研究草稿
+2026-12-22 / v0.3　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
 
@@ -13,7 +13,8 @@
 | 楕円型の圏はどんな対称性を持つか | [§6](papers/sections/elliptic.tex)・[§7](papers/sections/hidden.tex) の球面と中心固定作用。[§8](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。 |
 | 滑らかな準射影ミラーがあるなら何か | [§9](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§10](papers/sections/generic.tex) で巻き数、[§11](papers/sections/models.tex) で一般ファイバーを決定。[§12](papers/sections/resolution.tex) の系12.5で一つの圏に帰着。HMS は未証明。 |
 | ミラー候補で何が計算できるか | [§12](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |
-| どの族が区別できるか | [§13](papers/sections/fricke.tex) の系13.3で楕円型、D₄ 型、単元階数二以上を整理。D₄ の中心の六係数は未決定。[§14](papers/sections/period.tex) は二つの二次切断族の標識付き局所周期座標。 |
+| A 側とどこまで比較できたか | [§13](papers/sections/pair.tex) で実球面と移送球面の二対象が生成する部分圏のミラー同値を証明。形式変形の中心指標は一係数まで。点条件つき正則二角形の個数を計算し、閉開写像との比較が残る。 |
+| どの族が区別できるか | [§14](papers/sections/fricke.tex) の系14.3で楕円型、D₄ 型、単元階数二以上を整理。D₄ の中心の六係数は未決定。[§15](papers/sections/period.tex) は二つの二次切断族の標識付き局所周期座標。 |
 
 ### 楕円型の主問題
 
@@ -21,7 +22,7 @@
 
 $y^2=x(x-p)^2+(pqx)^2$
 
-の平面三次曲線による射影閉包を解消した三次元多様体。まず [定理11.1](papers/sections/models.tex) と [定理12.1・12.3、命題12.4](papers/sections/resolution.tex) を参照。二つの球状対象を A 側に実現し、二つの変形パラメータの積が中心座標になることを比較するのが次の目標である。
+の平面三次曲線による射影閉包を解消した三次元多様体。まず [定理11.1](papers/sections/models.tex) と [定理12.1・12.3、命題12.4](papers/sections/resolution.tex) を参照。[定理13.1](papers/sections/pair.tex) は二対象の部分圏の同値を与える。次は二つの変形パラメータの積の係数を閉開写像で決め、中心上で比較する。
 
 ## 再現方法
 

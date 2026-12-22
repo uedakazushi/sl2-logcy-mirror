@@ -27,7 +27,7 @@
 \newcommand{\cW}{\mathcal W}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分のミラー対称性\\楕円型ミラーの決定問題と固有写像の剛性}
 \author{}
-\date{2026年12月22日\quad v0.2（研究草稿）}
+\date{2026年12月22日\quad v0.3（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,7 +42,8 @@ Newton 多角形を復元する。固有ホモトピー型と二周期化した�
 滑らかな準射影ミラーが存在すれば、その中心上の一般ファイバーは
 $y^2=x(x-p)^2+(pqx)^2$ に限る。証明では余芯の行列式と $D_5$ の重み格子を比較する。
 この方程式のクレパント解消を構成し、幾何的ミラーの存在問題をその上の
-完全複体の圏との同値に帰着する。同値の構成は未解決である。
+完全複体の圏との同値に帰着する。さらに二本の弧から作った三球面と解消上の二本の曲線に対し、
+それぞれが生成する部分圏のミラー同値を証明する。全圏の同値は未解決である。
 \end{abstract}
 \tableofcontents
 
@@ -104,6 +105,16 @@ $D_5$ の重み格子の中で指数二の群が指数四の群に入ること�
 その自己射 dg 代数の形式性と、二つの相互一次変形の積として中心座標が現れる
 平坦族も得られる（定理\ref{th:formal}、命題\ref{prop:deform}）。
 
+定理\ref{th:pair}は二つの球状対象を同時に実現する部分圏のミラー同値である。
+アファイン二次曲面を一座標に射影し、補助的な二次式の二つの零点を囲む
+二本の弧を使う。両端の交点次数は二と一で、巻き数の差の絶対値が二である。
+この差が全ての高次積を消し、上の代数側の計算と一致する。
+この議論は幾何的ミラーの存在を仮定しない。
+形式変形上の中心指標の比較は一つの係数の非消滅に帰着する（命題\ref{prop:one-coefficient}）。
+命題\ref{prop:bigon}でこれに関係する正則二角形を分類する。
+\cite[Proposition 6.11]{ghhps}の相対演算と閉開写像の比較をこの状況に適用する
+作業は残っている。
+
 無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
 定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
 単元が定数だけであることを示す。これで系\ref{cor:list}の全ての行を区別できる。
@@ -157,6 +168,7 @@ conifold の平滑化に関してコンパクト台の写像類と球状対象�
 \input{sections/generic}
 \input{sections/models}
 \input{sections/resolution}
+\input{sections/pair}
 \input{sections/fricke}
 \input{sections/period}
 \bibliographystyle{alpha}
