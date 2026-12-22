@@ -216,6 +216,23 @@ def generators_check():
     assert [sum(x*y for x,y in zip(row,mult)) for row in lines]==[0,0,0,1,1,0,0]
     assert [row[3] for row in lines]==[0,0,1,1,1,1,1]
     assert [row[4:] for row in lines]==[(0,0,0)]*5+[(0,-1,0),(0,0,-1)]
+    # After contracting E2, the four degree tests differ on every leaf.
+    for i in [0,1,3]:
+        assert len({line[i] for line in (U,W,X,Y)})>1
+    assert [line[3] for line in (U,W,X,Y)]==[0,1,1,1]
+    # Euler tests on C0, F1, E1, F2 and the remaining two curves.
+    for c,d,e,h,l1,l2,chi in product(range(-1,2),repeat=7):
+        def chi_test(line):
+            return chi-sum(x*y for x,y in zip(line,(c,d,e,h,0,l1,l2)))
+        vanishing=all(chi_test(line)==0 for line in (W,X,Y,Z1,Z2))
+        assert vanishing==(c==d==e and l1==l2==0 and chi==h-e)
+        if vanishing:
+            assert chi_test(V)==h
+    # The upper bounds for H come from sections supported on one branch.
+    valency=(1,1,3,1)
+    bounds=tuple(min(line[i]+valency[i]-1 for line in (U,W,X,Y))
+                 for i in range(4))
+    assert bounds==(-1,-1,1,0) and sum(bounds)==-1
     # The extra class O_D3[-1] contributes c1 = -D3.
     matrix=[[F(x) for x in row] for row in
             [(1,)+row for row in lines]+[(0,)+neg(D[3][1:])]]
@@ -290,6 +307,20 @@ def marked_check():
         assert [-1-a[j]+b[j]+a[i]-b[i] for i in (2,3)]==[-2,0]
     assert -1+a[3]-a[2]==0 and -1+b[3]-b[2]==-2
 
+def node_check():
+    for r,s,w in product(map(F,range(-3,4)),repeat=3):
+        u,v=w*r,w*s
+        assert r*v==s*u
+        if 1-s*u:
+            p=r*s*(1-s*u)
+            q=(v-u)/(2*(1-s*u))
+            assert p==r*s*(1-r*s*w) and 2*q*(1-r*s*w)==w*(s-r)
+            if w:
+                a=1/w
+                assert (a*u,a*v)==(r,s)
+                assert p==a*a*u*v*(1-a*u*v)
+                assert 2*q*(1-a*u*v)==v-u
+
 def fricke_check():
     terms={(i,j,k) for i,j,k in product(range(7),repeat=3) if i+j+k<=6 and j-2*i-k==-4}
     top={v for v in terms if sum(v)==6}
@@ -311,5 +342,6 @@ if __name__=="__main__":
     three_spheres_check()
     generators_check()
     marked_check()
+    node_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, marked quadrics, uv=qr^3, cone weights, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, D4 weights")
