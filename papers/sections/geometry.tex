@@ -117,3 +117,34 @@ $K=E\otimes_R^{\mathbf L}D$ にこれを適用できる。
 $\operatorname{RHom}(P,K)\simeq\operatorname{RHom}(P,E)\otimes_R^{\mathbf L}D$
 であり、右辺は有界で各コホモロジーが $D$ 上有限生成である。
 \end{proof}
+
+\begin{corollary}\label{cor:rank-duality}
+$R$ が次元 $d$ の有限生成整域ならば、全ての $E,F\in\mathcal C$ に対して
+\[
+ \operatorname{rank}_R\operatorname{Hom}^j(E,F)
+       =\operatorname{rank}_R\operatorname{Hom}^{3-d-j}(F,E).
+\]
+特に $d\ne3$ のとき、自己射が次数零に集中する対象は中心の一般点で消える。
+従ってホモロジー的切断は存在せず、そのような対象の族で全圏を分裂生成することもできない。
+\end{corollary}
+\begin{proof}
+$M_{EF}=\operatorname{RHom}(E,F)$ と書く。
+$\operatorname{Spec}R$ の滑らかな閉点 $z$ の剰余体 $k$ は $R$ 上完全である。
+実際、その局所化は $z$ では正則パラメータの Koszul 複体で表され、他の点で零である。
+同じ分解から $\operatorname{RHom}_R(k,R)\simeq k[-d]$ を得る
+（一次元の行列式空間の基底を一つ選ぶ）。
+補題\ref{lem:shared-duality}を $P=E,\ K=F\otimes_R^{\mathbf L}k$ に適用すると
+\[
+ (M_{EF}\otimes_R^{\mathbf L}k)^{\vee_\C}
+ \simeq\operatorname{RHom}_R(k,M_{FE})[3]
+ \simeq(M_{FE}\otimes_R^{\mathbf L}k)[3-d].
+\]
+有限生成性と有界性により、両複体の全コホモロジーが局所自由な
+稠密開集合から $z$ を選べる。そこで次数 $-j$ を取れば階数公式を得る。
+
+$d\ne3$ で $\operatorname{Hom}^{3-d}(E,E)=0$ なら恒等射は一般点で零になる。
+一般点への局所化は完全関手であり、全圏を零にはしない。
+実際、生成元の dg 代数を分数体に局所化しても、
+補題\ref{lem:shared-localization}の対角加群の証明がそのまま適用でき、
+次数零の中心は分数体になる。従って結論を得る。
+\end{proof}

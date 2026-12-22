@@ -10,6 +10,7 @@
 | --- | --- |
 | Newton 多角形は何で決まるか | 独立稿 [§3](papers/sections/proper.tex) の固有写像の面積不等式・向き別の辺長差の上界・等号剛性、[§4](papers/sections/center.tex) の二周期化。通常のホモトピー型は面積だけで決まる。 |
 | 台形の全 wrapped HMS に何が必要か | 独立稿 [§5](papers/sections/nccr.tex) で切断数の上限とその達成に同値な HMS を証明。一般の上限達成は未証明。 |
+| 楕円型で次数零の代数に帰着できるか | [系2.5](papers/sections/geometry.tex) で、中心上の一般点で残る対象は必ず一次自己射を持つ。ホモロジー的切断も傾斜生成元も存在しない。全 HMS の証明を使わない。 |
 | 楕円型の圏はどんな対称性を持つか | [§3](papers/sections/elliptic.tex)・[§4](papers/sections/hidden.tex) の球面と中心固定作用。[§5](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。系5.7はこの族内で F³ を保つ移送を対の射影同型で実現する。 |
 | 滑らかな準射影ミラーがあるなら何か | [§6](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§7](papers/sections/generic.tex) で巻き数、[§8](papers/sections/models.tex) で一般ファイバーを決定。[§9](papers/sections/resolution.tex) の系9.5で一つの圏に帰着。 |
 | ミラー候補で何が計算できるか | [§9](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |

@@ -109,7 +109,7 @@ Pech--Rietsch \cite[Theorems 6.4, 9.1, §12]{pr-quad} により標準ミラー�
  W_{\mathrm{can}}=a+\frac ac+\frac{b^2}{ab-c},\qquad c(ab-c)\ne0 .
 \]
 四つの臨界点のうち一つがトーラスの外にあることは
-Pech--Rietsch--Williams \cite[§2.2, Proposition 2.3]{prw-quad} に明示されている。
+Pech--Rietsch--Williams \cite[§2.3, Proposition 2.3]{prw-quad} に明示されている。
 
 この一点をどこに加えるかを考える。$\mathfrak B$ は三曲線の収縮先で
 $d^2=ABC$ という局所方程式を持つ。三本の特異軸を同時に吹くと $Y_*$ となり、
@@ -138,14 +138,18 @@ Johnston \cite[Theorem 1.1]{john-period} の周期定理と $Q$ の量子周期 
 を得る。$z=1$ でこれは $p,2q$ の混合単項式の Laurent 定数項に等しい。
 この公式から二点の形式の核が零となり、二点と三点のトレースだけで
 $\C[z]$ 上の積が一意に決まる（命題\ref{prop:theta-trace}）。
-これは \cite[Remark 9.3]{gs-intrinsic} の一意性の問題に対する一例である。
+この一意性の問題は \cite[Remark 9.3]{gs-intrinsic} に提起されている。
+Arg\"uz--Bousseau \cite[§1.3.1, Theorems 3.2, 3.3]{ab-hdtv} は
+トーリック境界内の超曲面を吹いて得る対に対し、トレース形式の非退化性を通じて
+同じ二点・三点からの復元を証明した。本例ではトーリック模型を使えないため、
+混合トレースを実区間に値を取る函数のモーメントで表して非退化性を示す。
 
 \subsection{既存の構成の適用範囲}
 アファイン log Calabi--Yau 曲面では Varolg\"une\c{s} \cite{var} が
 次数付きの完全シンプレクティック模型からミラーを構成している。
-本稿の三次元の例には、トーラスを用いるいくつかの既存の定理を適用できない理由がある。
+三次元の本例では、境界の最深層が正次元であることが二つの形で効く。
 
-まず、この補空間には代数トーラスからの優勢射 $(\C^\times)^3\to X$ がない。
+まず、代数トーラスからの優勢射 $(\C^\times)^3\to X$ がない。
 実際、そのような射があれば $\eta$ の引き戻しは $(\PP^1)^3$ 上で
 トーリック境界に沿う対数三形式に延びる。各境界因子の一般点で $Q$ の固有性を使って
 射を延長し、局所方程式の対数微分を引き戻せば極は高々一位である。
@@ -154,7 +158,7 @@ $\C[z]$ 上の積が一意に決まる（命題\ref{prop:theta-trace}）。
 $W_5H^3(X)=H^3(X)$ であり、トーラスの三次は純重み六である。これは矛盾である。
 特に Keel--Yu \cite[Theorem 1.2]{ky} の開トーラスの仮定は満たされない。
 
-逆向きにも $X$ はより大きなトーラス内の閉部分多様体にならない。
+$X$ をより大きなトーラスに閉埋め込みすることもできない。
 実際、$Q$ の因子類を取ると $\mathcal O(X)^\times/\C^\times$ は $f$ で生成される。
 従って Gammage--Shende \cite[Theorem 1.0.1]{gammage-shende} の
 トーラス内の超曲面の定理は直接は使えない。また Gammage--Le
@@ -163,14 +167,23 @@ $W_5H^3(X)=H^3(X)$ であり、トーラスの三次は純重み六である。�
 本例では $\chi(X)=\chi(Q)-\chi(H)-\chi(S)+\chi(E)=-8$ である。
 これらは幾何的な仮定の違いであり、圏同値に対する障害を主張するものではない。
 
-Pomerleano \cite[Proposition 1.3, Corollary 1.4]{pom} の生成判定には
-特に有用な帰結がある。もし中心が自己射環に同型に写り、他の次数の自己射が消える
-対象があれば、$R$ は滑らかなので $\mathcal C\simeq\operatorname{Perf}(\A^2)$ となる。
+第二に、ホモロジー的切断と傾斜生成元の存在が問題になる。
+Pomerleano \cite[Theorem 5.47, Question 5.57]{pom} が背景とする極大退化の仮定を外すと、
+本例ではいずれも存在しない。実際、中心が自己射環に同型に写り、他の次数の自己射が消える
+対象があれば、$R$ は滑らかなので \cite[Proposition 1.3, Corollary 1.4]{pom} により
+$\mathcal C\simeq\operatorname{Perf}(\A^2)$ となる。
 しかし式\eqref{eq:real-sphere}の完全三球面の自己射は $H^*(S^3;\C)$ である。
 アファイン平面上で自己射の有限次元な完全複体は固有台を持ち、非零なら
 Serre 双対性により次数二の自己射を持つ。従ってこのようなホモロジー的切断は存在しない。
-本稿では一般ファイバー上の階数と次数の両方を扱う生成系を構成する。
-定理\ref{th:criterion}では、充満忠実性から生成を導く上記の判定と
+より強く、一般点で零にならない対象 $D$ には必ず一次の自己射がある。
+実際、固有対象に対する三次元の双対性を底の閉点で用いると、HMS に先立って
+\[
+ \operatorname{rank}_R\operatorname{Hom}^1(D,D)
+   =\operatorname{rank}_R\operatorname{Hom}^0(D,D)
+\]
+を得る（系\ref{cor:rank-duality}）。このため本稿では、一次の射を残し、
+一般ファイバー上の階数と次数の両方を扱う生成系を構成する。
+定理\ref{th:criterion}では、充満忠実性から生成を導くPomerleano の判定と
 本例の幾何的ミラーの一意性を、具体的な生成元の自己射 dg 代数による判定と結び付ける。
 
 \subsection{同値の構成}
@@ -198,9 +211,12 @@ Ganatra--Pardon--Shende \cite[Theorems 1.10, 1.13]{gps} の巻き付けの三角
 十四個の実余芯から八個の生成系を選ぶ（定理\ref{th:eight-disks}）。
 有界な一つの自己射は $\C[q,\varepsilon]/(\varepsilon^2)$、$|\varepsilon|=2$ である。
 他の七つは無限遠の $E$ 上に円を定め、円の交叉数が射の交代階数を与える
-（系\ref{cor:generic-euler}）。二つの法方向を同時に巻き付け、
-\cite[Lemma 4.36, Theorem 4.42 の証明]{pom} の短い弦からの生成と双対性を使って、
-式\eqref{eq:match}の八対象との間で各射複体を照合する（定理\ref{th:all-complexes}）。
+（系\ref{cor:generic-euler}）。Pomerleano \cite[Theorem 4.42]{pom} が一般に与えるのは射の有限生成性である。
+本例で必要なのは生成元の個数と次数である。面と角で余芯を同時に動かし、
+\cite[Lemma 4.36, (4.100)--(4.107)]{pom} の最低エネルギー項の計算を
+短い弦ごとに適用する。濾過と $f$ の巻き数を併用して二つの法方向の周数を分離し、
+双対性で関係を調べて式\eqref{eq:match}の八対象との射複体を照合する
+（定理\ref{th:corner}、\ref{th:all-complexes}）。
 
 二項積の比較は二つの三角形の係数に帰着する（定理\ref{th:two-products}）。
 鍵は $p$ が可逆な固有対象の数値類が $D_6$ の中で高々一方向しかないことである。
@@ -265,7 +281,7 @@ McMullen \cite[Corollary 4.4, Theorem 6.4]{mcmullen}、
 本例で各曲面の直交格子を別々に扱うと $D_5\oplus\Z(2\epsilon_0)$ しか得られず、
 $D_6$ における指数は二である。従って制限写像を延長する際に
 $\operatorname{Pic}^0(E)[2]$ の曖昧さがある。
-定理\ref{th:marked-period}では、同じ次数を持つ二因子の制限の差を
+定理\ref{th:marked-period}では、$E$ 上の次数が一致する二つの因子の制限の差を
 三サイクルの周期から読み取ってこの曖昧さを除く。制限の差は
 II 型の K3 退化の貼り合わせにも現れる \cite[Construction 4.3]{alex-eng} が、
 ここでは二つの法束の次数の和が $8+4=12$ であり、半安定退化の二成分とは状況が異なる。
