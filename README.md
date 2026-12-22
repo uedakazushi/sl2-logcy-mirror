@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.7　日本語研究草稿
+2026-12-22 / v0.8　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
 
@@ -14,7 +14,7 @@
 | 滑らかな準射影ミラーがあるなら何か | [§9](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§10](papers/sections/generic.tex) で巻き数、[§11](papers/sections/models.tex) で一般ファイバーを決定。[§12](papers/sections/resolution.tex) の系12.5で一つの圏に帰着。 |
 | ミラー候補で何が計算できるか | [§12](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |
 | 三球面には何が対応するか | [§13](papers/sections/pair.tex)・[§14](papers/sections/neck.tex) の二球面の同値と閉開写像の比較から、[定理16.1](papers/sections/third.tex) で三球面と [三曲線](papers/sections/axes.tex) の生成する部分圏の同値を証明。 |
-| 中心の作用まで一致するか | [§15](papers/sections/pair-center.tex) の冪零項と二次不変量、[定理16.7](papers/sections/detection.tex) の全非正次数での制限の単射性を用いる。三対象上で p↦U、q↦V+W、核は (pq)。強い R 線形性は未解決。 |
+| 中心の作用まで一致するか | [§15](papers/sections/pair-center.tex) の冪零項と二次不変量、[定理16.7](papers/sections/detection.tex) の全非正次数での制限の単射性を用いる。三対象上で p↦U、q↦V+W、核は (pq)。[系20.34](papers/sections/eighth.tex) は全圏の同値から三対象の R 線形同値を構成。 |
 | 全圏の生成元は何か | [§17](papers/sections/cocores.tex) で十四個の実余芯のうち八個を選んで生成。[§18](papers/sections/bounded.tex) で有界な余芯の自己射と半回転の積を計算。[§19](papers/sections/generators.tex) では八つの直線束で生成し、充満忠実な関手の存在に全 HMS を帰着。 |
 | 全圏での比較はどこまで進んだか | [定理20.12](papers/sections/half-square.tex) で一因子と七直線束、八余芯の通常の積を同定。[定理20.16](papers/sections/marked.tex) で五対象の R 線形 HMS と、p≠0 上の全圏の HMS。[定理20.23](papers/sections/obstruction.tex) で行の選択を判別。[定理20.24](papers/sections/seven.tex) で修正後の七対象、[定理20.28](papers/sections/eighth.tex) で楕円型の全 wrapped HMS の証明案を収録。 |
 | どの族が区別できるか | [§21](papers/sections/fricke.tex) の系21.3で楕円型、D₄ 型、単元階数二以上を整理。D₄ の中心の六係数は未決定。[§22](papers/sections/period.tex) は二つの二次切断族の標識付き局所周期座標。 |
@@ -33,7 +33,11 @@ $y^2=x(x-p)^2+(pqx)^2$
 
 **底全体では対応の取り方が重要。** [式 (20.1)](papers/sections/comparison.tex) の二列はともに生成し、通常の積は全て一致するが、[式 (20.7)](papers/sections/obstruction.tex) の錐からの射の像が (p) と R になり、この八行を保つ同値は存在しない。最後の二つの余芯だけを $C_3^{++},C_3^{+-}$ に替えた式 (20.8) では、この像は両側で R になる。どちらの選択でも五対象 $X',V,U,Z_+,Z_-$ の生成する部分圏は底全体で同値である。五対象の曲線族の特異直線を含む開集合は $uv=qr^3,\ 1+2qr\ne0$ である。
 
-**全圏への拡張には dg 商を二度使う。** [定理20.24・補題20.27](papers/sections/seven.tex) で特異直線上の制限米田加群を同定し、商の正次数消滅から七対象の自己射 dg 代数を復元する。次に [補題20.29–20.31](papers/sections/eighth.tex) で $E_2$ を一点に縮約し、第八対象の制限を球状捻りの二乗を許して認識する。[系20.32](papers/sections/eighth.tex) では p,q の定数倍を許して全同値を R 線形に取れることも示す。最後の同値は $A_+\mapsto\mathcal O_{D_3}[-1]$ を保つ。修正した七行を同時に保てるか、三球面の同値に制限できるかは未解決。
+**全圏への拡張には dg 商を二度使う。** [定理20.24・補題20.27](papers/sections/seven.tex) で特異直線上の制限米田加群を同定し、商の正次数消滅から七対象の自己射 dg 代数を復元する。次に [補題20.29–20.31](papers/sections/eighth.tex) で $E_2$ を一点に縮約し、第八対象の制限を二候補に絞る。[系20.32](papers/sections/eighth.tex) で p,q の定数倍を許して全同値を R 線形に取る。
+
+**八行を同時に指定できる対応は [式 (20.12)](papers/sections/eighth.tex)** にある。命題20.33で $C_1^{--}\to C_1^{++}$ の錐から第八対象への射を調べると、二候補では次数が 0 と 2 に分かれる。相対球状捻りの二乗が必要で、式 (20.8) の修正だけでは全八行は揃わない。さらに $C_1^{++}$ を $C_1^{--}$ に替え、対応する直線束を $\mathcal O(D_0+D_1+D_2)$ と取る。系20.34で同じ全同値が三球面を三曲線の次数 −1 の直線束へ移す。命題20.35は残る六余芯の像も与える。
+
+[命題20.11](papers/sections/products.tex) の積は、中心の p が可逆な固有対象の数値類が D₆ の中で張る階数が高々一であることから決まる。非消滅には [補題20.13](papers/sections/half-square.tex) が要る。全同値と三球面の像の証明に、§14 の二角形から閉開写像への比較は使わない。
 
 ## 再現方法
 
@@ -46,4 +50,4 @@ python3 scripts/check.py
 
 VS Code ではリポジトリ全体を開き、LaTeX Workshop から主稿をビルドする。出力は `build/sl2-logcy-mirror.pdf` と同名の SyncTeX。Git ではソースと[文献](papers/references.bib)を管理する。
 
-[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、余芯の消去順、八対象の多重次数の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。
+[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、三通りの余芯の消去順、三成分の鎖上の切断、三球面を認識する次数式、二つの生成系の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。

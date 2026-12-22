@@ -195,6 +195,12 @@ def generators_check():
         assert len(ends-alt)==1
         alt.update(ends)
     assert disks==alt
+    actual={'A+','1--','1+-','1-+','2-+','2--','3++','3+-'}
+    for i,s,t in [(1,'-','+'),(1,'+','+'),(1,'+','-'),(2,'-','+'),(2,'-','-')]:
+        ends={str(i)+s+k for k in '+-'}|{str(i+1)+k+t for k in '+-'}
+        assert len(ends-actual)==1
+        actual.update(ends)
+    assert disks==actual
     # Rows are multidegrees on C0, F1, E1, F2, E2, L+, L-.
     O,T,H,P,E,S1,S2=tuple(tuple(int(i==j) for i in range(7)) for j in range(7))
     def add(*rows):
@@ -216,6 +222,22 @@ def generators_check():
     assert [sum(x*y for x,y in zip(row,mult)) for row in lines]==[0,0,0,1,1,0,0]
     assert [row[3] for row in lines]==[0,0,1,1,1,1,1]
     assert [row[4:] for row in lines]==[(0,0,0)]*5+[(0,-1,0),(0,0,-1)]
+    L=add(*(D[i][1:] for i in range(3)))
+    assert L==sub(sub(P,O),T)==add(V,W)
+    assert L[:3]==(-1,-1,0) and L[3:]==(1,0,0,0)
+    # Sections on C0--E1--F1. Remove negative degree components first
+    # and impose vanishing on adjacent components at the separating nodes.
+    def no_sections_on_chain(line):
+        adj={0:{2},1:{2},2:{0,1}}
+        remaining=set(adj)
+        while remaining:
+            killed={i for i in remaining if line[i]<len(adj[i]-remaining)}
+            if not killed:
+                return False
+            remaining-=killed
+        return True
+    for row in (V,W,X,Y,Z1,Z2):
+        assert sum(row[:3])==-1 and no_sections_on_chain(row)
     # After contracting E2, the four degree tests differ on every leaf.
     for i in [0,1,3]:
         assert len({line[i] for line in (U,W,X,Y)})>1
@@ -228,24 +250,32 @@ def generators_check():
         assert vanishing==(c==d==e and l1==l2==0 and chi==h-e)
         if vanishing:
             assert chi_test(V)==h
+        if all(chi_test(line)==0 for line in (W,X,Y)):
+            assert chi_test(V)==h and chi_test(L)==e
+            assert (chi_test(Z1),chi_test(Z2))==(l1,l2)
+            if chi_test(V)==chi_test(L)==0:
+                assert c==d==e==h==chi==0
     # The upper bounds for H come from sections supported on one branch.
     valency=(1,1,3,1)
     bounds=tuple(min(line[i]+valency[i]-1 for line in (U,W,X,Y))
                  for i in range(4))
     assert bounds==(-1,-1,1,0) and sum(bounds)==-1
     # The extra class O_D3[-1] contributes c1 = -D3.
-    matrix=[[F(x) for x in row] for row in
-            [(1,)+row for row in lines]+[(0,)+neg(D[3][1:])]]
-    det=1
-    for i in range(8):
-        j=next(k for k in range(i,8) if matrix[k][i])
-        matrix[i],matrix[j]=matrix[j],matrix[i]
-        pivot=matrix[i][i]
-        det*=pivot if i==j else -pivot
-        for k in range(i+1,8):
-            ratio=matrix[k][i]/pivot
-            matrix[k]=[x-ratio*y for x,y in zip(matrix[k],matrix[i])]
-    assert abs(det)==1
+    def determinant_for(vertices):
+        matrix=[[F(x) for x in row] for row in
+                [(1,)+row for row in vertices]+[(0,)+neg(D[3][1:])]]
+        det=1
+        for i in range(8):
+            j=next(k for k in range(i,8) if matrix[k][i])
+            matrix[i],matrix[j]=matrix[j],matrix[i]
+            pivot=matrix[i][i]
+            det*=pivot if i==j else -pivot
+            for k in range(i+1,8):
+                ratio=matrix[k][i]/pivot
+                matrix[k]=[x-ratio*y for x,y in zip(matrix[k],matrix[i])]
+        return det
+    assert abs(determinant_for(lines))==1
+    assert determinant_for([L,*lines[1:]])==-determinant_for(lines)
     def reflect(a,b,indices,target,sign=1):
         v=sub(a,b)
         for i in indices:
@@ -344,4 +374,4 @@ if __name__=="__main__":
     marked_check()
     node_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination, multidegrees, determinant, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, D4 weights")
