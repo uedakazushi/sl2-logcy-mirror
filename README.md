@@ -1,6 +1,6 @@
 # SL₂ の log Calabi–Yau 開部分のミラー対称性
 
-2026-12-22 / v0.10　日本語研究草稿
+2026-12-22 / v0.11　日本語研究草稿
 
 [研究方針](00_research_plan.md) → [主稿](papers/sl2-logcy-mirror.tex)・[円錐曲線束の独立稿](papers/conic-bundles.tex)・[研究ノート](01_research_notes.md)・[作業指示](AGENTS.md)
 
@@ -8,9 +8,9 @@
 
 | 問い | 現在の結論 |
 | --- | --- |
-| Newton 多角形は何で決まるか | 独立稿 [§3](papers/sections/proper.tex) の固有写像の面積不等式と等号剛性、[§4](papers/sections/center.tex) の二周期化。通常のホモトピー型は面積だけで決まる。 |
+| Newton 多角形は何で決まるか | 独立稿 [§3](papers/sections/proper.tex) の固有写像の面積不等式・向き別の辺長差の上界・等号剛性、[§4](papers/sections/center.tex) の二周期化。通常のホモトピー型は面積だけで決まる。 |
 | 台形の全 wrapped HMS に何が必要か | 独立稿 [§5](papers/sections/nccr.tex) で切断数の上限とその達成に同値な HMS を証明。一般の上限達成は未証明。 |
-| 楕円型の圏はどんな対称性を持つか | [§3](papers/sections/elliptic.tex)・[§4](papers/sections/hidden.tex) の球面と中心固定作用。[§5](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。 |
+| 楕円型の圏はどんな対称性を持つか | [§3](papers/sections/elliptic.tex)・[§4](papers/sections/hidden.tex) の球面と中心固定作用。[§5](papers/sections/lattice.tex) で整数モノドロミー像、31個の部分トーラスを除く標識付きモジュライ、周期による大域復元。系5.7はこの族内で F³ を保つ移送を対の射影同型で実現する。 |
 | 滑らかな準射影ミラーがあるなら何か | [§6](papers/sections/numerical.tex) で数値格子と平坦性・有理切断、[§7](papers/sections/generic.tex) で巻き数、[§8](papers/sections/models.tex) で一般ファイバーを決定。[§9](papers/sections/resolution.tex) の系9.5で一つの圏に帰着。 |
 | ミラー候補で何が計算できるか | [§9](papers/sections/resolution.tex) でクレパント解消、七成分、二対象の形式性、平坦変形と D₆ 格子を独立に構成・計算。 |
 | 三球面には何が対応するか | [§10](papers/sections/pair.tex)・[§11](papers/sections/neck.tex) の二球面の同値と閉開写像の比較から、[定理13.1](papers/sections/third.tex) で三球面と [三曲線](papers/sections/axes.tex) の生成する部分圏の同値を証明。 |
@@ -22,7 +22,7 @@
 
 ### 論文の読み方
 
-主稿の定理 A は全圏の同値、定理 B は階数二のミラーと三球面の対応である。解消の幾何だけを読むには [§9.4](papers/sections/bidegree.tex) から始められる。次の表の中央二列は圏同値の構成に依存しない。
+主稿の定理 A は全圏の同値、定理 B は階数二のミラーと三球面の対応である。解消の幾何だけを読むには [§9.4](papers/sections/bidegree.tex) から始められる。[§9.5](papers/sections/bidegree.tex) で射影二次曲面の標準ミラーと比較する。次の表の最後の列だけが圏同値に依存する。
 
 | 最初に吹く軸（式 (9.11)） | 対称な解消からフロップする曲線 | 最初に吹く軸の底での像 | 往復に対応する逆球状捻りの対象 |
 | --- | --- | --- | --- |
@@ -31,6 +31,8 @@
 | C | E₂ | q=0 | Kₘ |
 
 [定理9.7・命題9.8](papers/sections/bidegree.tex) は Hori–Vafa 模型 $pu(1-u)v(2q-v)=1$ の二重次数 (2,2) の閉包を使う。被約特異集合を一度に吹いた解消と三次曲線の解消が底上で同型になる。表の最後の列と、特異三軸への収縮の導来直像の核が五余芯の右直交圏に一致することは [系20.5](papers/sections/mckay.tex) による。球状捻りは圏論的に取る。
+
+[定理9.9・系9.10](papers/sections/bidegree.tex) では Pech–Rietsch の三項をどう割り当てるかを固定すると、四解消のうち標準ミラーの指定の開同型が延びるものが一つに決まる。臨界スキームは四解消とも p=q, p⁴=4p。[命題9.11](papers/sections/bidegree.tex) は Gross–Siebert の二つの原始テータ函数の全混合トレースと二点形式の非退化性を与える。Floer 基底全体の同定と Fukaya–Seidel 圏の同値は主張しない。
 
 ### 楕円型の主問題
 
@@ -65,4 +67,4 @@ python3 scripts/check.py
 
 `latexmk` で両稿を組版する。個別には `latexmk papers/sl2-logcy-mirror.tex` または `latexmk papers/conic-bundles.tex` を使う。VS Code ではリポジトリ全体を開き、LaTeX Workshop から各稿をビルドする。共通の `preamble.tex` と `geometry.tex` の root は主稿を指す。出力は `build/sl2-logcy-mirror.pdf`、`build/conic-bundles.pdf` とそれぞれの SyncTeX。Git ではソースと[文献](papers/references.bib)を管理する。
 
-[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、階数二の模型の逆写像・留数とフロップの座標、18次までの Laurent 定数項、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、三通りの余芯の消去順、三成分の鎖上の切断、三球面を認識する次数式、二つの生成系の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、McKay の乗法表、五段の表現、長さ30までの禁止道、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。
+[検算](scripts/check.py) は61多角形の有理指標での符号の跳び、30台形の双対半群の有限範囲、126組の固有値での補間と端点変換、偶数符号変更群の跡、D₆ の部分格子の指数、判別式の係数、座標変換とブローアップの各チャートでの代入、階数二の模型の逆写像・留数とフロップの座標、標準ミラーの座標と逆写像の有理点での代入、総次数18までの混合・和の Laurent 定数項、三球面の交点次数と巻き数、三曲線の遠端座標、不変函数の小行列式、長さ14までの巡回語、臨界点の指数、三通りの余芯の消去順、三成分の鎖上の切断、三球面を認識する次数式、二つの生成系の行列式、直像を保つ因子の加減、四点付き曲線の二式と特異直線の座標変換、二通りの余芯と錐の巻き数、節点への座標変換、第八対象の Euler 数と次数の上界、McKay の乗法表、五段の表現、長さ30までの禁止道、D₄ の可能単項式を確認する。位相・Floer 理論・HMS の証明を機械検証するものではない。

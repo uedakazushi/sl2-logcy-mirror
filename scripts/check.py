@@ -1,7 +1,7 @@
 """Exact checks for selected identities for SL2 log CY mirrors. Python >=3.9."""
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
-from math import factorial, gcd, prod
+from math import comb, factorial, gcd, prod
 
 def polygon_check(vertices):
     normals = []
@@ -150,20 +150,52 @@ def compactification_check():
         A,B,C,d=z*b,b,a*a*z*b*b,a*z*b*b
         assert (R*R*z,R*z*B,z*B)==(C,d,A)
         assert d*d==A*B*C
+    # The canonical quadric charts extend across both coordinate divisors.
+    for a,b,c in product(nz+[F(0)],nz+[F(0)],nz):
+        delta=a*b-c
+        if not delta:
+            continue
+        d=a*b/delta
+        h=1-d
+        assert h==-c/delta
+        for axis,p,v,u,R,z,B in [
+            ("C",b*b/delta,a,a/c,-b,-1/c,c*a/delta),
+            ("A",a,a/c,b*b/delta,-b*c/delta**2,-delta**2/c,a/delta),
+        ]:
+            assert R*z*B==d and z and p+u+v==a+a/c+b*b/delta
+            A,C=(z*B,R*R*z) if axis=="C" else (R*R*z,z*B)
+            assert (A,B,C)==(h*u,-h*v,p/h) and A*B*C==d*d
+            if axis=="C":
+                assert (-B/h,-R,-1/z)==(a,b,c)
+            else:
+                assert (z*B*h,R*z,-z*h*h)==(a,b,c)
+                assert (-B,-A,C)==(h*v,-h*u,p/h)  # B-first chart
+            if a*b:
+                lam=c/(a*b)
+                assert p*lam*(1-lam)*v*u==1
+            if (a,b,c)==(0,0,-1):
+                assert (R,z,B)==(0,1,0)
     # Independent Laurent expansion of the sum of the two potentials.
     P={(1,0,0):1,(0,1,0):1,(-1,-1,1):1,(-1,-1,0):2,(-1,-1,-1):1}
     origin=(0,0,0)
-    power={origin:1}
+    second=dict(P)
+    del second[(1,0,0)]
+    def multiply(left,right):
+        acc={}
+        for i,c in left.items():
+            for j,e in right.items():
+                h=tuple(x+y for x,y in zip(i,j))
+                acc[h]=acc.get(h,0)+c*e
+        return acc
+    power=terms={origin:1}
     for k in range(19):
+        for a in range(19-k):
+            assert terms.get((-a,0,0),0)==(comb(2*a,a)**2 if k==2*a else 0)
         m=k//3
         expected=0 if k%3 else factorial(k)*factorial(2*m)//factorial(m)**5
         assert power.get(origin,0)==expected
-        nxt={}
-        for i,c in power.items():
-            for j,e in P.items():
-                h=tuple(x+y for x,y in zip(i,j))
-                nxt[h]=nxt.get(h,0)+c*e
-        power=nxt
+        terms=multiply(terms,second)
+        power=multiply(power,P)
 
 def three_spheres_check():
     # Angles and phase lifts in units of pi, with the middle arc shifted by one.
@@ -473,4 +505,4 @@ if __name__=="__main__":
     node_check()
     mckay_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")

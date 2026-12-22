@@ -16,7 +16,13 @@ $A=f_*:N\to N$ は単射であり、$d=|\det A|$ は $|k|$ を割る。さらに
 \begin{equation}\label{eq:area-degree}
  \operatorname{Area}(P)\ \ge\ d\,\operatorname{Area}(Q).
 \end{equation}
-等号ならば $P\equiv\operatorname{sgn}(k)A^t Q$ である。
+さらに $D'=\operatorname{sgn}(k)A^tQ$ と置き、原始内法線 $n$ の辺の格子長を
+$l_P(n)$ と書く（辺がなければ零）。任意の原始 $n\in N$ について
+\begin{equation}\label{eq:edge-defect}
+ \big|l_P(n)-l_{D'}(n)\big|+\big|l_P(-n)-l_{D'}(-n)\big|
+ \le 2\big(\operatorname{Area}(P)-d\,\operatorname{Area}(Q)\big).
+\end{equation}
+特に \eqref{eq:area-degree} が等号ならば $P\equiv D'$ である。
 逆に、$\det A\ne0$、$\varepsilon=\pm1$、
 $P\equiv\varepsilon A^t Q$ ならば、基本群上 $A$ を誘導する
 次数 $\varepsilon d$ の滑らかな固有被覆写像が存在する。
@@ -174,8 +180,7 @@ $\pi_*\mathcal O_{\widetilde D}$ の当該固有直線束を $R$ とする。
 \end{proof}
 
 \subsection{無向の長さと向きの分離}
-原始ベクトル $n\in N$ に対して、この内法線を持つ辺の長さを
-$l_P(n)$ と書く。辺がなければ零とする。
+
 非自明な指標全体での根基次元から、値が正となる円周
 $\{\chi:\chi(n)=1\}$ が分かる。原始性により各円周から $n$ が
 符号を除いて分かり、他の円周との交点を避けて読んだ値は
@@ -221,9 +226,21 @@ $W_{G\circ\phi_A}$ であり、Newton 多角形は $A^t Q$ となる。
 実際、非零の類と非零に対をなす双対局所系の通常コホモロジーの類を
 Poincaré 双対性で選び、両方を引き戻せば積分が $k/d$ 倍される。
 従って \eqref{eq:twisted-dim} から \eqref{eq:area-degree} を得る。
-等号なら全ての非自明な $\chi$ で同型である。根基次元は一致し、
-符号数は $\operatorname{sgn}(k)$ 倍されるから、直前の復元により
-$P\equiv\operatorname{sgn}(k)A^tQ$ となる。
+
+像の余次元を $\delta=2(\operatorname{Area}(P)-d\operatorname{Area}(Q))$ とする。
+形式をこの像に制限すると、正負の指数はそれぞれ $0$ 以上 $\delta$ 以下だけ減る。
+従って符号数の変化の絶対値は $\delta$ 以下である。根基次元の変化も
+二つの減少量の和から $\delta$ を引いたものなので絶対値が $\delta$ 以下である。
+制限した形式の根基次元と壁の外での有限位数指標の符号数には
+$D'$ の公式が使える。実際、$k<0$ のとき $A^tQ$ を反転すれば
+根基次元を保って符号数が反転する。
+
+$x=l_P(n)-l_{D'}(n)$、$y=l_P(-n)-l_{D'}(-n)$ と置く。
+$\chi(n)=1$ の円周上で他の壁を避けると、根基次元の比較から
+$|x+y|\le\delta$ を得る。円周の両側での符号数の差を比較すると、
+跳びの差の絶対値は $2\delta$ 以下なので $2|x-y|\le2\delta$ である。
+$\max(|x+y|,|x-y|)=|x|+|y|$ から \eqref{eq:edge-defect} が従う。
+$\delta=0$ なら全ての向きで長さが一致し、直前の復元により $P\equiv D'$ となる。
 
 逆に正符号なら、単項式倍を $u$ で吸収し、補題\ref{lem:deform} の
 係数変形で $W_F$ から $W_{G\circ\phi_A}$ へ向きを保つ微分同相を取る。
@@ -234,6 +251,13 @@ $G$ の係数を共役した多項式を $\bar G$ とし、
 $W_{\bar G}$ から $W_G$ への複素共役は複素次元が三なので向きを逆にし、
 基本群上は $-I$ を誘導する。合成は求める写像である。
 \end{proof}
+
+\paragraph{面積に差がある例}
+$P=\operatorname{conv}\{(0,0),(m,0),(0,1)\}$、$m\ge1$ とし、$Q$ を中心対称とする。
+$D'$ も中心対称なので、$n=(0,1)$ に対して $l_{D'}(n)=l_{D'}(-n)=r$ である。
+式\eqref{eq:edge-defect}の左辺は $|m-r|+r\ge m$、右辺は
+$m-2d\operatorname{Area}(Q)<m$ となる。従って $W_F$ から $W_G$ への
+非零次数の固有写像は存在しない。
 
 \begin{corollary}\label{cor:proper-class}
 $W_F,W_G$ が固有ホモトピー同値であること、両方向に非零次数の
