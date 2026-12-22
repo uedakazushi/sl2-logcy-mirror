@@ -1,0 +1,295 @@
+% !TeX root = ../sl2-logcy-mirror.tex
+\section{台形の全 wrapped HMS を判定する対象数}\label{sec:nccr}
+
+$a\ge 1$ とし、$P=Q_{a,1}$ の場合を扱う。
+本節の目的は、異なる切断の間の Floer 積を一つずつ計算せずに
+全圏の同値を証明するための必要十分条件を与えることである。
+ここで対象の存在は未解決の部分として残る。以下 $F$ は面非退化とする。
+
+双対半群の生成元を
+\[
+ b=(1,0,0),\quad c=(-1,1-a,a),\quad z=(0,-1,1),\quad w=(0,1,0)
+\]
+と書き、対応する単項式にも同じ記号を用いる。
+実際、$(m,n,t)$ の条件は $t\ge\max(0,-am)$、
+$n+t\ge\max(0,-m)$ である。$m\ge0$ なら $mb$、
+$m<0$ なら $(-m)c$ を引けば $z,w$ の非負整数結合になる。
+高さ指標の単項式は $zw$ であるから、中心環は
+\[
+ R=\C[b,c,z,w,(zw-1)^{-1}]/(bc-z^a w).
+\]
+鏡のスタックを次のように固定する。
+\[
+ \mathcal X_a=
+ \left[\{(r,s,\rho,\sigma)\in\A^4\mid (r,s)\ne(0,0),\
+                 rs\rho\sigma\ne1\}/\Gm\right],
+ \qquad\text{重み }(1,a,-1,-a).
+\]
+これは重み付き射影直線上の
+$\mathcal O(-1)\oplus\mathcal O(-a)$ の全空間の開部分である。
+
+$\mathcal C=\operatorname{Perf}(\cW(W_F))$ とする。次数は留数形式のものを使う。
+対象 $E$ が\emph{ホモロジー的切断}であるとは、中心の作用
+$R=\HH^0(\mathcal C)\to\operatorname{Hom}^0(E,E)$ が同型で、
+他の次数の自己射が消えることとする。幾何的な切断であることは要求しない。
+この意味での一つの切断は \cite[Theorems 1.2, 1.5]{cpu} によって得られる。
+
+\begin{theorem}\label{th:nccr}
+互いに同型でないホモロジー的切断の有限族 $E_0,\ldots,E_{h-1}$ が
+\begin{equation}\label{eq:nccr-conc}
+ \operatorname{Hom}^q(E_i,E_j)=0\quad (q\ne0,\ 0\le i,j<h)
+\end{equation}
+を満たすとき $h\le a+1$ である。
+等号を達成する族が存在することと、$\C$ 線形の dg 森田同値
+\[
+ \mathcal C\simeq\operatorname{Perf}(\mathcal X_a)
+\]
+が存在することは同値である。等号を達成するどの族も全圏を分裂生成し、
+その直和の自己準同型代数は $R$ 上で
+\begin{equation}\label{eq:nccr-alg}
+ \Lambda_a=\operatorname{End}_R\left(\bigoplus_{j=0}^{a}(b,z^j)\right)
+\end{equation}
+に同型である。
+\end{theorem}
+
+\subsection{滑らかな開集合と極大 Cohen--Macaulay 性}
+
+使う圏論的入力を明記する。正の log Calabi--Yau 対の補空間について、
+\cite[Theorem 5.5, Corollaries 5.8, 5.46]{pom} により $\mathcal C$ は
+コンパクト生成元を持つ滑らかな $3$-Calabi--Yau 圏で、$R$ 線形の
+dg 模型が取れ、二対象間の全コホモロジーは $R$ 上有限生成である。
+以下 $\operatorname{RHom}$ で射複体を表す。
+
+\begin{lemma}\label{lem:nccr-open}
+$E$ を一つのホモロジー的切断とする。
+$f\in R\setminus\{0\}$ について $\operatorname{Spec} R_f$ が滑らかならば、
+$\operatorname{RHom}(E,-)$ は中心を $f$ で局所化した圏の冪等完備化から
+$\operatorname{Perf}(R_f)$ への同値を与える。
+\end{lemma}
+\begin{proof}
+生成元の dg 代数を $B$ とし、$B_f=B\otimes_R R_f$ と置く。
+$B^e=B^{\mathrm{op}}\otimes_\C B$ から $B_f^e$ への移行は
+左右の $f$ を可逆にする平坦局所化である。
+対角加群 $B$ は $B_f$ に移り、完全加群の双対はこの局所化と可換である。
+従って滑らかさと Calabi--Yau 同型は保たれる。
+同様に対角加群から自分自身への導来射を取ると
+$\HH^*(B_f)=\HH^*(B)_f$ を得る。ここで左右の $f$ は対角上で一致する。
+特に次数零は整域 $R_f$ である。
+完全加群の間の射は局所化と可換なので、全射空間の有限生成性も
+有限個の錐と直和因子への移行により従う。
+
+$E_f$ の自己射 dg 代数は次数零に集中するコホモロジーを持ち、
+切断によって $R_f$ と擬同型である。$R_f$ は正則であるから
+$\operatorname{RHom}(E_f,-)$ は完全加群に値を取り、
+$E_f$ の生成する部分圏の包含に右随伴を与える。
+$\operatorname{Spec}\HH^0(B_f)$ の連結性と
+\cite[Lemma 5.13]{pom} により、この部分圏が全圏である。
+\end{proof}
+
+\begin{lemma}\label{lem:nccr-mcm}
+\eqref{eq:nccr-conc} の下で $M_{ij}=\operatorname{Hom}^0(E_i,E_j)$ は
+階数一の極大 Cohen--Macaulay 加群であり、合成による写像
+\begin{equation}\label{eq:nccr-composition}
+ M_{ij}\longrightarrow\operatorname{Hom}_R(M_{0i},M_{0j})
+\end{equation}
+は同型である。
+\end{lemma}
+\begin{proof}
+まず滑らかな主開集合上で補題\ref{lem:nccr-open}を $E_0$ に適用する。
+$E_i$ の像は $(M_{0i})_f$ であり、その導来自己射は $R_f$ に等しい。
+各点の剰余体に導来基底変換すると、完全複体の自己射も基底変換と可換なので、
+ファイバーは一次元の空間のシフトとなる。各局所環で最小自由複体を取れば
+自由加群一つのシフトである。元が次数零の加群なのでシフトは零である。
+従って滑らかな部分ではすべて直線束となり、
+\eqref{eq:nccr-composition} は同値の充満忠実性により同型である。
+
+次に任意の閉点で深さを調べる。Noether 正規化の三座標から
+この点での値を引いて $t_1,t_2,t_3$ とし、$D=R/(t_1,t_2,t_3)$ とする。
+$R$ は三次元の Cohen--Macaulay 環で $D$ は有限次元だから、
+この列は正則列である。対象 $K=E_i\otimes_R^{\mathbf L}D$ は Koszul 複体で作れ、
+どの対象との射も全コホモロジーが $\C$ 上有限次元となる。
+従って滑らかな Calabi--Yau 圏の固有対象に対する双対性により
+\[
+ \operatorname{RHom}(E_j,K)^{\vee_\C}
+ \simeq\operatorname{RHom}(K,E_j[3]).
+\]
+実際、$B$ の完全右加群 $P$ と $\C$ 上完全な右加群 $K$ に対して、
+対角の双対 $B^!=\operatorname{RHom}_{B^e}(B,B^e)$ を用いると
+\[
+ \operatorname{RHom}_B(P,K)^{\vee_\C}
+ \simeq P\otimes_B^{\mathbf L}K^{\vee_\C}
+ \simeq \operatorname{RHom}_B(K\otimes_B^{\mathbf L}B^!,P).
+\]
+第二の同型は対角の完全分解に対するテンソルと Hom の随伴であり、
+自由両側加群の項では $\operatorname{RHom}_\C(K,P)=P\otimes_\C K^{\vee_\C}$
+である。$B^!\simeq B[-3]$ を代入すればよい。
+
+Koszul 複体の自己双対性 $\operatorname{RHom}_R(D,R)\simeq D[-3]$ と
+\eqref{eq:nccr-conc} により上の双対性は
+\[
+ (M_{ji}\otimes_R^{\mathbf L}D)^{\vee_\C}
+ \simeq M_{ij}\otimes_R^{\mathbf L}D
+\]
+となる。左辺は非負次数、右辺は非正次数に集中する。
+従って正の Koszul ホモロジーが消え、指定した点で $M_{ij}$ の深さは三である。
+以上により全 $M_{ij}$ は極大 Cohen--Macaulay である。
+正規環 $R$ 上でこれらは反射的であり、\eqref{eq:nccr-composition} の右辺も反射的である。
+滑らかな部分の補集合は余次元二以上なので同型は全体へ延びる。
+\end{proof}
+
+\subsection{因子類の幅}
+
+$P_b=(b,z),\ Q_b=(b,w)$ を高さ一の素イデアルおよびその素因子とする。
+$R[b^{-1}]$ は階乗環で、その単元は定数を除いて $b,zw-1$ が生成する。
+従って Weil 因子の局所化完全列から
+\[
+ \operatorname{Cl}(R)
+ =(\Z P_b\oplus\Z Q_b)/\Z(aP_b+Q_b)\simeq\Z .
+\]
+実際、$b=0$ の成分はこの二つで、$b$ の因子が表示した関係を与える。
+$k\in\Z$ に対し $I_k=\Gamma(\mathcal O(-kP_b))$ と書く。
+
+\begin{lemma}\label{lem:nccr-width}
+$I_k$ が極大 Cohen--Macaulay ならば $|k|\le a$ である。
+また $0\le k\le a$ で $I_k=(b,z^k)$ である。
+\end{lemma}
+\begin{proof}
+$b,c$ を交換すると $P_b$ は $(c,z)$ に移り、和が $z$ の因子なので
+類の符号が反転する。$k\ge0$ としてよい。
+$P_b$ での $b,c,z,w$ の位数は順に $a,0,1,0$ である。
+$zw-1$ で局所化する前のトーリック環では $I_k$ は位数が $k$ 以上の
+単項式で生成される。これは付値条件がトーラス不変だからである。
+局所化後も同じ生成元でよい。
+$b,c$ の積を $z^a w$ に替えれば、生成系として
+\[
+ b^i z^{\max(k-ai,0)},\qquad 0\le i\le \lceil k/a\rceil
+\]
+が取れる。異なる二つのうち、添字の大きいものを小さいもので割れば
+$z$ の指数が負となり、逆の商は $b$ の指数が負で $w$ の指数が零である。
+どちらも $\C[b^{\pm1},z,w]$ 内の部分環
+$\C[b,z^a w/b,z,w]$ に属さない。従って原点の極大イデアルを掛けた加群で
+割っても、これらは単項式基底の異なる元として残り、最小生成元数は
+$1+\lceil k/a\rceil$ である。
+
+一方、原点で $b+c,z,w$ はパラメータ系であり、商環は
+$\C[b]/(b^2)$ である。階数一の極大 Cohen--Macaulay 加群をこの列で割った
+長さは二である。実際、長さはパラメータ・イデアルに関する重複度に等しく、
+重複度の結合公式により階数一では環自身の重複度に等しい。
+従って最小生成元数は二以下であり、主張を得る。
+\end{proof}
+
+補題\ref{lem:nccr-mcm} によって $M_{0i}\simeq I_{k_i}$ とすると
+$M_{ij}\simeq I_{k_j-k_i}$ である。しかも合成を保つので
+$k_i=k_j$ ならば互いに逆な射が存在し $E_i\simeq E_j$ となる。
+よって相異なる整数 $k_i$ は補題\ref{lem:nccr-width} により
+長さ $a$ の区間に入り、$h\le a+1$ である。
+等号なら順序を替え、一斉に整数を足せば $0,1,\ldots,a$ となる。
+一斉平行移動は滑らかな部分で共通の直線束をテンソルする操作であり、
+射の反射性により自己準同型代数を変えない。これで
+\eqref{eq:nccr-alg} が合成も含めて従う。
+
+\subsection{重み付き射影直線の模型と生成}
+
+$S=\C[r,s,\rho,\sigma,(rs\rho\sigma-1)^{-1}]$ の重み $j$ 部分を $S_j$ とする。
+重み零の部分は
+\[
+ z=r\rho,\qquad w=s\sigma,\qquad b=r^a\sigma,\qquad c=\rho^a s
+\]
+によって $R$ に同型である。実際、重み零の単項式から $z,w$ を可能なだけ
+くくり出すと $b$ または $c$ の冪が残り、両方を含まない標準形は
+相異なる単項式を与える。
+
+\begin{proposition}\label{prop:nccr-tilt}
+$\mathcal X_a$ 上で重み $j$ の函数を切断とする直線束を $\mathcal O(j)$ と置く。
+$T=\bigoplus_{j=0}^a\mathcal O(-j)$ は tilting 束で、
+$\operatorname{End}(T)\simeq\Lambda_a$ である。
+$\Lambda_a$ は中心 $R$ 上有限で大域次元有限の非可換クレパント解消である。
+\end{proposition}
+\begin{proof}
+$r\ne0$ と $s\ne0$ の被覆で Čech 複体の重み部分を取る。
+除いた集合の余次元が二なので $\Gamma(\mathcal O(j))=S_j$ である。
+一次コホモロジーは $r^{-i}s^{-l}\rho^m\sigma^n$、
+$i,l\ge1,\ m,n\ge0$ の張る空間を重み零の元 $rs\rho\sigma-1$ で
+局所化したものの重み $j$ 部分である。
+これらの重みは $-1-a$ 以下なので $j\ge-a$ では消え、高次も消える。
+従って $T$ の正次数の自己 Ext は零である。
+$r,s$ の Koszul 列
+\[
+ 0\longrightarrow\mathcal O(j-1-a)\longrightarrow
+ \mathcal O(j-1)\oplus\mathcal O(j-a)\longrightarrow\mathcal O(j)
+ \longrightarrow0
+\]
+により全ての捻りが $T$ の生成する厚い部分圏に入る。
+任意の連接層は有限生成次数付き $S$ 加群の制限である。
+実際、開集合からの順像は準連接かつ同変であり、二つの主開集合上の
+斉次生成元の分母をそれぞれ払って有限生成部分加群を取ればよい。
+$S$ は正則なので有限段の次数付き自由分解の最後の核は射影的で、
+次数を忘れた分裂の重み零成分を取って次数付きでも分裂する。
+従って全ての捻りは合わせて完全圏を生成する。
+
+$0\le j\le a$ なら $r^j S_{-j}=(b,z^j)$ である。実際、左辺の不変単項式は
+$r$ で $j$ 回以上割れ、標準形で $b$ を含むか $z^j$ で割れる。逆も明らかである。
+さらに $S_{i-j}\to\operatorname{Hom}_R(S_{-i},S_{-j})$ は積により同型となる。
+全ての $S_k$ は $i,j$ の範囲に必要な $|k|\le a$ で反射的である
+（正の $k$ には $r,\rho$ と $s,\sigma$ の交換を使う）。
+また $z,b,c$ のいずれかが非零なら重み $\pm1$ の可逆元が存在するので
+積の同型が成立し、残る集合は余次元二である。これで自己準同型代数を得る。
+中心は各直和因子の上のスカラーが全て一致することから $R$ である。
+
+有限大域次元も確認する。積スタック上では二重次数付き加群と二組の
+Koszul 列を使う同じ議論により $T^\vee\boxtimes T$ が tilting 束となる。
+$\mathcal X_a$ は滑らかで分離的な Deligne--Mumford スタックなので
+対角の順像 $\Delta_*\mathcal O$ は連接かつ完全である。
+この対象の $T^\vee\boxtimes T$ による導来射は
+$\operatorname{RHom}(T,T)$、すなわち $\Lambda_a$ の対角両側加群である。
+従って対角は有限生成射影両側加群の有限分解を持つ。任意の加群を片側から
+テンソルすると有限長の射影分解が得られる。
+最後に $1\le j\le a$ に対して $R/(b,z^j)$ は
+$\C[c,z,w,(zw-1)^{-1}]/(z^j)$ なので Cohen--Macaulay であり、
+深さ補題から $(b,z^j)$ は極大 Cohen--Macaulay である。
+符号交換も用いれば全ての行列成分が極大 Cohen--Macaulay となる。
+\end{proof}
+
+\begin{proof}[定理\ref{th:nccr}の証明の結び]
+$h=a+1$ のとき直和の自己射 dg 代数は次数零への切断により
+$\Lambda_a$ と擬同型である。任意の対象への直和からの導来射は、
+全コホモロジーが $R$ 上有限生成であるため、$\Lambda_a$ 上の有界な
+有限生成コホモロジーを持つ。命題\ref{prop:nccr-tilt} によりこれは完全加群である。
+よって生成部分圏は右許容であり、再び \cite[Lemma 5.13]{pom} から
+全圏に等しい。以上と tilting 同値を合成すれば求める同値を得る。
+逆に同値があれば $T$ の各直和因子を移す。これらは $I_j$ の類が相異なるため
+非同型で、$\HH^0(\Lambda_a)=Z(\Lambda_a)=R$ の作用は各因子の自己準同型環に
+同型に写る。従って所要の $a+1$ 対象になる。
+\end{proof}
+
+この判定では、異なる切断の間の射の非消滅、階数、因子類、積、生成性を
+別個に仮定する必要がない。一方、\cite[Theorem 1.1]{cpu} の幾何的切断の
+存在だけから、中心作用の同型、圏での非同型性、\eqref{eq:nccr-conc} は従わない。
+
+\begin{corollary}\label{cor:nccr-probe}
+定理\ref{th:nccr} において、$E_0$ のみをホモロジー的切断とし、
+他の対象には \eqref{eq:nccr-conc}（自己射を含む）と互いの非同型性のほかに
+次のテストを課しても十分である。一つの対象 $L$ について
+\[
+ \dim_\C\operatorname{Hom}^*(E_i,L)=1\quad (0\le i<h)
+\]
+であり、$\operatorname{Hom}^*(E_0,L)$ 上の $R$ の指標が
+$\operatorname{Spec}R$ の滑らかな点 $p$ を定めると仮定する。
+このとき全 $E_i$ がホモロジー的切断になる。
+\end{corollary}
+\begin{proof}
+$p$ を含む滑らかな主開集合で補題\ref{lem:nccr-open}を使えば、
+$L$ の像は $p$ の剰余体のシフトである。従って $E_i$ の像の $p$ での
+導来ファイバーは、その双対が全次元高々一なので全次元高々一である。
+ここで局所化は元の一次元の射空間を零にする可能性がある。
+しかし補題\ref{lem:nccr-mcm} の Koszul 複体による深さの議論は
+$E_i$ の自己射環の仮定を使わず、全 $M_{ii}$ が極大 Cohen--Macaulay であると示す。
+$M_{ii}$ は単位射を含み零でないので全台を持つ。従ってファイバーが零なら
+局所的に $E_i$ も零となることに矛盾する。
+滑らかな部分上で $M_{ii}$ は局所自由で、その階数は $p$ で一と分かった。
+各点の導来ファイバーで自己射の全次元は従って一であり、単位射が基底をなす。
+$R\to M_{ii}$ は滑らかな部分で同型となり、反射性から全体でも同型である。
+\end{proof}
+この系は、例えば全ての切断候補と一点で横断的に交わる階数一の局所系付き
+コンパクト完全 Lagrangian がある場合に、一つの指標で検査できる形を与える。
+指標が滑らかな部分にあることは別途確認を要する。

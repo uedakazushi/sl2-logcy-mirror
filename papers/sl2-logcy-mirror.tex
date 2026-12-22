@@ -1,0 +1,115 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\SH}{\operatorname{SH}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\cW}{\mathcal W}
+\title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分のミラー対称性\\固有写像の剛性と楕円型の算術的モノドロミー}
+\author{}
+\date{2026年12月22日\quad v0.1（研究草稿）}
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元アフィン二次曲面の log Calabi--Yau 開部分について、wrapped 深谷圏を
+単独で見たときと、族として移送したときに残る情報を調べる。
+トーラス上の円錐曲線束では、非零次数の固有写像に対して基本群の像の指数を
+含む面積不等式を証明し、等号なら局所系を係数とする交叉形式から向き付きの
+Newton 多角形を復元する。固有ホモトピー型と二周期化した圏の分類が一致する。
+台形については全圏のミラー同値を、射の次数が揃う切断の個数で特徴付ける。
+一方、楕円型では、実三球面の移送軌道が中間ホモロジーを有理数上で張り、
+中心を固定する自己同値の群が階数十二の平行移動部分を持つ算術群に全射する。
+これから幾何的ミラーの一つのファイバーに対する制約を得る。
+\end{abstract}
+\tableofcontents
+
+\section{Introduction}
+$G=\mathrm{SL}_2(\C)\simeq\{\sum_{i=1}^4 x_i^2=1\}$ の開部分で、滑らかな射影コンパクト化に
+被約単純正規交叉の反標準境界を持つものを考える。代数的な同型類の分類
+\cite{sl} では連続パラメータが現れる。同じ対の滑らかな変形であれば、
+標準的な完全シンプレクティック構造を使った wrapped 深谷圏は変化しない。
+この圏に何が残るか。多角形のような離散データの復元と、係数を動かして戻す
+自己同値の検出という二つの観点から調べる。
+
+\subsection{主結果}
+第一の対象は $(\C^*)^2$ 上の $uv=F(x,y)$ であり、全ての面で非退化性を仮定する。
+$P,Q$ を二次元の Newton 多角形とする。定理\ref{th:proper}は、
+対応する三次元多様体の間の非零次数 $k$ の固有連続写像が基本群に
+$A$ を誘導するとき
+\[
+ \operatorname{Area}(P)\ge|\det A|\operatorname{Area}(Q),\qquad
+ \text{等号なら}\quad P\equiv\operatorname{sgn}(k)A^t Q
+\]
+を与える。$\equiv$ は格子平行移動を許す。通常のホモトピー型には面積しか残らない。
+固有写像の下ではコンパクト台コホモロジーの交叉数が次数倍される。
+指標を動かすと、交叉形式の根基が平行な二辺の長さの和を、
+符号数の跳びが差を記録する。ここに Floer 理論は要らない。
+
+他方、定理\ref{th:equiv}では同じ多角形を二周期化した圏から読み戻す。
+台形 $Q_{a,1}$ について、ミラー候補は重み $(1,a,-1,-a)$ の商スタックの開部分である。
+定理\ref{th:nccr}により全圏の同値に必要十分なのは、全ての相互射が次数零に
+集中する互いに非同型なホモロジー的切断が $a+1$ 個存在することである。
+その個数が上限でもある。存在は本稿で一般には証明していない。
+
+第二の対象は $G$ から二次式の零点を除き、無限遠の交線が楕円曲線となる族である。
+定理\ref{th:elliptic-spheres}では一つの実球面の周期を不完全楕円積分で表し、
+その上下端を動かす。定理\ref{th:elliptic-arithmetic}と定理\ref{th:invisible}は、
+中間ホモロジーの階数二の部分格子と階数六の商格子の間の全ての平行移動方向が
+有限指数を除いて現れ、しかも中心を固定する圏の自己同値で検出されることを示す。
+この群は自己同値群の部分群の\emph{商}である。
+中心が滑らかな平面にもかかわらず、非零対象は必ず正次数の自己射を持ち、
+滑らかな準射影ミラーの中央ファイバーが一次元なら少なくとも七成分を要する
+（命題\ref{prop:no-tilt}、定理\ref{th:fiber}）。
+
+\subsection{先行研究と範囲}
+Chan--Pomerleano--Ueda \cite[Theorems 1.2--1.6]{cpu} は多角形の一般係数で
+閉開写像と零切断の自己射を計算した。研究稿 \cite[第7,9節]{ak} は単体型と
+三次元の面非退化な場合の整数次数付き圏から格子図形を復元する。
+本稿ではこの結果を再掲して用い、固有写像と二周期化に範囲を広げる。
+Varolg\"une\c{s} \cite[Theorem 1.1]{var} の変形定理の仮定を各族で確認する。
+Ganatra--Pomerleano \cite{gp} のスペクトル系列と
+Pomerleano \cite[Theorems 1.1, 1.2, 5.5]{pom} の有限性、次数零の計算、
+滑らかな Calabi--Yau 圏としての構造を使う。後者の Example 5.1 で扱う
+圏論的クレパント解消と、指定した幾何的ミラーとの同値を区別する。
+
+台形の代数側について、Iyama--Wemyss \cite[Theorem 1.12]{iw} は
+完備局所 $cA_n$ で因子の旗により modifying generator を分類し、
+Tomonaga \cite[Theorem 0.1]{tom} は類群の階数一のトーリックな場合に
+非可換クレパント解消の因子類の集合を記述した。本稿では高さの単項式から
+一を引いた元を可逆にした環で直接議論し、圏の対象の個数と次数から
+合成と生成性までを導く。既知の代数そのものの構成を新規な結果とはしない。
+三次元の自己同値の比較として Keating--Smith \cite[Theorems 1.1, 1.3]{ks} は
+conifold の平滑化に関してコンパクト台の写像類と球状対象を調べている。
+本稿の楕円型での移送は無限遠にも作用し得る。一般の HMS をその検出の前提にしない。
+
+\cite{sl} の未査読の分類結果は対象の選択と網羅性、代数的モジュライの説明に使う。
+以下の個別の方程式に対する証明には分類の完成を仮定しない。
+\input{sections/geometry}
+\input{sections/proper}
+\input{sections/center}
+\input{sections/nccr}
+\input{sections/elliptic}
+\input{sections/hidden}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

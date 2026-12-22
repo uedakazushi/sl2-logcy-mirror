@@ -1,0 +1,280 @@
+% !TeX root = ../sl2-logcy-mirror.tex
+\section{固有写像の次数と Newton 多角形の復元}\label{sec:proper}
+
+ここではシンプレクティック構造を忘れ、複素向きだけを使う。
+$P,Q$ をそれぞれ面に関して非退化な Laurent 多項式 $F,G$ の
+二次元 Newton 多角形とする。面には多角形自身も含める。
+$M$ は指数格子、$N$ はその双対で、底のトーラス $T$ の基本群を
+巻き数により $N$ と同一視する。格子の基本平行四辺形の面積を $1$ とする。
+辺 $E$ の格子長を $\ell_E$、原始内法線を $n_E\in N$ と書く。
+多角形の格子平行移動による一致を $\equiv$ で表す。
+
+\begin{theorem}\label{th:proper}
+射影 $W_F\to T$ は基本群の同型を誘導する。
+連続な固有写像 $f:W_F\to W_G$ の次数 $k$ が非零ならば、
+$A=f_*:N\to N$ は単射であり、$d=|\det A|$ は $|k|$ を割る。さらに
+\begin{equation}\label{eq:area-degree}
+ \operatorname{Area}(P)\ \ge\ d\,\operatorname{Area}(Q).
+\end{equation}
+等号ならば $P\equiv\operatorname{sgn}(k)A^t Q$ である。
+逆に、$\det A\ne0$、$\varepsilon=\pm1$、
+$P\equiv\varepsilon A^t Q$ ならば、基本群上 $A$ を誘導する
+次数 $\varepsilon d$ の滑らかな固有被覆写像が存在する。
+\end{theorem}
+ここで $A^t$ は指標格子に誘導される双対写像である。
+不等式に現れるのは写像の絶対次数でなく基本群の像の指数である。
+
+\subsection{曲線と局所系}
+$P$ の法扇を滑らかに細分した射影トーリック曲面を取り、
+その上での $C=C_F$ の閉包を $D$ とする。
+面非退化性から $D$ は滑らかで、各辺に対応する境界軌道と
+$\ell_E$ 点で横断的に交わる。実際、頂点に対応する単項式で
+割った方程式はトーリック固定点で消えず、境界軌道上では辺の多項式に
+単項式を掛けたものである。細分で増えた境界曲線とは交わらない。
+各交点の正の小円の $N$ での像は、単項式の位数から $n_E$ である。
+$D$ は $P$ に付随する大域生成因子の類を持ち、
+$D^2=2\operatorname{Area}(P)>0$ である。後者は、各境界因子の係数
+$-\min_{m\in P}\langle m,n\rangle$ と交点数を掛けて和を取り、
+原点と各辺が作る向き付き面積の和を計算しても得られる。
+$D$ が互いに交わらない二つの非零有効因子 $D_1,D_2$ の和ならば
+$D_i^2=D\cdot D_i\ge0$ で一方は正となり、Hodge 指数定理に矛盾する。
+従って $D,C$ は連結で、$g$ を $D$ の種数、$b=\sum_E\ell_E$ とすると、
+トーリック境界が反標準因子であることと随伴公式から
+\begin{equation}\label{eq:area-curve}
+ 2g-2+b=2\operatorname{Area}(P)
+\end{equation}
+を得る。
+
+$\pi_1(C)\to N$ の像は小円の像から有限指数である。
+この像に対応するトーラスの有限被覆に $C$ を引き戻すと自明被覆となる。
+一方、同種写像による引き戻しは各面上でも対数微分の階数を保つので、
+引き戻した多項式にも上の連結性が適用できる。よって像は $N$ である。
+また $W_F$ の $u\ne0$ は $\C^*\times T$ で、その補集合は
+$C\times\C$ に同型な滑らかな因子である。この因子を戻すと基本群では
+法円の正規閉包だけを殺す。これは $u$ 方向の生成元であるから、
+定理の基本群に関する主張が従う。
+
+\begin{proposition}\label{prop:ordinary}
+通常のホモトピー型については
+\[
+ W_F\simeq (S^1)^2\vee\bigvee^{\,2\operatorname{Area}(P)}S^3
+\]
+となる。
+\end{proposition}
+\begin{proof}
+これは \cite[「ホモトピー型には体積しか残らない」]{ak} の
+二次元多角形の場合である。ここでは曲線を使った別証明を与える。
+$u=0$ の管状近傍を用いると、$W_F$ は
+\[
+ S^1\times T\ \longleftarrow\ S^1\times C\
+   \longrightarrow\ \mathbb D^2\times C
+\]
+のホモトピー押し出しである。左の写像は法座標 $u$ の偏角と
+$C\hookrightarrow T$ の積にホモトピックである。実際、$u$ で法束を
+自明化でき、底への射影は因子上まで延びる。因子の $v$ 方向は可縮である。
+
+$C$ は $2g+b-1$ 本の円周の一口和に収縮する。基本群から $N$ への全射を
+アーベル化し、自由アーベル群の基底変換を自由群の Nielsen 変換で持ち上げると、
+初めの二本だけが $T$ の実二次元トーラスの標準一骨格に写り、残りは
+定値となるようにできる。ここでは $T$ が非球面的であることを用いた。
+標準一骨格を $K$ とし、まず初めの二本だけで押し出しを取る。
+$\mathbb D^2\times K$ に $S^1$ の一点とトーラスの二セルの積を付けると
+トーラスに収縮し、残る三セルの付着はトーラスの $\pi_2=0$ により自明である。
+残る各円周を戻すごとに、基点上の円板は既に付いているので
+三セルが一つ増え、その付着も $\pi_2=0$ により自明である。
+従って球面数は $2g+b-2$ であり、\eqref{eq:area-curve} が結論を与える。
+\end{proof}
+
+\subsection{局所系を係数とする交叉形式}
+$\chi:N\to S^1$ を非自明な指標とし、モノドロミーが
+$\chi^{-1}$ の複素一次元ユニタリ局所系およびその引き戻しを
+$L_\chi$ と書く。逆数は後の被覆の固有空間に合わせた規約である。
+計量による対 $L_\chi\otimes\overline{L_\chi}\to\C$ を用いて
+\[
+ V_F(\chi)=H_c^3(W_F;L_\chi),\qquad
+ h_F(\chi)(a,b')=i\int_{W_F} a\smile\overline{b'}
+\]
+と置く。次数三なのでこれは Hermite 形式である。退化を許し、
+符号数は正の指数から負の指数を引いた値とする。
+
+\begin{proposition}\label{prop:signature}
+$\chi\ne1$ ならば
+\begin{align}
+ \dim V_F(\chi)&=2\operatorname{Area}(P),\label{eq:twisted-dim}\\
+ \dim\operatorname{rad}h_F(\chi)&=\sum_{\chi(n_E)=1}\ell_E .
+ \label{eq:twisted-rad}
+\end{align}
+さらに $\chi$ が有限位数で、どの $\chi(n_E)$ も $1$ でないとする。
+$\chi(n_E)=\exp(2\pi i\alpha_E)$、$0<\alpha_E<1$ と書けば
+\begin{equation}\label{eq:twisted-sign}
+ \operatorname{sign}h_F(\chi)=\sum_E\ell_E(2\alpha_E-1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+まず曲線への還元を示す。$Z=T\times\PP^1_u$ を $C\times\{0\}$ に沿い
+ブローアップしたものを $Y$、例外因子を $j:B\hookrightarrow Y$、
+その射影を $p:B\to C$ とする。零切断と無限遠切断の狭義変換を除くと
+チャート $uv=F$、すなわち $W_F$ となる。除いた二枚はともに $T$ と同型で、
+$H_c^*(T;L_\chi)=0$ である。実際、少なくとも一つの円周因子の
+モノドロミーが非自明である。よって零延長は
+$V_F(\chi)\simeq H_c^3(Y;L_\chi)$ を与え、積分を保つ。
+
+同様に $H_c^*(Z;L_\chi)=0$ なので
+$H_c^i(Y\setminus B;L_\chi)=H_c^{i-1}(C;L_\chi)$ である。
+$\chi|_{\pi_1(C)}$ は非自明であるから
+$H_c^2(C;L_\chi)=0$ で、$H_c^3(C;L_\chi)$ も零である。
+従って $H_c^3(Y;L_\chi)\to H_c^3(B;L_\chi)$ は同型となる。
+射影束公式により $H_c^3(B;L_\chi)$ は
+$c_1(\mathcal O_B(1))\smile p^* H_c^1(C;L_\chi)$ である。
+$B$ の法束が $\mathcal O_B(-1)$ なので自己交叉公式から
+$j_!p^*:H_c^1(C;L_\chi)\to H_c^3(Y;L_\chi)$ は同型であり、
+\[
+ i\int_Y j_!p^*a\smile\overline{j_!p^*b'}
+    =-i\int_C a\smile\overline{b'} .
+\]
+ここで $j_!$ は実次数を二つ上げる Gysin 写像である。
+
+曲線の Euler 数と \eqref{eq:area-curve} から \eqref{eq:twisted-dim} が従う。
+$C$ の各端を小円で切った曲面を $S$ とすれば、双対性により根基は
+$H^1(S,\partial S;L_\chi)\to H^1(S;L_\chi)$ の核である。
+$H^0(S;L_\chi)=0$ よりこれは $H^0(\partial S;L_\chi)$ に同型であり、
+\eqref{eq:twisted-rad} を得る。
+
+最後に位数 $m$ の指標を取り、$\pi_1(C)\to\operatorname{im}(\chi)$ が
+定める巡回被覆を滑らかな射影曲線の有限射 $\pi:\widetilde D\to D$ に延ばす。
+道に沿う点の移動で被覆変換を定め、その引き戻しが $\chi$ で作用する
+固有成分を取る。これは開部分では $L_\chi$ に対応する。
+実際、ファイバー上の函数の平行移動は点の移動の逆写像による引き戻しである。
+各端の慣性群への指標の制限が非自明なので、除いた点集合のコホモロジーの
+この固有成分は零である。従って $H_c^1(C;L_\chi)$ は
+$H^1(\widetilde D;\C)$ の当該固有成分に同定される。積分の比較で
+入る正の定数倍は符号数に影響しない。
+
+各端 $z_j$ に対応する $\alpha_E$ を $\alpha_j$ と書く。
+$\pi_*\mathcal O_{\widetilde D}$ の当該固有直線束を $R$ とする。
+端の局所座標 $t$ を取り、分岐指数 $e$ の点で $t=w^e$ とすれば
+局所生成元は一枚の枝上で $w^{e\alpha_j}$ となる。他の枝の値は
+固有条件で決まる。したがって函数の積と微分形式の正則性から
+\[
+ R^{\otimes m}\simeq\mathcal O_D\Bigl(-\sum_j m\alpha_j z_j\Bigr),
+ \qquad
+ (\pi_* K_{\widetilde D})_\chi
+ \simeq R\otimes K_D\Bigl(\sum_j z_j\Bigr)
+\]
+を得る。実際、固有微分の生成元は $w^{e\alpha_j}dt/t$ である。
+右の直線束は次数が $2g-2$ より大きい。Riemann--Roch と
+複素共役を用いれば
+\[
+ h^{1,0}_\chi=g-1+\sum_j(1-\alpha_j),\qquad
+ h^{0,1}_\chi=g-1+\sum_j\alpha_j .
+\]
+曲線の $i\int a\smile\bar a$ は正則微分で正、反正則微分で負であり、
+例外因子からの負号を入れると \eqref{eq:twisted-sign} となる。
+\end{proof}
+
+\subsection{無向の長さと向きの分離}
+原始ベクトル $n\in N$ に対して、この内法線を持つ辺の長さを
+$l_P(n)$ と書く。辺がなければ零とする。
+非自明な指標全体での根基次元から、値が正となる円周
+$\{\chi:\chi(n)=1\}$ が分かる。原始性により各円周から $n$ が
+符号を除いて分かり、他の円周との交点を避けて読んだ値は
+\[
+ l_P(n)+l_P(-n)
+\]
+である。次に $\chi(v)=\exp(2\pi i\langle\theta,v\rangle)$ と書いて、
+その一般点を $\langle\theta,n\rangle$ が増大する向きに横切る。
+有限位数指標は稠密なので、各側から有限位数指標を近づけて
+\eqref{eq:twisted-sign} の差を取れる。$n$ の項は $1$ から $-1$ へ、
+$-n$ の項は $-1$ から $1$ へ移り、他の項は連続である。
+従って通過後と通過前の符号数の差は
+\[
+ -2\bigl(l_P(n)-l_P(-n)\bigr)
+\]
+である。和と差から全ての $l_P(n)$ が分かる。内法線を円周順に並べ、
+これに直交する原始辺ベクトルに長さを掛けて順に加えると、
+$P$ が平行移動を除いて復元される。全ての符号数を逆にすると
+$-P$ が復元される。
+
+\begin{proof}[定理\ref{th:proper}の証明]
+まず $A(N)$ に対応する連結被覆へ $f$ を持ち上げる。持ち上げは固有である。
+実際、コンパクト集合の逆像はその射影の $f$ による逆像の閉集合である。
+被覆が無限枚なら、任意の一点の上の離散集合のうち持ち上げの像に入る点は
+元のファイバーのコンパクト性から有限個である。従って持ち上げは全射でなく、
+その次数は零である。一方、元の写像の次数は一点の上の各持ち上げでの
+局所次数の和となる。これはコンパクトなファイバーを有限個の互いに素な
+部分に分けたときの次数の加法性であり、各部分の次数は持ち上げの次数である。
+よって無限枚なら $k=0$ となり矛盾する。有限指数が従い、
+$A$ は単射、被覆の枚数は $d$、持ち上げの次数は $k/d$ である。
+
+$A$ を余指標格子に誘導するトーラスの同種写像を $\phi_A:T\to T$ とする。
+上の被覆は底を $\phi_A$ で引き戻した
+$W_{G\circ\phi_A}$ であり、Newton 多角形は $A^t Q$ となる。
+この表示で持ち上げ $\widetilde f$ は基本群上恒等写像を誘導する。
+従って同じ $\chi\ne1$ を両側で用いることができる。
+局所系の同一視をユニタリに選ぶと
+\[
+ h_F(\chi)(\widetilde f^*a,\widetilde f^*b')
+   =(k/d)\,h_{G\circ\phi_A}(\chi)(a,b').
+\]
+退化する場合も $\widetilde f^*$ はコンパクト台コホモロジー上単射である。
+実際、非零の類と非零に対をなす双対局所系の通常コホモロジーの類を
+Poincaré 双対性で選び、両方を引き戻せば積分が $k/d$ 倍される。
+従って \eqref{eq:twisted-dim} から \eqref{eq:area-degree} を得る。
+等号なら全ての非自明な $\chi$ で同型である。根基次元は一致し、
+符号数は $\operatorname{sgn}(k)$ 倍されるから、直前の復元により
+$P\equiv\operatorname{sgn}(k)A^tQ$ となる。
+
+逆に正符号なら、単項式倍を $u$ で吸収し、補題\ref{lem:deform} の
+係数変形で $W_F$ から $W_{G\circ\phi_A}$ へ向きを保つ微分同相を取る。
+この間、底への射影がホモトピーを与えるので基本群上の写像は恒等である。
+最後に $d$ 枚の被覆を合成する。負符号なら
+$G$ の係数を共役した多項式を $\bar G$ とし、
+まず $-A$ と $\bar G$ に正符号の構成を適用する。
+$W_{\bar G}$ から $W_G$ への複素共役は複素次元が三なので向きを逆にし、
+基本群上は $-I$ を誘導する。合成は求める写像である。
+\end{proof}
+
+\begin{corollary}\label{cor:proper-class}
+$W_F,W_G$ が固有ホモトピー同値であること、両方向に非零次数の
+固有写像があること、$P,Q$ が整数アフィン同値であること、
+$W_F,W_G$ が微分同相であることは同値である。
+\end{corollary}
+\begin{proof}
+固有ホモトピー同値はコンパクト台の最高次の整係数コホモロジーで
+同型を誘導する。両方向の写像に \eqref{eq:area-degree} を適用すると
+両指数が一で面積が等しいので、定理の等号条件と逆の構成を使えばよい。
+\end{proof}
+
+\subsection{次数に対する平方条件}
+\begin{corollary}\label{cor:degree-square}
+定理\ref{th:proper}の不等式で等号とする。
+$2\operatorname{Area}(P)$ が奇数であるか、
+ある原始ベクトル $n$ で $l_P(n)+l_P(-n)$ が奇数ならば、
+$|k|/d$ は整数の平方である。
+\end{corollary}
+\begin{proof}
+持ち上げ $\widetilde f:W_F\to W_{G\circ\phi_A}$ は基本群に恒等写像を誘導する。
+$P\equiv\operatorname{sgn}(k)A^tQ$ なので定理の逆の構成を恒等行列に適用すると、
+同じ基本群の写像を誘導し次数が $\operatorname{sgn}(k)$ の微分同相がある。
+その逆を後から合成して、基本群に恒等写像を誘導する次数 $q=|k|/d$ の
+固有自己写像を得る。
+
+係数体を $\Q(t)$、共役を $t\mapsto t^{-1}$ とし、零でない
+$\varphi:N\to\Z$ に対しモノドロミー $v\mapsto t^{\varphi(v)}$ の
+一次元局所系を使う。積分に $i$ を掛けず歪 Hermite 形式のまま扱うと、
+命題\ref{prop:signature}の次元と根基の証明はそのまま通用する。
+実際、そこで使うのは体上の双対性と、モノドロミーが $1$ かどうかだけである。
+非退化商の次元は
+\[
+ r=2\operatorname{Area}(P)-\sum_{\varphi(n_E)=0}\ell_E .
+\]
+最初の仮定ではどの法線も殺さず、後の仮定では $n$ の方向だけを殺す
+$\varphi$ を取って、$r$ を奇数にできる。
+
+自己写像の引き戻しは前と同じく同型で、形式を $q$ 倍する。
+非退化商に誘導される写像の行列式を $b(t)\in\Q(t)^*$ とすれば
+$b(t)b(t^{-1})=q^r$ である。$t=1$ での両因子の位数は等しいので
+ともに零となり、$b(1)^2=q^r$ を得る。$r$ が奇数で $q$ が正整数なので
+$q$ は整数の平方である。
+\end{proof}
