@@ -42,8 +42,9 @@ Newton 多角形を復元する。固有ホモトピー型と二周期化した�
 滑らかな準射影ミラーが存在すれば、その中心上の一般ファイバーは
 $y^2=x(x-p)^2+(pqx)^2$ に限る。証明では余芯の行列式と $D_5$ の重み格子を比較する。
 この方程式のクレパント解消を構成し、幾何的ミラーの存在問題をその上の
-完全複体の圏との同値に帰着する。さらに二本の弧から作った三球面と解消上の二本の曲線に対し、
-それぞれが生成する部分圏のミラー同値を証明し、中心からの制限写像まで一致させる。全圏の同値は未解決である。
+完全複体の圏との同値に帰着する。さらに三本の弧から作った三球面と解消上の一点で交わる三本の曲線に対し、
+それぞれが生成する部分圏のミラー同値を証明する。三対象の部分圏への中心の作用と、
+零ホモトピーから定まる二次不変量も一致する。全圏の同値は未解決である。
 \end{abstract}
 \tableofcontents
 
@@ -114,7 +115,18 @@ $D_5$ の重み格子の中で指数二の群が指数四の群に入ること�
 命題\ref{prop:bigon}でこれに関係する正則二角形を分類し、
 定理\ref{th:nonzero}で非消滅を示す。定理\ref{th:pair-center}では
 二対象の Hochschild 中心の冪零根基も計算し、全圏からこの中心への
-二つの準同型を一致させる。これだけでは底上の dg 同値は従わない。
+二つの準同型を一致させる。さらに定理\ref{th:three}で、
+二つの零点を分ける第三の弧を入れ、この同値を三対象に拡張する。
+対応する三本の曲線は $L_+,E_2,L_-$ である。三対象の極小模型は、
+二方向の三角形の和をポテンシャルとする箙で与えられる。
+外側の二対象では $p$、内側の二組では $q$ がそれぞれ一次変形の積となる。
+外側で零となる $q$ の零ホモトピーの二乗を、内側の二つの係数の積として
+検出するのが \eqref{eq:square-factor} である。
+さらに定理\ref{th:detect}は三対象の Hochschild 中心が三組への制限で検出できることを示す。
+従って同値は三対象全体で中心写像を保ち、その核は $(pq)$ となる。
+部分圏の中心の被約化は三本の形式的な軸の和であり、$p$ 軸の上には一本、
+$q$ 軸の上には二本がある（系\ref{cor:axes-support}）。
+底上の dg 同値は未解決である。
 
 無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
 定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
@@ -155,6 +167,15 @@ Ganatra--Pomerleano \cite[Lemma 4.14]{gppss} のエネルギー評価を
 有限長の円筒に適用し、この項を相殺して閉入力を切り出す。
 次に境界の帯に沿う比較で二入力成分を得る。
 
+三曲線の配置は Bryan--Karp \cite{bryankarp} が局所 Gromov--Witten 不変量を
+調べた closed topological vertex である。ここでは楕円型の解消内で
+この配置の近傍と底への写像を同時に求め、三つの次数 $-1$ の直線束を扱う。
+A 側では Ganatra の巡回極小模型 \cite[公刊版 Corollary 1.13]{gan} と
+Davison の単位の厳密化 \cite[Proposition 4.8]{davison} を使う。
+三組の形式性から三対象同時の形式性を導く箙の議論は補題\ref{lem:potential}で行う。
+中心の検出には Herscovich \cite[Theorem 4.3]{hers} の Koszul 双対性における
+鎖の比較を頂点相対の形で示し、Keller \cite[Theorem 5.2]{keldg} の局所化と組み合わせる。
+
 楕円型の証明では Ganatra \cite{gan}、Zhao \cite{zhao} と
 \cite[Lemma 5.28]{pom} の周期的巡回ホモロジーの比較を使い、負の巡回理論から
 持ち上がる一次元を取り除く。Lazarev \cite{laz} と Bosshard \cite{bos,bosc} が
@@ -181,6 +202,7 @@ Ganatra--Pomerleano \cite[Lemma 4.14]{gppss} のエネルギー評価を
 \input{sections/pair}
 \input{sections/neck}
 \input{sections/pair-center}
+\input{sections/third}
 \input{sections/fricke}
 \input{sections/period}
 \bibliographystyle{alpha}

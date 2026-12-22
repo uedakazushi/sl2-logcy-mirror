@@ -1,6 +1,6 @@
 """Exact checks for selected identities for SL2 log CY mirrors. Python >=3.9."""
 from fractions import Fraction as F
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import gcd, prod
 
 def polygon_check(vertices):
@@ -116,6 +116,54 @@ def model_check():
         assert eq2(x,a,a*b,a*q)==a*a*(b*b-x-(1-x*a)**2*q*q)
         assert eq2(x,q*a,q*b,q)==q*q*(b*b-x*a*a-(1-x*q*a)**2)
 
+def three_spheres_check():
+    # Angles and phase lifts in units of pi, with the middle arc shifted by one.
+    phi,theta=F(5,8),F(3,4)
+    for end in [1,-1]:
+        phases = [0, end*(1-3*phi/2), end*(3*theta/2-1)]
+        planes = [0, -end*phi/2, end*theta/2]
+        def degree(i,j):
+            return 3+phases[j]-phases[i]-3*((planes[j]-planes[i])%1)
+        order = (0,1,2) if end == 1 else (0,2,1)
+        for i,j,k in zip(order,order[1:]+order[:1],order[2:]+order[:2]):
+            assert degree(i,j)==degree(j,k)==1 and degree(i,k)==2
+    # Winding weights and the three distal charts.
+    axes = (1,-2,1)
+    assert sum(axes)==0
+    assert [axes[i]+axes[j] for i,j in combinations(range(3),2)]==[-1,2,-1]
+    for r,s,w in product(map(F,(-3,-2,-1,1,2,3)),repeat=3):
+        v=r*s
+        U=v*w
+        if U==1:
+            continue
+        H,B=(s+r)/2,(s-r)/(2*(1-U))
+        q=w*B
+        assert H*H==v+(1-U)**2*B*B
+        for x,y,z in permutations((r,s,w)):
+            a,b,c=1/x,x*y,x*z
+            assert a*b*c==U and (1/a,a*b,a*c)==(x,y,z)
+        a,ell=1/w,w*H
+        assert a*(ell**2-(1-U)**2*q*q)==U
+        assert (ell-(1-U)*q,ell+(1-U)*q)==(w*r,w*s)
+    # Minors for the invariant coordinates (x_i^2, x_1 x_2 x_3).
+    for x,y,z in product(range(-3,4),repeat=3):
+        rows=[(2*x,0,0),(0,2*y,0),(0,0,2*z),(y*z,x*z,x*y)]
+        def minor(u,v,w):
+            return sum(u[i]*(v[(i+1)%3]*w[(i+2)%3]-v[(i+2)%3]*w[(i+1)%3])
+                       for i in range(3))
+        assert [minor(*t) for t in combinations(rows,3)]==[
+            8*x*y*z,4*x*x*y*y,-4*x*x*z*z,4*y*y*z*z]
+    # A cyclic word using all vertices contains two sides of a triangle.
+    for n in range(3,15):
+        for steps in product((-1,1),repeat=n):
+            vertices=[0]
+            for step in steps:
+                vertices.append((vertices[-1]+step)%3)
+            if vertices[-1]!=0:
+                continue
+            turns=any(steps[j-1]==steps[j] for j in range(n))
+            assert turns==(len(set(vertices))==3)
+
 def fricke_check():
     terms={(i,j,k) for i,j,k in product(range(7),repeat=3) if i+j+k<=6 and j-2*i-k==-4}
     top={v for v in terms if sum(v)==6}
@@ -134,5 +182,6 @@ if __name__=="__main__":
     polygon_check([(0,0),(2,0),(0,2)])
     elliptic_check()
     model_check()
+    three_spheres_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, D4 weights")
