@@ -27,7 +27,7 @@
 \newcommand{\cW}{\mathcal W}
 \title{\texorpdfstring{$\mathrm{SL}_2$}{SL(2)} の開部分のミラー対称性\\楕円型の wrapped HMS と固有写像の剛性}
 \author{}
-\date{2026年12月22日\quad v0.8（研究草稿）}
+\date{2026年12月22日\quad v0.9（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -51,6 +51,8 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の
 さらに、三本の弧から作った三球面は、同じ同値で中央ファイバーの一点で交わる
 三本の射影直線上の次数 $-1$ の直線束に移る。三対象上での中心の作用と
 零ホモトピーから定まる二次不変量も計算する。
+五つの余芯の右直交圏を Klein 四元群の導来 McKay 対応で記述し、
+その原点台の部分がちょうど三球面の生成する圏であることを示す。
 \end{abstract}
 \tableofcontents
 
@@ -219,6 +221,14 @@ Drinfeld \cite[§1.3]{drinfeld} の商の射複体の公式から、
 もう一つの有界な余芯の像を判別するには、節点への直像を揃えた後に
 解消上で射を一つ持ち上げる必要がある。
 
+この対応には部分圏を内在的に認識する応用がある。
+定理\ref{th:five-orthogonal}では、式\eqref{eq:actual-disks}から三球面と交わらない
+五本を選び、その右直交圏を決定する。四点付き曲線の復元に使った五本とは異なる。
+三球面が生成するのはこの右直交圏のうち中心の原点に台を持つ部分にちょうど等しい。
+右直交圏全体には、原点の外でも二本の座標軸に沿って単純対象が残る。
+系\ref{cor:mckay-heart}の心で五段の表現を取ると、三組の二対象上での
+中心指標の非消滅について、第\ref{sec:neck}節と独立な証明が得られる。
+
 無限遠の楕円曲線を、互いに横断する二本の円錐曲線の和に退化させると、$D_4$ 型に至る。
 定理\ref{th:fricke-ring}では中心を係数未定の二重被覆に絞り、
 単元が定数だけであることを示す。これで系\ref{cor:list}の全ての行を区別できる。
@@ -261,6 +271,14 @@ Ganatra--Pomerleano \cite[Lemma 4.14]{gppss} のエネルギー評価を
 三曲線の配置は Bryan--Karp \cite{bryankarp} が局所 Gromov--Witten 不変量を
 調べた closed topological vertex である。ここでは楕円型の解消内で
 この配置の近傍と底への写像を同時に求め、三つの次数 $-1$ の直線束を扱う。
+Klein 四元群の商の $G_2$-Hilbert スキームとしてのこの解消は既知である
+\cite[§4]{bc-vertex}。局所的な圏同値自体は
+Bridgeland--King--Reid \cite[Theorem 1.2]{bkr} の定理を用いる。
+構造層に対応する頂点を経由する射で割る操作は
+Donovan--Wemyss \cite[§1.1, §2]{dw-contr} の縮約代数の構成にも現れる。
+本稿では五つの実余芯からの消滅がこの商の加群をコホモロジーに持つ条件を
+与えることと、二つの中心変数の像を決める。商代数の有界導来圏との
+非同値も射影分解で確認する。
 A 側では Ganatra の巡回極小模型 \cite[公刊版 Corollary 1.13]{gan} と
 Davison の単位の厳密化 \cite[Proposition 4.8]{davison} を使う。
 三組の形式性から三対象同時の形式性を導く箙の議論は補題\ref{lem:potential}で行う。

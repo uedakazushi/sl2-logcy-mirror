@@ -250,6 +250,10 @@ def generators_check():
         assert vanishing==(c==d==e and l1==l2==0 and chi==h-e)
         if vanishing:
             assert chi_test(V)==h
+        if all(chi_test(line)==-1 for line in (X,W,L,V)):
+            assert e==c and d==0 and h==e and chi_test(Y)==-1-c
+            if c>=0 and chi_test(Y)>=-1:
+                assert c==d==e==h==0
         if all(chi_test(line)==0 for line in (W,X,Y)):
             assert chi_test(V)==h and chi_test(L)==e
             assert (chi_test(Z1),chi_test(Z2))==(l1,l2)
@@ -351,6 +355,50 @@ def node_check():
                 assert p==a*a*u*v*(1-a*u*v)
                 assert 2*q*(1-a*u*v)==v-u
 
+def mckay_check():
+    # Equivariant universal multiplication table. The first component
+    # is a character of the Klein group, the tuple is a monomial in r,s,w.
+    zero=(0,0,0)
+    def multiply(left,right):
+        i,a=left
+        j,b=right
+        if i==0 or j==0:
+            shift=zero
+        elif i==j:
+            shift=tuple(int(k!=i) for k in (1,2,3))
+        else:
+            shift=tuple(int(k==(i^j)) for k in (1,2,3))
+        return (i^j,tuple(x+y+z for x,y,z in zip(a,b,shift)))
+    basis=[(i,zero) for i in range(4)]
+    for x,y,z in product(basis,repeat=3):
+        assert multiply(multiply(x,y),z)==multiply(x,multiply(y,z))
+    assert multiply(multiply(basis[1],basis[2]),basis[3])==(0,(1,1,1))
+    for i in (1,2,3):
+        j,k=[l for l in (1,2,3) if l!=i]
+        assert multiply(basis[j],basis[k])==(i,tuple(int(l==i) for l in (1,2,3)))
+        # At the three vertices, every product with two different colors
+        # meets 0 in one order (including its last vertex).
+        for start in (1,2,3):
+            assert 0 in (start^i,start^j,start^i^j)
+    for i in (1,2,3):
+        # xi_i on an alternating path shifts by one; its square gives
+        # p or +/-2q. Work modulo the fifth power of this shift.
+        def act(vec):
+            return (0,)+vec[:-1]
+        v=(1,0,0,0,0)
+        factor={1:F(1,2),2:F(-1,2),3:F(1)}[i]
+        for _ in range(2):
+            v=tuple(factor*a for a in act(act(v)))
+        assert v==(0,0,0,0,factor**2)
+        for j in (1,2,3):
+            if i==j:
+                continue
+            walk=[i,j]
+            for step in range(2,31):
+                walk.append(walk[-1]^walk[-2])
+                assert (walk[-1]==i)==(step%3==0)
+
+
 def fricke_check():
     terms={(i,j,k) for i,j,k in product(range(7),repeat=3) if i+j+k<=6 and j-2*i-k==-4}
     top={v for v in terms if sum(v)==6}
@@ -373,5 +421,6 @@ if __name__=="__main__":
     generators_check()
     marked_check()
     node_check()
+    mckay_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")
