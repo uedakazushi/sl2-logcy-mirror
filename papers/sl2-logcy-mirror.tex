@@ -4,6 +4,7 @@
 \theoremstyle{plain}
 \newtheorem*{mainmirror}{定理 A}
 \newtheorem*{mainmarked}{定理 B}
+\newtheorem*{maindfour}{定理 C}
 \title{三次元二次曲面の境界補空間の\\ホモロジー的ミラー対称性}
 \begin{document}
 \maketitle
@@ -22,8 +23,9 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 全圏の生成を原点で完備化した加群の直既約成分の個数に帰着する。
 六実領域の張る数値格子は階数五であり、一つの移送で整数基底に替えられる。
 特異軸の構造層の第二シジジーを使って非可換クレパント解消を明示する。
-この退化型では半周弦の濾過と反転に関する仮定の下で、
-混合実形から一つの拡大を作り、全圏の同値を得る。
+有限傾きでの弦数と閉入力の積の増大度を比較し、階数二以下の加群について
+自己準同型環の深さを決める。これにより大領域の一次自己射の消滅を示し、
+四小領域と一大領域に混合実形から作る拡大を加えて全圏の同値を得る。
 \end{abstract}
 
 \section{Introduction}
@@ -349,8 +351,9 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 六つの実領域には数値的な関係が一本あり、一つを移送すれば整数基底になる
 （命題\ref{prop:d4-move}）。この基底で生成を示すには
 系\ref{cor:d4-numerical-generation}により射の次数集中で十分である。
-一方、移送前の二大領域の間には、半周弦に関する条件 (L) の下で
-両向きに一次射が一本ずつ残る（定理\ref{th:d4-recognition}）。
+一方、移送前の二大領域の間には両向きに一次射が一本ずつ残る。
+半周弦に関する条件 (L) の下での計算を定理\ref{th:d4-recognition}に、
+この条件を用いない証明を定理\ref{th:d4-real-images}に与える。
 この移送は反対側の実シートを保つため、数値基底に替えても一次射の障害が残る
 （命題\ref{prop:d4-fixed}）。そこで $D_4$ 軸の構造層の第二シジジーを用いて
 六成分の非可換クレパント解消を明示する（定理\ref{th:d4-syzygy}）。
@@ -360,8 +363,37 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 一つの切断だけと交わる混合実形の三次元球体から拡大を構成する。
 これにより巻き数付き中心の同定、一切断と五対象の次数集中から全同値を得る
 （系\ref{cor:d4-reduction}）。半周弦の条件 (L) はこのための十分条件である。
-さらに系\ref{cor:d4-last}では、角の模型と切断を前提に、残る次数集中を
-一つの大領域の一次自己射の消滅に絞る。この消滅の無条件の証明は残る。
+以下の主結果の証明は (L) を使わない。
+
+\begin{maindfour}[定理\ref{th:d4-full}]
+$H$ 上で二次切断が二本の滑らかな円錐曲線の和を切り出し、
+これらが相異なる二点で横断する場合を考える。$Q,H,S$ 自身は滑らかとする。
+$R_\star$ を式\eqref{eq:d4-target}の二重被覆の座標環とすると、
+$\SH^0(X)\simeq R_\star$ であり、
+\[
+ \operatorname{Perf}\cW(X)\simeq_{R_\star}\operatorname{Perf}(\widetilde Z)
+\]
+が整数次数付きで成り立つ。ここで $\widetilde Z$ は定理\ref{th:d4-resolution}の
+射影的クレパント解消である。
+\end{maindfour}
+
+\paragraph{最後の一次射を消す方法}
+第一の要点は、Ganatra--Pomerleano \cite[§2]{gp} と Pomerleano
+\cite[§§2.3, 4.1]{pom} の閉側の対数 PSS および有限傾きでの積を用いて、
+開側の三重点での弦数を一般階数の上界に変えることである。
+一つの丸めを固定し、三つの閉入力を二つずつ掛ける。
+補題\ref{lem:d4-growth}により、小領域は切断となり、そこから大領域への
+射加群の階数は高々二、一次自己射は原点台となる。
+第二の要点は、五成分を経由する射を除くと六番目の成分の自己射環が
+剰余体になるという計算である（補題\ref{lem:d4-corner}）。
+これを使い、階数二以下の加群について、他の五成分との射の深さから
+自己射の深さを導く（命題\ref{prop:d4-low-rank}）。
+最後に Calabi--Yau 双対性から得た式\eqref{eq:d4-defect-length}で
+一次自己射の長さが零となる。
+さらに系\ref{cor:d4-global}では巻き数作用を使い、傾斜生成元の直和因子が
+定める加法圏を、明示した非可換クレパント解消の有限生成射影加群の圏と
+中心の全体にわたって同定する。
+
 最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
 未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
@@ -397,6 +429,10 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 \input{sections/d4-recognition}
 \input{sections/d4-syzygy}
 \input{sections/d4-thimble}
+\input{sections/d4-real-model}
+\input{sections/d4-growth}
+\input{sections/d4-corner}
+\input{sections/d4-modifying}
 \input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}

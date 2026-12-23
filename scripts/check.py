@@ -591,6 +591,47 @@ def d4_modules_check():
         return [[0,-b,a,0],[-e,0,0,-a],[h,0,0,-b],[0,-h,-e,0]]
     def scalar(k):
         return [[k*int(i==j) for j in range(4)] for i in range(4)]
+    def corner_check(h,s,e,p,d,z,zn):
+        # z=Z_-, zn=Z_N. Products via N and the two twists by Q(e).
+        f=[[0,0,0,d],[1,0,0,0],[0,1,0,0],[0,0,-1,0]]
+        g=[[1,0,0,0],[0,0,0,d],[0,0,1,0],[0,-1,0,0]]
+        assert mm(zn,f)==mm(f,z) and mm(z,g)==mm(g,zn)
+        assert mm(g,f)==[[0,0,0,d],[0,0,-d,0],[0,1,0,0],[-1,0,0,0]]
+        def diag(*v):
+            return [[a*int(i==j) for j in range(4)] for i,a in enumerate(v)]
+        c=diag(e,e,1,1)
+        zn1=[[0,e*d,s*d,0],[-e,0,0,-s*d],[e*h,0,0,e*d],[0,-e*h,-e,0]]
+        assert mm(zn,c)==mm(c,zn1)
+        c=mm(diag(e,1,1,e),[scalar(1)[i] for i in (1,0,3,2)])
+        a=matrix(True,h,s,e)
+        zp=[[0,0]+[d*x for x in row] for row in adj(a)]+[row+[0,0] for row in a]
+        assert mm(z,c)==mm(c,zp)
+
+        # Nine factorizations through rank-one modules, without division.
+        i,j,u=[1,0],[0,1],[s,-1]
+        rows=[(1,e,j,j,(0,1,0,0)), (1,1,j,i,(0,h,0,-1)),
+              (1,1,i,i,(h,0,1,0)), (1,1,i,j,(e,0,s,1)),
+              (1,p,u,u,(s,-1,0,0)), (2,d,j,j,(0,0,-1,0)),
+              (3,e,j,i,(1,0,0,0)), (3,1,i,i,(h,0,0,-1)),
+              (4,1,j,i,(0,0,1,0))]
+        zero=[0,0]
+        for kind,q,x,t,(a,b,y,w) in rows:
+            v=x+zero if kind in (1,3) else zero+x
+            r=t+zero if kind in (2,3) else zero+t
+            vr=[[m*n for n in r] for m in v]
+            prod=[[m+n for m,n in zip(l,k)] for l,k in zip(mm(vr,z),mm(z,vr))]
+            assert mm(z,prod)==mm(prod,z)
+            if kind<=2:
+                assert prod[2][0:2]+prod[3][0:2]==[0]*4
+                block=[[a,e*y],[b,a+s*b-h*y+p*w]]
+                start=0
+            else:
+                assert prod[0][0:2]+prod[1][0:2]==[0]*4
+                block=[[a,b],[s*a-b+h*y+p*w,e*y]]
+                start=2
+            assert [r[:2] for r in prod[start:start+2]]==[[q*n for n in l] for l in block]
+
+    assert 2*F(41,39)**3<3
     vals=[F(-3,2),F(-1),F(0),F(1,2),F(2)]
     for h,s,e in product(vals,repeat=3):
         p=h*s-e
@@ -600,6 +641,7 @@ def d4_modules_check():
             assert determinant(a)==e*p
             z=[[0,0]+[d*x for x in row] for row in adj(a)]+[row+[0,0] for row in a]
             assert mm(z,z)==scalar(e*p*d)
+        corner_check(h,s,e,p,d,z,nz(h,s,e))
         z=nz(h,s,e)
         assert mm(z,z)==scalar(e*p*d)
         # The six P rows of the four syzygies, with the constant rows first.
@@ -640,4 +682,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension and mixed real ball")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, slope bound, nine factorizations, syzygy maps and two twists")
