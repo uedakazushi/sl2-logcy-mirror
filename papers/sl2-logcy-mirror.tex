@@ -22,7 +22,8 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 全圏の生成を原点で完備化した加群の直既約成分の個数に帰着する。
 六実領域の張る数値格子は階数五であり、一つの移送で整数基底に替えられる。
 特異軸の構造層の第二シジジーを使って非可換クレパント解消を明示する。
-この退化型の全同値は未解決である。
+この退化型では半周弦の濾過と反転に関する仮定の下で、
+混合実形から一つの拡大を作り、全圏の同値を得る。
 \end{abstract}
 
 \section{Introduction}
@@ -353,8 +354,14 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 この移送は反対側の実シートを保つため、数値基底に替えても一次射の障害が残る
 （命題\ref{prop:d4-fixed}）。そこで $D_4$ 軸の構造層の第二シジジーを用いて
 六成分の非可換クレパント解消を明示する（定理\ref{th:d4-syzygy}）。
-この代数計算は (L) に依存しない。全同値には (L) の検証と
-系\ref{cor:d4-one}の一対象の実現が残る。
+この代数計算は (L) に依存しない。
+定理\ref{th:d4-axis-object}で最後の一対象の実現を軸上の対象の検査に帰着する。
+さらに定理\ref{th:d4-orthogonal}、命題\ref{prop:d4-ball}では、
+一つの切断だけと交わる混合実形の三次元球体から拡大を構成する。
+これにより巻き数付き中心の同定、一切断と五対象の次数集中から全同値を得る
+（系\ref{cor:d4-reduction}）。半周弦の条件 (L) はこのための十分条件である。
+さらに系\ref{cor:d4-last}では、角の模型と切断を前提に、残る次数集中を
+一つの大領域の一次自己射の消滅に絞る。この消滅の無条件の証明は残る。
 最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
 未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
@@ -389,6 +396,7 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 \input{sections/d4-defect}
 \input{sections/d4-recognition}
 \input{sections/d4-syzygy}
+\input{sections/d4-thimble}
 \input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}

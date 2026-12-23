@@ -537,8 +537,26 @@ def d4_modules_check():
         cols.append(fminus)
         fplus=[-sum(row) for row in zip(*cols)]
         assert determinant(cols+[fplus])==0
+        # [J]=2[E0]-[W], allowing arbitrary integral entries above the pivot.
+        w=[1,-1,2,-3,4,signs[5]]
+        assert abs(determinant(cols+[[2*x-y for x,y in zip(cols[0],w)]]))==1
         assert abs(determinant(cols+[fplus[:-1]+[signs[5]]]))==1
 
+    # The mixed real ball: q=iQ, t=iT. Use p squared for exact arithmetic.
+    for c in (F(5,4),F(2),F(7,2)):
+        a,b=-(1+c*c)/2,-c
+        for scale in (F(1,2),F(1,5),F(1,11)):
+            rad=(c-1)*scale
+            value=a+rad*rad/2
+            assert a<value<b and 1<c-rad<c<c+rad
+            for u,v,t in product(range(-2,3),repeat=3):
+                w,Q,T=c+rad*u/2,rad*v/2,rad*t/2
+                p2=w*w-1+Q*Q+T*T
+                f=(p2+Q*Q)/2-c*w
+                assert f-value==rad*rad*(u*u+2*v*v+t*t-4)/8
+                assert p2>0 and w>1
+                if f==value and Q==T==0:
+                    assert (w>c)==(u==2)
     # Clear the three denominators support by support. Record twice the winding.
     from collections import Counter
     def weight(mask):
@@ -622,4 +640,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy and exterior algebra")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension and mixed real ball")
