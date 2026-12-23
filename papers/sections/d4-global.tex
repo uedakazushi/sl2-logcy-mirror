@@ -388,3 +388,169 @@ Smith 標準形にし、可縮な対を除けば主張の分解が従う。
 完全圏内の右直交対象を与えるわけではない。
 この議論では原点で環を完備化しており、剰余体への特殊化は行っていない。
 \end{proof}
+
+\subsection{負の大領域に双対な三球面}\label{sub:d4-dual-sphere}
+
+四小領域に $F_-$ の代わりに拡大 $J$ を加えた場合には、
+右直交圏の台は軸全体から原点だけになる。
+
+\begin{corollary}\label{cor:d4-dual-sphere}
+$T_0=E_0\oplus E_1\oplus E_2\oplus E_3\oplus J$ とする。
+定理\ref{th:d4-global-images}の同値の下で、
+命題\ref{prop:d4-ball}の三球面 $K$ は $U$ 頂点の原点上の単純加群に対応し、
+\[
+ T_0^\perp=\operatorname{thick}(K)
+   \simeq \operatorname{Perf}\bigl(\C[\xi]/(\xi^2)\bigr),
+ \qquad |\xi|=3,\qquad d\xi=0 .
+\]
+さらに $T_0^\perp$ の対象 $X$ で
+$\operatorname{Hom}^{<0}(X,X)=0$ かつ $\operatorname{End}^0(X)=\C$
+を満たすものは、シフトを除き $K$ に限る。
+\end{corollary}
+\begin{proof}
+$D_0=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus N$ と書き、
+$D=D_0\oplus U$ の $U$ への射影を $\varepsilon_U\in\Lambda$ とする。
+まず大域的な商
+\[
+       B_U=\Lambda/\Lambda(1-\varepsilon_U)\Lambda
+\]
+が $\C$ であることを示す。$s$ が可逆なら定理\ref{th:d4-axis-heart}の
+証明のとおり $U\simeq Q(p)\oplus Q(e)$ である。
+$h$ が可逆なら $A_-$ の第一行の $e/h$ 倍を第二行から引き、
+列にも同じ操作をして $\operatorname{diag}(h,ep/h)$ を得る。
+従って $U\simeq R\oplus Q(ep)\simeq R\oplus Q(d)$ である。
+また $ep$ が可逆なら $A_-$ は可逆で $U\simeq R^2$ となる。
+この三つの開集合は原点の外を覆い、各々で $U$ の恒等射は
+$D_0$ の有限直和を経由する。従って有限 $R$ 加群 $B_U$ は原点に台を持ち、
+自身の原点完備化に一致する。完備化は自己準同型環と上記の商に可換なので、
+補題\ref{lem:d4-corner}から $B_U\simeq R/\mathfrak m_o=\C$ となる。
+
+命題\ref{prop:d4-ball}により、各 $E_i$ と $W$ から $K$ への射は全次数で消え、
+$F_-$ からは零次に一本だけある。
+定理\ref{th:d4-orthogonal}の二つの三角
+\[
+ B\longrightarrow E_0\longrightarrow W\longrightarrow B[1],
+ \qquad E_0\longrightarrow J\longrightarrow B\longrightarrow E_0[1]
+\]
+により $J$ から $K$ への射も消える。よって $\operatorname{RHom}(T,K)$ は
+零次に集中し、そのコホモロジーは一次元の右 $B_U$ 加群、すなわち $B_U$ 自身である。
+
+一方 $T_0$ は $(1-\varepsilon_U)\Lambda$ に対応する。
+従って右直交条件は、各コホモロジー加群が $B_U$ 上の加群であることに等しい。
+これらは $B_U$ の有限直和であり、有界な複体の切断三角から
+$T_0^\perp=\operatorname{thick}(K)$ が従う。
+$K$ の自己射のコホモロジーは $H^*(S^3;\C)$ である。
+体上で単位を保つ収縮により厳密単位的な極小模型を取ると、
+次数三の元だけを $n\ge2$ 個入力した積の次数は $2n+2>3$ である。
+従って自己射代数は形式的で、生成元 $K$ による森田同値が所要の同値を与える。
+
+最後に $X$ を右加群の複体と見て、コホモロジーの最低次数と最高次数を
+$a,b$ とする。$a<b$ なら、非零な加群写像 $H^b X\to H^a X$ を選び、
+\[
+ X\longrightarrow (H^b X)[-b]\longrightarrow
+ (H^a X)[-b]\longrightarrow X[a-b]
+\]
+と合成できる。両端は切断の標準射であり、合成は第 $b$ 次コホモロジーで
+選んだ写像を誘導する。これは非零の負次数の自己射となる。
+従って $a=b$ であり、零次自己射環の条件から $X\simeq K[-a]$ となる。
+\end{proof}
+
+\begin{proposition}[正の大領域の像に現れる $U$ 頂点]\label{prop:d4-u-position}
+命題\ref{prop:d4-ball}で指定した上半平面の迂回と次数に対し
+\[
+ HW^j(F_+,K)=
+ \begin{cases}\C&j=1,\\0&j\ne1.\end{cases}
+\]
+従って $\widehat Y_{+,o}$ の極小射影複体には $U$ 頂点の射影加群が
+ちょうど一個、次数 $-1$ に現れる。これが最左項の全体であり、
+最右項は正次数にある $N$ 頂点の射影加群の直和である。
+とくに系\ref{cor:d4-incomplete}の $B_N$ 上の二項複体は全て
+非負次数にある。
+\end{proposition}
+\begin{proof}
+\paragraph{三球面を動かす}
+$F_+$ を臨界値の左側で記述する代わりに、$K$ を右側へ移す。
+命題\ref{prop:d4-ball}で用いた $c>1$ を固定し、
+$a<\lambda<b$ から $b-\epsilon$ まで実区間を進んだ後、
+\[
+             \lambda=b+\epsilon\exp(\sqrt{-1}\theta),
+                  \qquad \pi\ge\theta\ge0
+\]
+を辿る。終点 $b+\epsilon$ から零までと $c$ を一に戻す実経路では
+通常の共役を保てるので、終点の六実領域との射を調べればよい。
+$\epsilon$ は以下の近傍を選んでから十分小さくする。
+
+$Y$ と偏極の計量は $\lambda$ に依存しないように取れる。
+実際、ブローアップの中心は固定され、正の計量を $\tau,\kappa_K$ で
+不変にして、対数ポテンシャルで境界を定める切断だけを替えればよい。
+従って $G$ の中でシンプレクティック形式は固定される。
+実区間では $K$ を動かす必要がない。$f_c|_K$ は
+$A=(1,0,0,0)$ でのみ最小値 $b$ を取る。
+$A$ で $z=(p,q,t)$ と書くと
+\[
+ f_c=b-\tfrac12\big((c-1)p^2+(c+1)q^2+ct^2\big)+O(|z|^4).
+\]
+$K$ はこの近傍で $z=\sqrt{-1}\,y,\ y\in\R^3$ である。
+
+$G$ の $A$ の小近傍に台を持つ Hamiltonian 流 $\varphi_\delta$ で、
+$A$ を固定し、その微分が $e^{-\sqrt{-1}\delta}$ 倍となるものを取る。
+これは点での Kähler 計量を使った負の二次 Hamiltonian を切り落とせばよい。
+$K$ 上で
+\[
+ \left.\frac{d}{d\delta}\right|_0
+     \operatorname{Im} f_c(\varphi_\delta(\sqrt{-1}y))
+ =-(c-1)y_1^2-(c+1)y_2^2-cy_3^2+O(|y|^3)
+\]
+となる。点を固定するので各 $\delta$ でも定数項と一次項はなく、
+二次項の連続性から、固定した小近傍で $A$ を除き、十分小さい
+正の $\delta$ に対し $\operatorname{Im}f_c|_{\varphi_\delta K}<0$ である。
+その外ではコンパクト性により $f_c$ の値は $b$ から一様に離れる。
+
+従って半円を辿る前に $b-\epsilon$ で小さい $\delta>0$ まで動かし、
+半円上では $\varphi_\delta K$ を固定すれば、全経路で除去曲面を避けられる。
+この球面の族はコンパクトで、十分高い共通の切り口の内側にあり、
+各球面は単連結なので完全である。移送で引き戻せばコンパクトな完全同位変形で、
+従ってこの族は移送された対象を与える。通常の実形との交点は微小な変形の後も
+二頂点だけである。実際、両方とも固定されて横断的であり、
+二点の近傍の外ではもともと互いに離れている。
+終点では $f_c(A)=b<b+\epsilon$ なので $A$ は $F_+$ に属し、
+負頂点は引き続き $F_-$ に属する。
+
+\paragraph{二頂点の次数差}
+二乗位相の持ち上げを一周一で測る。$L_0$ から $L_1$ への正の角を
+$\alpha_j\in(0,\pi)$、持ち上げを $\phi_i$ としたとき、用いる指数は
+\[
+              3+\phi_1-\phi_0-\sum_j\alpha_j/\pi
+\]
+である。一次元で第一の直線に微小な正の回転を施した場合の指数が零という
+補題\ref{lem:d4-plain}の規約であり、各角の直和を取った。
+$r=1$ で対数体積形式は定数倍を除き
+\[
+       \Omega_\lambda=
+       \frac{dp\wedge dq\wedge dt}{w(f_c-\lambda)}
+\]
+である。分子を $w$ で割った形は $w=0$ を越えて留数で延び、
+$K$ 上純虚で消えない。最初は $f_c-\lambda>0$ なので、$K$ の二乗位相の
+持ち上げは両頂点で等しい。通常の実領域は終点で共通の持ち上げを取る。
+負頂点では半円で分母の偏角の総変化は零である。
+正頂点では $f_c(A)-\lambda=-\epsilon e^{\sqrt{-1}\theta}$ の偏角が
+零から $-\pi$ まで変化する。従って正頂点での球面の持ち上げは負頂点より
+$1-3\delta/\pi$ 大きい。三つの角は負頂点で $\pi/2$、
+正頂点で $\pi/2-\delta$ であり、指数差はちょうど一となる。
+$F_-$ からの次数を零にしたので、唯一の $F_+$ からの交点は一次である。
+コンパクト性により命題\ref{prop:d4-ball}と同じく巻き上げても変わらない。
+
+\paragraph{極小複体の端}
+系\ref{cor:d4-dual-sphere}によれば $K$ は $U$ 頂点の単純加群である。
+従って極小射影複体から $K$ への射複体の微分は零で、上の計算は
+$U$ の出現が次数 $-1$ の一個だけであることを示す。
+最左と最右の次数を $a',b'$ とする。大領域間の双方向の一次射から
+$a'\le-1,\ b'\ge1$ である。定理\ref{th:d4-six-perp}の証明と同じ頂部の
+議論を複体と双対複体に適用すると、小領域の射は両方向で零次しかないので、
+両端の直既約因子は $U,N$ のみである。よって最右は $N$ のみである。
+最左にも $N$ があれば、この共通因子上の恒等射が
+$b'-a'$ 次の非零自己射を与えて矛盾する。従って最左は上の $U$ 一個である。
+最後に $B_N$ への導来制限では $N$ の項のみが残り、原点で剰余体を取れば
+極小性から微分は零となる。系\ref{cor:d4-incomplete}の各二項複体の両次数は、
+この剰余体上にも現れるから非負である。
+\end{proof}

@@ -557,6 +557,22 @@ def d4_modules_check():
                 assert p2>0 and w>1
                 if f==value and Q==T==0:
                     assert (w>c)==(u==2)
+    # The sphere K, including the pole missing from stereographic projection.
+    sphere={(F(-1),F(0),F(0),F(0))}
+    for u,v,t in product(range(-2,3),repeat=3):
+        r2=u*u+v*v+t*t
+        sphere.add(tuple(F(n,1+r2) for n in (1-r2,2*u,2*v,2*t)))
+    assert len(sphere)==126
+    for c in (F(5,4),F(2),F(7,2)):
+        real=set()
+        for w,P,Q,T in sphere:
+            assert w*w+P*P+Q*Q+T*T==1
+            f=(Q*Q-P*P)/2-c*w
+            assert f+c==((w-c)**2-(1-c)**2)/2+Q*Q+T*T/2
+            assert f>=-c and (f==-c)==(w==1)
+            if P==Q==T==0:
+                real.add((w,f))
+        assert real=={(1,-c),(-1,c)}
     # Clear the three denominators support by support. Record twice the winding.
     from collections import Counter
     def weight(mask):
@@ -721,4 +737,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings and the N vertex")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, compact dual sphere, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings and the N vertex")
