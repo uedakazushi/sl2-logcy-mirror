@@ -528,6 +528,82 @@ def fricke_check():
                   [1,0,0,2,2,2],[2,0,0,2,5,4],[2,1,1,2,4,6]]
     assert determinant(gram)==40
 
+def d4_modules_check():
+    # The four independent tube rows, a lift and the last tube.
+    for signs in product([-1,1],repeat=6):
+        cols=[[signs[j]*int(i==j) for i in range(4)]+[j-1,0] for j in range(4)]
+        negative=[0,0,0,0,signs[4],0]
+        fminus=[x-y-z for x,y,z in zip(negative,cols[2],cols[3])]
+        cols.append(fminus)
+        fplus=[-sum(row) for row in zip(*cols)]
+        assert determinant(cols+[fplus])==0
+        assert abs(determinant(cols+[fplus[:-1]+[signs[5]]]))==1
+
+    # Clear the three denominators support by support. Record twice the winding.
+    from collections import Counter
+    def weight(mask):
+        return sum(x for j,x in enumerate((-2,1,-1)) if mask & (1<<j))
+    expected=[(0,-4),(-2,-2),(1,-5),(-1,-3),(-1,-3),(-3,-1),(0,-4),(-2,-2)]
+    for minimal,(first,last) in enumerate(expected):
+        count,trace=Counter(),Counter()
+        for active in range(8):
+            if active & minimal != minimal:
+                continue
+            for extra in range(8):
+                if extra & active:
+                    continue
+                exponent=weight(minimal)+2*(weight(active ^ minimal)+weight(extra))
+                sign=(-1)**bin(extra).count("1")
+                count[exponent]+=sign*(2 if active==7 else 1)
+                trace[exponent]+=sign*(active!=7)
+        count.subtract([first,last])
+        trace[first]-=1
+        trace[last]+=1
+        assert not any(count.values()) and not any(trace.values())
+
+    def mm(x,y):
+        return [[sum(a*b for a,b in zip(row,col)) for col in zip(*y)] for row in x]
+    def adj(x):
+        (a,b),(c,d)=x
+        return [[d,-b],[-c,a]]
+    def matrix(plus,h,s,e):
+        return [[s,e],[e,h*e]] if plus else [[h,e],[e,s*e]]
+    def nz(h,s,e):
+        a,b=e*s*(e*(h*s-e)-4*h),-e*(e*(h*s-e)-4*h)
+        return [[0,-b,a,0],[-e,0,0,-a],[h,0,0,-b],[0,-h,-e,0]]
+    def scalar(k):
+        return [[k*int(i==j) for j in range(4)] for i in range(4)]
+    vals=[F(-3,2),F(-1),F(0),F(1,2),F(2)]
+    for h,s,e in product(vals,repeat=3):
+        p=h*s-e
+        d=e*p-4*h
+        for plus in (True,False):
+            a=matrix(plus,h,s,e)
+            assert determinant(a)==e*p
+            z=[[0,0]+[d*x for x in row] for row in adj(a)]+[row+[0,0] for row in a]
+            assert mm(z,z)==scalar(e*p*d)
+        z=nz(h,s,e)
+        assert mm(z,z)==scalar(e*p*d)
+        # The six P rows of the four syzygies, with the constant rows first.
+        a,b=e*s*d,-e*d
+        n=[[-e,0,0,-a],[h,0,0,-b],[0,-h,-e,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+        assert mm([[h,e,0,0,0,e*p*d],[0,0,1,h,e,0]],n)==[[0]*4]*2
+        assert mm(n,z)==[[e*p*d*x for x in row] for row in n[3:]]+n[:3]
+    for s in vals:
+        # Linear part in h,e by antisymmetric differences (degree <= 3).
+        H=nz(1,s,0)
+        B=[[F(x-y,2) for x,y in zip(r,t)] for r,t in zip(nz(0,s,1),nz(0,s,-1))]
+        cubic=[[F(x-y,4)-v for x,y,v in zip(r,t,u)] for r,t,u in zip(nz(0,s,2),nz(0,s,-2),B)]
+        E=[[x-y/3 for x,y in zip(r,t)] for r,t in zip(B,cubic)]
+        assert mm(H,H)==mm(E,E)==scalar(0)
+        assert mm(H,E)==[[-x for x in row] for row in mm(E,H)]
+        assert abs(determinant([[r[0] for r in m] for m in (scalar(1),H,E,mm(H,E))]))==1
+    for h,s in product(vals,repeat=2):
+        for plus in (True,False):
+            c,r=(s,h) if plus else (h,s)
+            assert matrix(plus,h,s,h*s)==[[c,c*r],[c*r,c*r*r]]
+            assert adj(matrix(plus,h,s,h*s))==[[c*r*r,-c*r],[-c*r,c]]
+
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Use Python without -O")
@@ -545,4 +621,5 @@ if __name__=="__main__":
     node_check()
     mckay_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40")
+    d4_modules_check()
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy and exterior algebra")

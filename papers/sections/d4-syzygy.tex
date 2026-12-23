@@ -1,0 +1,135 @@
+% !TeX root = ../sl2-logcy-mirror.tex
+\subsection{特異軸の第二シジジーによる六番目の加群}\label{sub:d4-syzygy}
+
+二つの大領域に対応する行列のうち、$h$ 軸で自由になるものを選ぶ。
+不足している二次元表現は、もう一方の軸の定義イデアルの関係式から得られる。
+この構成には Floer 理論を用いない。
+
+\begin{theorem}\label{th:d4-syzygy}
+第\ref{sub:d4-defect}小節の環 $R$ 上で
+\[
+ I=(h,e,z),\qquad
+ N=\ker\bigl(R^3\xrightarrow{(h,\,e,\,z)}R\bigr)
+   =\Omega_R^2(R/I),\qquad Q(g)=(g,z)
+\]
+と置く。$U$ は $P^4$ に式\eqref{eq:d4-defect-matrices}の $Z_-$ で
+$z$ を作用させた加群とする。このとき
+\[
+ D=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus U\oplus N
+\]
+の自己準同型環は $R$ の NCCR であり、原点での完備化で基本的である。
+$N$ は $h$ 軸の一般点で自由階数二で、$s$ 軸の一般横断面では
+階数二の直既約加群である。
+\end{theorem}
+\begin{proof}
+\paragraph{関係式と二次元表現}
+$a=esd,\ b'=-ed$ と置くと $z^2=ha+eb'$ である。
+$N$ の $P$ 基底は
+\[
+ n_0=(-e,h,0),\quad n_1=(z,0,-h),\quad
+ n_2=(0,z,-e),\quad n_3=(-a,-b',z)
+\]
+である。実際、三成分の $z$ の係数を順に消すと、
+残るのは $P$ 上の $h,e$ の関係式だけであり、表示は一意である。
+この基底で
+\begin{align*}
+ zn_0&=-e n_1+h n_2,& zn_1&=-b'n_0-hn_3,\\
+ zn_2&=a n_0-e n_3,& zn_3&=-a n_1-b'n_2 .
+\end{align*}
+$h$ が可逆なら定義から自由である。
+$s$ 軸の一般点で完備化し、$h,e$ に関する一次部を取ると
+$a,b'$ は消える。$h,e$ の係数行列はそれぞれ二乗零で反交換し、
+$n_0$ とその二つの像および積による像は剰余体上の基底になる。
+従ってこれは二生成元の外積代数の左正則表現である。
+$z$ と可換な冪等行列を剰余体に落とすと、この二行列と可換になる。
+その可換環は外積代数の反対環で局所的なので、冪等元は零か単位元に限る。
+Nakayama の補題よりもとの冪等元も零か単位元である。
+原点では三変数の一次部を取って同じ議論ができる。
+
+\paragraph{五つの既知の成分の間の射}
+$D'=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus U$ とする。
+全ての直和因子は $P$ 上自由なので極大 Cohen--Macaulay である。
+$Q(g)$ は基底 $g,z$ で $z$ の作用の非対角成分が $g,epd/g$ である。
+階数一の三つの類はそれぞれ二倍が零で総和が零である。
+実際、素因子に沿う付値を取ればそれぞれの二倍は $g$ の主因子、
+総和は $z$ の主因子となる。従って階数一同士の射は反射性により
+再び四つの階数一のいずれかである。$U$ の自己射の計算は
+式\eqref{eq:d4-defect-hom}の自己の場合と同じで、$P$ 上でも階数八の自由加群となる。
+実際、そこで使った $P/(e),P/(p)$ の整域性と合同式の消去は多項式のまま成り立つ。
+
+$Q(g)$ から $U$ への射は $g$ の像を取ると
+\[
+ \{u\in U\mid zu\in gU\}
+\]
+となる。分数体で $z$ の像は $zu/g$ に決まるからである。
+この加群は $U\to U/gU$ による $\ker(Z_-\bmod g)$ の逆像である。
+$g=e$ では $A_-$ と $d\operatorname{adj}(A_-)$ はそれぞれ
+対角成分 $(h,0),(0,-4h^2)$ の行列になり、核は座標直和因子である。
+$g=p$ では両ブロックはそれぞれ $(1,s)^{\mathsf t},(s,-1)^{\mathsf t}$
+と自身の転置の積の非零倍になる。各ベクトルに単元成分があるので核は
+各ブロックで直和因子である。$g=d$ では第二ブロックは零、
+第一の行列式 $4h$ は $P/(d)$ の非零因子であり、やはり同様である。
+ここで $d=h(es-4)-e^2$ は原始的な一次多項式なので素元である。
+従って各場合とも局所的な基底で逆像は自由成分と $g$ の倍数の成分の和であり、
+$P$ 上局所自由である。逆向きも同じである。実際、反射的加群の間の射の
+双対は余次元一での跡による同型を延長して逆向きの射になり、
+$R$ 双対は $z$ の係数を取る完全対により $P$ 双対と同一視される。
+これで $\operatorname{End}_R(D')$ は極大 Cohen--Macaulay である。
+
+\paragraph{軸に沿う平坦性}
+$D$ の任意の直和成分 $L$ に対して $L^*=\operatorname{Hom}_R(L,R)$ と置く。
+定義の関係式を使うと
+\[
+ 0\longrightarrow\operatorname{Hom}_R(L,N)\longrightarrow
+ (L^*)^3\xrightarrow{(h,\,e,\,z)} L^*
+ \longrightarrow L^*/IL^*\longrightarrow0
+\]
+が完全である。最後の項は $\C[s]$ 上自由である。
+実際、$L=R$ なら明らかで、それ以外では $z$ の行列が全て
+$(h,e)$ に成分を持つ。$P$ 双対の基底では転置行列になるので同じことがいえる。
+よって最後の項は $P$ 上射影次元二以下であり、
+左端の加群は $P$ 上射影的である。逆向きは再び双対を使う。
+これで $L=N$ の場合も含め自己準同型環全体が極大 Cohen--Macaulay となる。
+
+\paragraph{原点での六成分}
+三つの $Q(g)$ は $s$ 軸で異なる非自明な指標を与える。
+これは定理\ref{th:d4-recognition}の小領域の段落にある、三分岐枝の一次部と
+類群についての計算だけによる。$N$ と $U$ はこの軸で区別できる。
+実際、$A_-$ は $s$ が単元のとき行と列の操作で対角成分 $p,e$ の行列になる。
+
+最後に $\widehat U_o$ が直既約であることを示す。
+式\eqref{eq:d4-defect-hom}の計算で自己準同型を
+$\left(\begin{smallmatrix}X&W\\V'&Y\end{smallmatrix}\right)$ と書く。
+$W$ は $d$ の倍数であり、$X_{12}\in(e)$ である。
+$p$ を法とする第一式を $s$ で割ると $X_{11}-X_{22}$ の定数項は零である。
+$Y A_-=A_-X$ の一次部を比較すると、原点で
+\[
+ X(0)=\begin{pmatrix}\alpha&0\\\beta&\alpha\end{pmatrix},
+ \qquad Y(0)=\begin{pmatrix}\alpha&\beta\\0&\alpha\end{pmatrix}.
+\]
+従って四次行列の固有値は一種類であり、冪等なら零か単位元である。
+再び Nakayama の補題を使えばよい。以上で六成分は完備化後も
+互いに非同型かつ直既約である。定理\ref{th:d4-six}を適用して結論を得る。
+\end{proof}
+
+\begin{corollary}[一対象の実現への帰着]\label{cor:d4-one}
+定理\ref{th:d4-recognition}と同じ仮定を置き、
+$T_5=E_0\oplus E_1\oplus E_2\oplus E_3\oplus F_-$ とする。
+$\mathcal C(X)$ の対象 $J$ が次を満たせば、$T_5\oplus J$ は傾斜生成元であり、
+式\eqref{eq:d4-hms}の全 wrapped HMS が成立する。
+\begin{enumerate}
+\item $E_0$ と $J$ の間の両方向の射は次数零に集中し、
+$\operatorname{Hom}^0(E_0,J)$ の原点での完備化は $\widehat N_o$ と同型である。
+\item $J$ と $T_5\oplus J$ の間の両方向の射は次数零と一に集中し、
+一次は原点に台を持つ。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+定理\ref{th:d4-defect}の反射性までの議論により、全ての零次射は
+$E_0$ からの射加群の間の写像である。従って完備化後には
+定理\ref{th:d4-syzygy}の六加群の間の射となり、$S$ 上自由である。
+原点の外でも一次の消滅と双対性から $P$ 上局所自由である。
+式\eqref{eq:d4-defect-length}を各対に用いると、右辺は零なので
+両方向の一次射は全て消える。ここでは交換対称性は必要ない。
+最後に系\ref{cor:d4-hms}を適用する。
+\end{proof}

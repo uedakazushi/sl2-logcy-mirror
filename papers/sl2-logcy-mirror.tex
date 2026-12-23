@@ -20,6 +20,8 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 境界の交線が二本の円錐曲線になる場合には、三次元二重被覆を対数曲線と
 トーラスの円板から調べる。そのクレパント解消を構成し、切断と射の次数集中の下で、
 全圏の生成を原点で完備化した加群の直既約成分の個数に帰着する。
+六実領域の張る数値格子は階数五であり、一つの移送で整数基底に替えられる。
+特異軸の構造層の第二シジジーを使って非可換クレパント解消を明示する。
 この退化型の全同値は未解決である。
 \end{abstract}
 
@@ -342,7 +344,17 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 系\ref{cor:d4-hms}はこの判定を全 wrapped HMS に適用する。
 命題\ref{prop:d4-section}では実三単体を使って切断を構成し、
 系\ref{cor:d4-gram}では二軸での射加群のファイバー次元による判定を与える。
-高階数の対象を含む生成系の実現と射の計算は残る。
+さらに定理\ref{th:d4-num}で固有対象の数値格子を求める。
+六つの実領域には数値的な関係が一本あり、一つを移送すれば整数基底になる
+（命題\ref{prop:d4-move}）。この基底で生成を示すには
+系\ref{cor:d4-numerical-generation}により射の次数集中で十分である。
+一方、移送前の二大領域の間には、半周弦に関する条件 (L) の下で
+両向きに一次射が一本ずつ残る（定理\ref{th:d4-recognition}）。
+この移送は反対側の実シートを保つため、数値基底に替えても一次射の障害が残る
+（命題\ref{prop:d4-fixed}）。そこで $D_4$ 軸の構造層の第二シジジーを用いて
+六成分の非可換クレパント解消を明示する（定理\ref{th:d4-syzygy}）。
+この代数計算は (L) に依存しない。全同値には (L) の検証と
+系\ref{cor:d4-one}の一対象の実現が残る。
 最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
 未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
@@ -372,6 +384,11 @@ Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
 \input{sections/d4-torus}
 \input{sections/d4-section}
 \input{sections/d4-six}
+\input{sections/d4-numerical}
+\input{sections/d4-chords}
+\input{sections/d4-defect}
+\input{sections/d4-recognition}
+\input{sections/d4-syzygy}
 \input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}
