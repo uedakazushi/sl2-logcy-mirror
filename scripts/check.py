@@ -596,6 +596,15 @@ def d4_modules_check():
         f=[[0,0,0,d],[1,0,0,0],[0,1,0,0],[0,0,-1,0]]
         g=[[1,0,0,0],[0,0,0,d],[0,0,1,0],[0,-1,0,0]]
         assert mm(zn,f)==mm(f,z) and mm(z,g)==mm(g,zn)
+        # Quotient leaving only N. Check images of n0 through U and Q(e).
+        assert [r[0] for r in mm(f,g)]==[0,1,0,0]
+        projection=[[1,0,0,s*d],[0,-1,0,0]]
+        ze=[[0,p*d],[e,0]]
+        assert mm(ze,projection)==mm(projection,zn)
+        for i,col in [(2,[s*d,0,0,-1]),(3,[0,-s*d,d,0])]:
+            section=[[int(j==i),col[j]] for j in range(4)]
+            assert mm(zn,section)==mm(section,ze)
+            assert [r[0] for r in mm(section,projection)]==[int(j==i) for j in range(4)]
         assert mm(g,f)==[[0,0,0,d],[0,0,-d,0],[0,1,0,0],[-1,0,0,0]]
         def diag(*v):
             return [[a*int(i==j) for j in range(4)] for i,a in enumerate(v)]
@@ -631,6 +640,28 @@ def d4_modules_check():
                 start=2
             assert [r[:2] for r in prod[start:start+2]]==[[q*n for n in l] for l in block]
 
+    def branch_check(h,s,e):
+        # Both elementary and nontriangular changes. All entries are
+        # polynomials, including at e=0, p=0, and their intersection.
+        a=matrix(False,h,s,e)
+        t=e*s
+        g0=[[1,0],[s,1]]
+        right=mm([[1,s*t*(t-1)],[0,1]],[[1,0],[e*(t+1),1]])
+        assert determinant(right)==1
+        for k in (-2,1,3):
+            g=mm(g0,[[1+k*t*t,k*e*t*t],[-k*s*t,1-k*t*t]])
+            assert determinant(g)==1
+            changed=mm(mm(g,adj(g0)),mm(a,right))
+            assert determinant(changed)==e*(h*s-e)
+            left=mm(g0,adj(g))
+            assert determinant(left)==1
+            if not e:
+                assert left==[[1,0],[0,1]] and changed==[[h,0],[0,0]]
+            if e==h*s:
+                assert mm(adj(g),changed)[1]==[0,0]
+            numerator=mm(adj(a),mm(left,changed))
+            assert numerator==[[e*(h*s-e)*x for x in row] for row in right]
+            assert mm(left,changed)==mm(a,right)
     assert 2*F(41,39)**3<3
     vals=[F(-3,2),F(-1),F(0),F(1,2),F(2)]
     for h,s,e in product(vals,repeat=3):
@@ -641,6 +672,13 @@ def d4_modules_check():
             assert determinant(a)==e*p
             z=[[0,0]+[d*x for x in row] for row in adj(a)]+[row+[0,0] for row in a]
             assert mm(z,z)==scalar(e*p*d)
+        # Congruences on the two principal opens, with denominators cleared.
+        for plus,w,diag in [(False,s,(s*p,s*s*s*e)),(True,h,(h*p,h*h*h*e))]:
+            change=[[w,-1],[0,w]]
+            assert mm(mm(change,matrix(plus,h,s,e)),list(zip(*change)))==[[diag[0],0],[0,diag[1]]]
+        left=[[s,0],[-e,s]]
+        assert mm(mm(left,matrix(True,h,s,e)),list(zip(*left)))==[[s**3,0],[0,s*e*p]]
+        branch_check(h,s,e)
         corner_check(h,s,e,p,d,z,nz(h,s,e))
         z=nz(h,s,e)
         assert mm(z,z)==scalar(e*p*d)
@@ -659,6 +697,7 @@ def d4_modules_check():
         assert mm(H,E)==[[-x for x in row] for row in mm(E,H)]
         assert abs(determinant([[r[0] for r in m] for m in (scalar(1),H,E,mm(H,E))]))==1
     for h,s in product(vals,repeat=2):
+        branch_check(h,s,h*s)
         for plus in (True,False):
             c,r=(s,h) if plus else (h,s)
             assert matrix(plus,h,s,h*s)==[[c,c*r],[c*r,c*r*r]]
@@ -682,4 +721,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, slope bound, nine factorizations, syzygy maps and two twists")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings and the N vertex")

@@ -26,6 +26,7 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 有限傾きでの弦数と閉入力の積の増大度を比較し、階数二以下の加群について
 自己準同型環の深さを決める。これにより大領域の一次自己射の消滅を示し、
 四小領域と一大領域に混合実形から作る拡大を加えて全圏の同値を得る。
+両大領域への射加群を、二重被覆の対合を用いて大域的な行列で記述する。
 \end{abstract}
 
 \section{Introduction}
@@ -393,6 +394,19 @@ $\SH^0(X)\simeq R_\star$ であり、
 さらに系\ref{cor:d4-global}では巻き数作用を使い、傾斜生成元の直和因子が
 定める加法圏を、明示した非可換クレパント解消の有限生成射影加群の圏と
 中心の全体にわたって同定する。
+補題\ref{lem:d4-polynomial}と定理\ref{th:d4-global-images}では、
+二大領域への射加群そのものを式\eqref{eq:d4-defect-matrices}で記述する。
+Krishna--Ravi \cite[Theorem 1.4(1)]{kr-equiv} から得るのは
+多項式環上の対合の各固有加群の斉次基底である。
+二つの基底を $z$ の作用と両立させるため、分岐面 $e=0$ 上での標準化の後、
+$hs=e$ 上での像の直線を第一の面を動かさずに揃える。
+
+元の六実領域が検出できない部分も求まる。
+定理\ref{th:d4-axis-heart}で四小領域と $F_-$ の右直交圏を計算する。
+そこに $F_+$ からの消滅も課すと、$D_4$ 軸上の原点以外の各点に
+一つずつ、有限個の点だけを同時に使う直和が残る。
+各成分の生成元の自己射は $S^1\times S^2$ のコホモロジー環と同型で形式的である
+（定理\ref{th:d4-six-perp}）。原点での検出には二大領域間の両方向の一次射が必要である。
 
 最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
 未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
@@ -433,6 +447,7 @@ $\SH^0(X)\simeq R_\star$ であり、
 \input{sections/d4-growth}
 \input{sections/d4-corner}
 \input{sections/d4-modifying}
+\input{sections/d4-global}
 \input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}
