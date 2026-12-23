@@ -622,6 +622,53 @@ def d4_modules_check():
             assert mm(zn,section)==mm(section,ze)
             assert [r[0] for r in mm(section,projection)]==[int(j==i) for j in range(4)]
         assert mm(g,f)==[[0,0,0,d],[0,0,-d,0],[0,1,0,0],[-1,0,0,0]]
+        # Kill only the four rank-one vertices. Clear k=es-4 in the
+        # section Q(d) -> N, so the identity can also be tested at k=0.
+        k=e*s-4
+        assert h*k-e*e==d
+        zd=[[0,e*p],[d,0]]
+        to_d=[[1,0,0,-4*e],[0,e,k,0]]
+        from_d=[[0,e*k-e*e*s],[k,0],[-e,0],[0,-1]]
+        assert mm(to_d,zn)==mm(zd,to_d)
+        assert mm(zn,from_d)==mm(from_d,zd)
+        assert [r[0] for r in mm(from_d,to_d)]==[0,k,-e,0]
+        # Global three-term complex for the positive real chamber.
+        re=[[1,s,0,0],[0,0,0,1]]
+        rp=[[1,0,0,0],[0,0,s,-1]]
+        zp_ideal=[[0,e*d],[p,0]]
+        assert mm(ze,re)==mm(re,z)
+        assert mm(zp_ideal,rp)==mm(rp,z)
+        first=[[0]*4 for _ in range(2)]+[[-x for x in r] for r in re]+rp+[[0]*4 for _ in range(2)]+f
+        one=[[1,0],[0,-e],[0,h],[0,0]]
+        qe=[[0,s*d],[0,0],[1,0],[0,-1]]
+        qp=[[0,0],[-s,0],[1,0],[0,1]]
+        last=[sum(rows,[]) for rows in zip(one,qe,qp,from_d,scalar(s))]
+        assert mm(last,first)==scalar(0)
+        def direct_sum(blocks):
+            n=sum(map(len,blocks))
+            result=[]
+            for block in blocks:
+                j=len(result)
+                result.extend([[0]*j+row+[0]*(n-j-len(row)) for row in block])
+            return result
+        mid=direct_sum([[[0,e*p*d],[1,0]],ze,zp_ideal,zd,zn])
+        assert mm(mid,first)==mm(first,z)
+        assert mm(last,mid)==mm(zn,last)
+        # Coordinates (Y,X)=(-y0,4*b_d,b0,-t). Split the first map by
+        # projection to (y1,y2,-y3,-b_e); compare z after that projection.
+        def rep(Y0,Y1,X0,X1):
+            y0,bd,b0,t=-Y0,F(Y1,4),X0,-X1
+            ad=-(e*b0+s*t)/4
+            return [4*e*bd-s*y0,b0,-h*b0-t,0,t+e*ad,bd,ad,bd,y0,0,0,0]
+        lift=list(map(list,zip(*(rep(*r) for r in scalar(1)))))
+        assert mm(last,lift)==scalar(0)
+        transformed=mm(mid,lift)
+        correction=mm(first,[transformed[9],transformed[10],
+                             [-x for x in transformed[11]],[-x for x in transformed[3]]])
+        reduced=[[a-b for a,b in zip(row,other)] for row,other in zip(transformed,correction)]
+        pos=matrix(True,h,s,e)
+        zpos=[[0,0]+[d*x for x in row] for row in adj(pos)]+[row+[0,0] for row in pos]
+        assert reduced==mm(lift,zpos)
         def diag(*v):
             return [[a*int(i==j) for j in range(4)] for i,a in enumerate(v)]
         c=diag(e,e,1,1)
@@ -640,12 +687,17 @@ def d4_modules_check():
               (3,e,j,i,(1,0,0,0)), (3,1,i,i,(h,0,0,-1)),
               (4,1,j,i,(0,0,1,0))]
         zero=[0,0]
+        s_identity=[[0]*4 for _ in range(4)]
         for kind,q,x,t,(a,b,y,w) in rows:
             v=x+zero if kind in (1,3) else zero+x
             r=t+zero if kind in (2,3) else zero+t
             vr=[[m*n for n in r] for m in v]
             prod=[[m+n for m,n in zip(l,k)] for l,k in zip(mm(vr,z),mm(z,vr))]
             assert mm(z,prod)==mm(prod,z)
+            if kind==1 and (x==t==j or x==t==u):
+                factor=p if x==j else e
+                s_identity=[[v+factor*w for v,w in zip(row,inc)]
+                            for row,inc in zip(s_identity,prod)]
             if kind<=2:
                 assert prod[2][0:2]+prod[3][0:2]==[0]*4
                 block=[[a,e*y],[b,a+s*b-h*y+p*w]]
@@ -655,6 +707,7 @@ def d4_modules_check():
                 block=[[a,b],[s*a-b+h*y+p*w,e*y]]
                 start=2
             assert [r[:2] for r in prod[start:start+2]]==[[q*n for n in l] for l in block]
+        assert s_identity==scalar(e*p*s)
 
     def branch_check(h,s,e):
         # Both elementary and nontriangular changes. All entries are
@@ -737,4 +790,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, compact dual sphere, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings and the N vertex")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, compact dual sphere, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings, N vertex and global three-term complex")

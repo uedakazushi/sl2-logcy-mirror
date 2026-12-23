@@ -532,13 +532,16 @@ $r=1$ で対数体積形式は定数倍を除き
 である。分子を $w$ で割った形は $w=0$ を越えて留数で延び、
 $K$ 上純虚で消えない。最初は $f_c-\lambda>0$ なので、$K$ の二乗位相の
 持ち上げは両頂点で等しい。通常の実領域は終点で共通の持ち上げを取る。
-負頂点では半円で分母の偏角の総変化は零である。
+負頂点では $f_c-\lambda$ が右半平面に留まり、半円で分母の偏角の総変化は零である。
+この頂点の通常の実形も、局所的には同じ実平面のまま移送できるので、
+$F_-$ に指定した基準の持ち上げは変わらない。
 正頂点では $f_c(A)-\lambda=-\epsilon e^{\sqrt{-1}\theta}$ の偏角が
 零から $-\pi$ まで変化する。従って正頂点での球面の持ち上げは負頂点より
 $1-3\delta/\pi$ 大きい。三つの角は負頂点で $\pi/2$、
 正頂点で $\pi/2-\delta$ であり、指数差はちょうど一となる。
 $F_-$ からの次数を零にしたので、唯一の $F_+$ からの交点は一次である。
-コンパクト性により命題\ref{prop:d4-ball}と同じく巻き上げても変わらない。
+球面の近傍で零、その外で単調に増加する傾きについて共終な列を別に取れば、
+命題\ref{prop:d4-ball}と同じく巻き上げても変わらない。
 
 \paragraph{極小複体の端}
 系\ref{cor:d4-dual-sphere}によれば $K$ は $U$ 頂点の単純加群である。
@@ -553,4 +556,301 @@ $b'-a'$ 次の非零自己射を与えて矛盾する。従って最左は上の
 最後に $B_N$ への導来制限では $N$ の項のみが残り、原点で剰余体を取れば
 極小性から微分は零となる。系\ref{cor:d4-incomplete}の各二項複体の両次数は、
 この剰余体上にも現れるから非負である。
+\end{proof}
+
+\subsection{正の大領域の三項複体}\label{sub:d4-three-terms}
+
+ここからは完備局所環上で議論する。$\Gamma=\widehat\Lambda_o$ とし、
+$\widehat R_o$ 加群の記号を、対応する右射影 $\Gamma$ 加群にも使う。
+すなわち $\operatorname{Hom}_{\widehat R_o}(\widehat D_o,-)$ による同定の下で
+\[
+ L=R\oplus Q(e)\oplus Q(p)\oplus Q(d)
+\]
+を四小領域の和と書く。$[L]$ は $\operatorname{add}L$ を経由する射のイデアルである。
+$S=\C[[h,s,e]]$、$\mathfrak n=(h,s,e)\subset S$ とする。
+
+\begin{lemma}\label{lem:d4-two-vertices}
+二つの階数二の頂点について
+\[
+ s\,1_U\in[L],\qquad
+ F\notin[L](U,N),\qquad
+ \operatorname{End}(N)/[L](N,N)=\C[[s]]
+\]
+である。ここで $F$ は補題\ref{lem:d4-corner}の行列である。
+\end{lemma}
+\begin{proof}
+同補題の対角部分の表で第一行と第五行を足せば $s\,1_U$ を得る。
+次に $GF$ の左下ブロック $V$ の $(1,2)$ 成分は一である。
+$Q(g)$ を経由する任意の自己射で、この成分が $\mathfrak n$ に入ることを示す。
+同補題で $v^{\mathsf t}=(x^{\mathsf t},y^{\mathsf t})$、
+$r=(t^{\mathsf t},u^{\mathsf t})$ と書く。
+$Q(g)$ の基底を $(g,z)$ とすると $z$ との可換性から全ての射が
+そこで使った形になり、
+\[
+ V=(Ax t^{\mathsf t}+yu^{\mathsf t}A)/g,\qquad
+ Ax,Au,Bt,By\in gS^2
+\]
+を得る。$g=1$ なら明らかで、$g=d$ なら $A$ は $S/(d)$ の分数体上可逆だから
+$x,u\in dS^2$ となり同じである。$g=e,p$ ではそれぞれ $\sigma=0,s$ と置く。
+$g$ を法として $A=h(1,\sigma)^{\mathsf t}(1,\sigma)$、
+$B=dh(\sigma,-1)^{\mathsf t}(\sigma,-1)$ だから、
+$t_2\equiv\sigma t_1,\ u_1\equiv-\sigma u_2$ となる。
+従って $t_2\in\mathfrak n$ であり、さらに
+$(u^{\mathsf t}A)_2/g=e(u_1+s u_2)/g\in\mathfrak n$ である。
+これで主張を得る。特に $GF$、従って $F$ は $L$ を経由しない。
+
+最後の等式には定理\ref{th:d4-axis-heart}の商の計算で $U$ を経由した
+$n_0\mapsto n_1$ だけを置き換えればよい。$k=es-4$ は単元で $d=hk-e^2$ である。
+$N\to Q(d)$ と $Q(d)\to N$ を、同じ基底の規約で
+\[
+ r=(0,e,k,0),\quad
+ \begin{pmatrix}r Z_N/d\\ r\end{pmatrix},\qquad
+ v=n_1-(e/k)n_2,\quad
+ \begin{pmatrix}v& Z_Nv/d\end{pmatrix}
+\]
+と取る。実際 $r Z_N/d=(1,0,0,-4e)$ で、
+$Z_Nv/d=(e-e^2s/k)n_0-n_3/k$ である。合成は $n_0$ を $v$ に送り、
+$n_2$ は既に $Q(e)$ を経由して得られる。従って $[L]$ を法としても
+商は $\C[[s]]$ の像で尽くされる。さらに $U$ も消した商が
+$\C[[s]]$ であるから結論が従う。
+\end{proof}
+
+\begin{theorem}\label{th:d4-three-terms}
+上半平面の迂回を選ぶ。$\widehat Y_{+,o}$ の極小射影複体は、次数 $-1,0,1$ の
+\begin{equation}\label{eq:d4-three-terms}
+             U\xrightarrow{\,f\,} L\oplus N\xrightarrow{\,g\,}N
+\end{equation}
+である。$g$ の $N$ 成分の $[L]$ を法とした像は、基底を選んで $s$ とできる。
+完備化前にも
+\[
+ Y_+\otimes^{\mathbf L}_\Lambda B_N
+       \simeq [\,\C[s]\xrightarrow{s}\C[s]\,]\simeq \C_0[-1],
+ \qquad \C_0=\C[s]/(s)
+\]
+となる。角括弧の両項は次数零と一に置く。
+\end{theorem}
+\begin{proof}
+\paragraph{最右項の次数と重複度}
+極小複体を $P^\bullet$ とし、最右項を $P^b=N^{\oplus r}$ とする。
+命題\ref{prop:d4-u-position}より $b\ge1,\ r\ge1$ であり、
+$P^{b-1}$ の成分は四小領域と $N$ に限られる。
+$\mathfrak r_N$ を局所環 $\operatorname{End}(N)$ の根基として
+\[
+ V=\operatorname{Hom}(U,N)/
+    \big([L](U,N)+\mathfrak r_N\operatorname{Hom}(U,N)\big)
+\]
+と置く。これは有限次元であり、補題\ref{lem:d4-two-vertices}と
+中山の補題から零でない。実際、$[L]$ で割った加群は
+$\operatorname{End}(N)$ 上有限生成で、$F$ の像を含み、
+$\operatorname{End}(N)/\mathfrak r_N=\C$ である。
+極小性により $P^{b-1}$ から $P^b$ への微分の $N$ 間の成分は根基に入る。
+従って
+\[
+        H^b\operatorname{Hom}(U,P^\bullet)\longrightarrow V^{\oplus r}
+\]
+は全射である。左辺は定理\ref{th:d4-real-images}により $b>1$ で零、
+$b=1$ で一次元だから、$b=r=1$ と決まる。
+
+\paragraph{中央項}
+命題\ref{prop:d4-u-position}により $P^{-1}=U$ である。
+系\ref{cor:d4-incomplete}で $s=0$ の導来ファイバーを取ると、
+$N$ は次数零と一に同数現れるので $P^0$ にもちょうど一個である。
+残る四頂点の重複度を求めるため、原点の完備化から $s$ 軸の一般点へ移り、
+そこで再び完備化する。これは平坦で、係数体は $\C((s))$ となる。
+この環上で $F_+$ は $R\oplus Q(d)$、$U$ は $Q(e)\oplus Q(p)$ に分かれる
+（定理\ref{th:d4-axis-heart}）。四つの階数一加群はこの横断面で相異なる。
+実際、定理\ref{th:d4-syzygy}の証明の三分岐枝の一次部はこの体上でも相異なる。
+有界射影複体の $K_0$ で二つの $N$ を相殺し、
+直既約射影加群の重複度を比較すると、四頂点は各一個である。
+これで式\eqref{eq:d4-three-terms}の形を得た。
+
+\paragraph{微分の消滅次数}
+$B=L\oplus N$ と書き、射影を $\pi:B\to N$、包含を $j:N\to B$ とする。
+$\operatorname{End}(N)/[L]=\C[[s]]$ での $g j$ の像を $v$ とする。
+極小性から $v\in(s)$ である。
+小領域から $F_+$ への一次射は零だから
+\[
+           g_*:\operatorname{Hom}(L,B)\longrightarrow\operatorname{Hom}(L,N)
+\]
+は全射である。一方、$s\pi f=(\pi f)(s\,1_U)$ は
+補題\ref{lem:d4-two-vertices}により $L$ を経由する。従ってある $a:U\to B$ で
+$ga=-s\pi f$ となる。これは $(a,s\pi)$ が $P^\bullet$ の次数一の
+自己射複体で閉じることを意味する。
+$HW^1(F_+,F_+)=0$ と平坦性よりこの射は境界である。従ってある
+$b_0\in\operatorname{End}(B), b_1\in\operatorname{End}(N)$ により
+\[
+                       s\pi=gb_0-b_1g
+\]
+と書ける。右から $j$ を合成し、$[L]$ で割ると $s\in(v)$ を得る。
+従って $(v)=(s)$ である。この商はさらに $U$ を消しても変わらず、
+$B_N$ への制限の微分が単元倍の $s$ と決まる。
+系\ref{cor:d4-incomplete}の二項複体は全て原点に台を持つから、完備化前も
+同じ一つの二項複体しかない。
+\end{proof}
+
+\begin{theorem}[正の大領域の大域的な像]\label{th:d4-explicit-positive}
+完備化前の $R$ に戻り、$B=L\oplus N,\ k=es-4$ とする。
+定理\ref{th:d4-global-images}の同値において $Y_+$ は次の完全複体に同型である。
+各項には $\operatorname{Hom}_R(D,-)$ を施すものとする。
+\begin{equation}\label{eq:d4-explicit-positive}
+ U\xrightarrow{\,f_*\,} B\xrightarrow{\,g\,}N,\qquad
+ f_*=\begin{pmatrix}0\\-r_e\\r_p\\0\\F\end{pmatrix},\qquad
+ g=(q_1,q_e,q_p,q_d,s\,1_N).
+\end{equation}
+ここで $F$ は補題\ref{lem:d4-corner}の行列、$r_a:U\to Q(a)$ は
+基底 $(a,z)$ について
+\[
+ r_e=\begin{pmatrix}1&s&0&0\\0&0&0&1\end{pmatrix},
+ \qquad
+ r_p=\begin{pmatrix}1&0&0&0\\0&0&s&-1\end{pmatrix}
+\]
+である。$Q(1)=R$ とし、$q_a:Q(a)\to N$ は
+\[
+ \begin{array}{c|cc}
+ a&q_a(a)&q_a(z)\\ \hline
+ 1&n_0&-en_1+hn_2\\
+ e&n_2&sd n_0-n_3\\
+ p&n_2-sn_1&n_3\\
+ d&k n_1-e n_2&-4e n_0-n_3
+ \end{array}
+\]
+とする。
+\end{theorem}
+\begin{proof}
+$z$ との可換性は $Z_-,Z_N$ を掛ければ分かる。
+$k$ で分母を払ったので $k=0$ でも定義されている。
+列ごとに $q_e r_e-q_p r_p=sF$ となり、従って $gf_*=0$ である。
+この複体の像を $Y_*$ と書く。
+
+\paragraph{完備局所での最終微分}
+まず原点で完備化する。$\Delta=\operatorname{End}(B)$ と置く。
+定理\ref{th:d4-three-terms}の実際の最終微分による左合成は、
+右 $\Delta$ 加群の全射
+\[
+ \Delta\twoheadrightarrow
+ \operatorname{rad}(B,N)=
+ \operatorname{Hom}(L,N)\oplus\mathfrak r_N
+\]
+を与える。実際、$L$ からの射は全て最終微分を経由し、
+$N$ の自己射は $[L]$ を法として $\C[[s]]$ である。その根基の像は
+$(s)$ であり、同定理により $N$ からの根基の射も全て最終微分を経由する。
+
+表から作った $g$ も同じ全射を与えることを確かめる。
+$Q(a)$ からの射は $a$ の像 $v$ で決まり、条件は $Z_Nv\in aN$、
+$z$ の像は $Z_Nv/a$ である。$k$ はここでは単元であり、
+表の列は $R$ からの射を全て生成する。
+$a=e,p,d$ を法とした $Z_N$ の核はそれぞれ
+\[
+ \langle n_2,n_3\rangle,\qquad
+ \langle n_2-sn_1,n_3-sd n_0\rangle,\qquad
+ \langle k n_1-e n_2,n_3\rangle
+\]
+である。実際、最初は $e=0$、次は $e=hs$ を代入し、
+最後は $h=e^2/k$ を代入して整域で約せばよい。
+各対の第一の元は $q_a(a)$、第二の元は符号を除き順に
+$q_p(z),q_e(z),q_p(z)$ である。後者のための $Q(a)\to Q(a')$ は
+$a\mapsto z,\ z\mapsto epd/a$ で定まり、$a'=p,e,p$ の順で
+$a'$ が $epd/a$ を割る。残る $aN$ は $R$ を経由する。
+これで $L$ からの射が全て得られ、$s\,1_N$ と合わせれば根基を覆う。
+
+同じ有限生成加群への $\Delta$ からの全射は、始域の自己同型を除いて一意である。
+実際、半完全環上の射影被覆を分裂させると、どちらの全射も射影被覆と
+零写像との直和になる。残りの直和因子は Krull--Schmidt 性から同型である。
+従って $B$ の基底変換で実際の最終微分を $g$ にできる。
+
+この全射は射影被覆である。実際、$g$ の成分は一つも省けない。
+$N$ 成分は $[L]$ を法として非零である。$q_1$ と $q_d$ は
+$\mathfrak n$ を法とした像でそれぞれ $n_0,n_1$ 方向を与える唯一の成分である。
+$q_e$ と $q_p$ はともに $n_2$ 方向を与えるが、
+$Q(e)\to Q(p)$ で $e$ の像を $\alpha p+\beta z$ と書けば、
+$z$ の像が $Q(p)$ に入るため $e$ は $\alpha$ を割る。
+逆も同様だから、一方を他方と残りの成分で代用することはできない。
+$B$ は相異なる直既約の直和なので、これで十分である。
+詳しくは、被覆のほかに零写像の直和因子があれば、
+$\Delta$ の単元による変換の後で一成分が零になる。
+この変換は各対角成分が単元なので、もとの一成分が他を経由してしまう。
+特に $gb=cg$ で $c\in\operatorname{End}(N)$ が可逆なら $b$ も可逆である。
+
+\paragraph{最初の微分}
+実際の最初の微分を $f$ とする。
+$gf_*=0$ だから $(f_*,0)$ は実際の複体の次数一の自己射複体で閉じる。
+$HW^1(F_+,F_+)=0$ より、ある三つの自己射 $a,b,c$ が存在して
+\[
+                   f_*=bf-fa,\qquad gb=cg
+\]
+となる。三つから共通のスカラーを引いて $a$ を $\operatorname{End}(U)$ の根基に取る。
+ところが
+\[
+ \operatorname{End}(U)/\operatorname{Hom}(B,U) f
+           =H^1\operatorname{Hom}(P^\bullet,U)\simeq\C
+\]
+である。ここでは $P^\bullet$ は実際の極小複体で、最後の同型は
+定理\ref{th:d4-real-images}による。従って左辺の分母は根基そのものであり、
+$a=\alpha f$ と書ける。$b$ を $b-f\alpha$ に替えると
+$f_*=bf,\ gb=cg$ を得る。
+
+$B$ の $N$ 成分への射影と包含を $\pi,j$ とする。
+$[L]$ を法として $F=(\pi b j)\pi f$ である。
+$\mathfrak r_N$ はこの商で $(s)$ に写り、$s\,1_U$ は $L$ を経由するから、
+$\pi b j$ が根基に入れば $F$ も $L$ を経由してしまう。
+補題\ref{lem:d4-two-vertices}より $\pi b j$ は可逆である。
+$gbj=cgj$ を同じ商で読むと $s(\pi b j)=cs$ なので $c$ も可逆である。
+従って被覆の性質から $b$ は可逆で、所要の完備局所同型を得た。
+
+\paragraph{中心全体での切断からの射}
+ここから完備化を外す。まず $E_0$ からの射を取り、
+式\eqref{eq:d4-explicit-positive}を $P=\C[h,s,e]$ 上の自由複体として読む。
+中央項の座標を各基底の順に
+\[
+ (a_0,b_0),\quad (a_e,b_e),\quad (a_p,b_p),\quad (a_d,b_d),
+ \qquad (y_0,y_1,y_2,y_3)
+\]
+と書く。$f_*$ の $y_1,y_2,y_3,b_e$ への射影は可逆なので、
+この四座標を零にした代表が一意に取れる。$t=a_p-ea_d$ とすると
+$g=0$ の方程式は
+\[
+ \begin{gathered}
+ a_0=4eb_d-sy_0,\qquad a_e=-hb_0-t,\qquad
+ a_d=-(eb_0+st)/4,\qquad b_p=b_d .
+ \end{gathered}
+\]
+特に四つの式の消去には定数の単元しか要らず、$g$ は全射である。
+残る自由座標を
+\[
+       X=(b_0,-t)^{\mathsf t},\qquad Y=(-y_0,4b_d)^{\mathsf t}
+\]
+とする。$z$ を掛け、再び $f_*$ の像を引いて四座標を消すと
+\[
+              X'=A_+Y,\qquad Y'=d\operatorname{adj}(A_+)X
+\]
+となる。実際、$b_0'=4eb_d-sy_0,\ t'=ey_0-4ehb_d$、
+$y_0'=-ed(hb_0+t),\ 4b_d'=-d(eb_0+st)$ である。
+従って $(Y,X)$ の順で $Z_+$ を得る。これで
+$\operatorname{RHom}(E_0,Y_*)\simeq M_+$ が中心全体で分かった。
+
+\paragraph{大域同型}
+原点の外では、上の $R$ 加群の複体は局所的に $M_+$ とホモトピー同値である。
+実際、$s$ が単元なら最終微分は $N$ 成分で分裂し、
+$\binom{-r_e}{r_p}$ は行列式が符号を除き $s^2$ だから最初の射も分裂する。
+$h$ が単元なら $N$ は自由で、$U$ は $R\oplus Q(d)$ である。
+$h$ 軸上では $d$ が単元なので $U$ も自由である。
+この軸ではまず $g$ が分裂し、次いで
+$\operatorname{Ext}^1_R(M_+,U)=0$ を局所的に使う。
+これは Gorenstein 環上で $M_+$ が極大 Cohen--Macaulay であることによる。
+これで特異な二軸の原点以外を覆った。残る滑らかな点では各加群が局所自由なので
+同様に分裂する。
+従って系\ref{cor:d4-puncture}により $Y_*,Y_+$ は原点外で局所的に同型である。
+
+最後に完備局所同型と開集合上の同型を直接貼る必要はない。
+$Y_i,Y_j$ を $Y_*,Y_+$ の任意の組とすると、その間の射は零次に集中し、
+零次射加群は反射的である。これは原点では完備化と忠実平坦性から、
+他の点では上の局所同型から、$Y_+$ の自己射に対する同じ主張に帰着する。
+完全複体の間の射を取る操作はこれらの平坦な基底変換と可換である。
+さらに $E_0$ からの射を取る写像
+\[
+       \operatorname{Hom}^0(Y_i,Y_j)\longrightarrow\operatorname{End}_R(M_+)
+\]
+は余次元一で同型である。実際、そこで $D$ は自由であり通常の行列環の森田同値になる。
+両辺の反射性から大域的にも同型である。
+両方向で恒等射を持ち上げると、合成との両立性から互いに逆の同型が得られる。
 \end{proof}
