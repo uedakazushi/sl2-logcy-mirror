@@ -4,7 +4,7 @@
 \theoremstyle{plain}
 \newtheorem*{mainmirror}{定理 A}
 \newtheorem*{mainmarked}{定理 B}
-\title{三次元二次曲面の楕円型境界補空間の\\ホモロジー的ミラー対称性}
+\title{三次元二次曲面の境界補空間の\\ホモロジー的ミラー対称性}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -17,6 +17,10 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 十四個の実余芯の像を決定し、三つの Lagrangian 球面が生成する部分圏を
 三曲線の同時収縮によって記述する。さらに射影二次曲面の標準ミラーの
 座標が延びるフロップを決定し、境界の貼り合わせから対の Torelli 定理を得る。
+境界の交線が二本の円錐曲線になる場合には、三次元二重被覆を対数曲線と
+トーラスの円板から調べる。そのクレパント解消を構成し、切断と射の次数集中の下で、
+全圏の生成を原点で完備化した加群の直既約成分の個数に帰着する。
+この退化型の全同値は未解決である。
 \end{abstract}
 
 \section{Introduction}
@@ -320,8 +324,26 @@ $E$ を横断する二本の円錐曲線の和に退化させると $D_4$ 型の
 反標準サイクルを持つ曲面の周期は Gross--Hacking--Keel
 \cite[Theorem 1.8]{ghk-pairs} が扱い、次数四の del Pezzo 曲面上の
 二円錐曲線に対応する配置は Bergvall--Gounelas \cite[§7.2, Proposition 7.2]{bg-dp} に現れる。
-本稿では三次元補空間の中心を係数未定の二重被覆に絞り（定理\ref{th:fricke-ring}）、
-楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
+分類稿 \cite[定理27.1]{sl-d4} が扱う厳密な $D_4$ 型について、ここでは
+円錐曲線が横断する表示から出発する。中心の随伴次数は Pomerleano
+\cite[Theorem 1.2]{pom} による。この情報だけでは式\eqref{eq:double}の六係数が残る。
+一方、Gross--Siebert \cite{gs-intrinsic} の積のうち三つを数えると
+式\eqref{eq:d4-theta}が得られる。曲線類を一に特殊化した結果と
+$\SH^0$ を比べるため、Tonkonog \cite[§6.3]{ton} の成分別の円板計数に
+作用の評価を加え、二つの三重点を交換する対合を利用する
+（補題\ref{lem:d4-cap}、定理\ref{th:d4-torus}）。
+一般の曲線計数理論の間の比較定理は用いない。
+
+二重被覆には $D_4$ と $A_1$ の特異軸が現れる。定理\ref{th:d4-resolution}で
+二軸の交点を含めて解消する。Van den Bergh \cite{vdb-flop} の傾斜束と
+Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
+原点での直既約成分の個数だけで非可換クレパント解消を判定する
+（定理\ref{th:d4-six}）。軸上の他の点での障害を消すには形式的な軸方向の微分を使う。
+系\ref{cor:d4-hms}はこの判定を全 wrapped HMS に適用する。
+命題\ref{prop:d4-section}では実三単体を使って切断を構成し、
+系\ref{cor:d4-gram}では二軸での射加群のファイバー次元による判定を与える。
+高階数の対象を含む生成系の実現と射の計算は残る。
+最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
 未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
 
@@ -345,6 +367,11 @@ $E$ を横断する二本の円錐曲線の和に退化させると $D_4$ 型の
 \input{sections/generators}
 \input{sections/comparison}
 \input{sections/fricke}
+\input{sections/d4-model}
+\input{sections/d4-theta}
+\input{sections/d4-torus}
+\input{sections/d4-section}
+\input{sections/d4-six}
 \input{sections/period}
 \bibliographystyle{alpha}
 \bibliography{references}

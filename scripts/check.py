@@ -488,6 +488,46 @@ def fricke_check():
     assert terms-top=={(3,2,0),(2,1,1),(2,0,0),(1,1,3),(1,0,2),(0,0,4)}
     assert {(i,j,k) for i,j,k in product(range(3),repeat=3) if i+j+k<3 and j-2*i-k==-2}=={(0,0,2),(1,0,0)}
 
+    # Nonzero curve degrees allowed by the punctured three-point constraint.
+    def classes(total):
+        return {(n,r) for n in range(1+sum(total)//2) for r in range(1+sum(total))
+                if n+r and all(x>=y for x,y in zip(total,(r,n+r,n-r)))}
+    assert classes((0,1,1)) == {(1,0)}
+    assert classes((1,1,1)) == {(1,0),(0,1)}
+    assert {d for d in classes((2,2,2)) if d[0]>=2} == {(2,0)}
+    # Symmetric torus; traces, inverse chart, branch polynomial and Fricke cubic.
+    values = [F(-3,2),F(-1),F(1,2),F(1),F(2)]
+    for x,a,c in product(values,repeat=3):
+        h,e,s = 1/(x*a*c),1/(a*c),x+c*(1+a)**2
+        P,z = e*(s*h-e),h*(a-1/a)
+        assert (P-2*h+z)/(2*h)==a and (P-2*h-z)/(2*h)==1/a
+        assert 1/(a*e)==c and e/h==x
+        assert z**2 == P*(P-4*h) == (s**2*e**2-4*s*e)*h**2+e**2*(-2*s*e+4)*h+e**4
+        H,E,Z = s**2*h,s*e,s**2*z
+        u,v = -E,E-H
+        w = (Z-u*v)/2-u-v
+        assert (u+v+w)**2+u*v*w == 0
+        r,t = e/h,h/e
+        assert (z/h)**2 == h*r*(s-r)*(h*r*(s-r)-4)
+        assert (z/e)**2 == e*(t*s-1)*(e*(t*s-1)-4*t)
+        for q1,q2 in product(values,repeat=2):
+            total=h*s*e-2*q1*h-q2*e**2
+            assert total**2-4*q1**2*h**2==(h*s*e-q2*e**2)*(h*s*e-q2*e**2-4*q1*h)
+    # Columns C, W, a, b, c. Rows are degrees on the two transverse resolutions.
+    specialize=[[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,1],[0,0,0,1,1],[0,0,1,1,0]]
+    assert abs(determinant(specialize))==2
+    vectors=[]
+    for j,rank in zip([None,2,3,1,0,4],[1,1,1,1,2,2]):
+        d4,arm3,arm1,arm2,a1=[row[j] if j is not None else 0 for row in specialize]
+        row=[rank-arm1-arm2-arm3-2*d4,arm1,arm2,arm3,d4,a1,rank-a1]
+        assert min(row)>=0
+        vectors.append(row)
+    assert abs(determinant([v[:-1] for v in vectors]))==2
+    gram=[[sum(x*y for x,y in zip(u,v)) for v in vectors] for u in vectors]
+    assert gram==[[2,0,0,1,2,2],[0,2,1,0,0,1],[0,1,2,0,0,1],
+                  [1,0,0,2,2,2],[2,0,0,2,5,4],[2,1,1,2,4,6]]
+    assert determinant(gram)==40
+
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Use Python without -O")
@@ -505,4 +545,4 @@ if __name__=="__main__":
     node_check()
     mckay_check()
     fricke_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40")
