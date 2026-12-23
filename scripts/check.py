@@ -731,7 +731,45 @@ def d4_modules_check():
             numerator=mm(adj(a),mm(left,changed))
             assert numerator==[[e*(h*s-e)*x for x in row] for row in right]
             assert mm(left,changed)==mm(a,right)
-    assert 2*F(41,39)**3<3
+    assert 2*F(40,39)**3 < 2*F(41,39)**3 < 3
+    # Check the numerical windows. These tests do not compute continuation maps.
+    for n in range(129):
+        d = F(n,2)
+        eta = 1/(16*(d+F(1,2)))   # bound for 2*pi*delta
+        m, M = d+F(1,4), d+F(3,8)
+        assert m/(1-eta) < M < (1-eta)*(d+F(1,2))
+        for gap in (F(1,5), F(1,101), F(1,10007)):
+            w = n
+            slope = w+gap
+            a = 1-gap/(100*slope)
+            eps = gap/10
+            L = 10*(slope+1)
+            cross = 1+slope*(1-a)/(L-slope)
+            assert a < 1 < cross and slope*a > w+5*eps
+            assert slope*(cross-a) == L*(cross-1)
+            # At a convex second bend every supporting line has intercept
+            # at most -slope*a in the unsmoothed limit.
+            for t in (F(0), F(1,3), F(1)):
+                assert slope*(cross-a) - cross*((1-t)*slope+t*L) <= -slope*a
+    # Count support branches independently of the dimension calculation.
+    # Entries encode twice the winding in each normal direction.
+    cap = 48
+    for signs in product((0,1),repeat=3):
+        counts = [0]*(cap+1)
+        for v in product(*(range(j,cap+1,2) for j in signs)):
+            if sum(v)<=cap:
+                counts[sum(v)] += 1+int(all(v))
+        total = 0
+        for n,count in enumerate(counts):
+            total += count
+            # Shift of the first orthant, then of its all-positive part.
+            def orthant(shift):
+                return comb((n-shift)//2+3,3) if n>=shift else 0
+            assert total == orthant(sum(signs))+orthant(6-sum(signs))
+            if not any(signs):
+                assert total == comb(n//2+3,3)+comb(n//2,3)
+        # A shift of 2 is one full turn, so the third difference is 2.
+        assert sum((1,-3,3,-1)[j]*sum(counts[:cap+1-2*j]) for j in range(4))==2
     vals=[F(-3,2),F(-1),F(0),F(1,2),F(2)]
     for h,s,e in product(vals,repeat=3):
         p=h*s-e
@@ -790,4 +828,4 @@ if __name__=="__main__":
     mckay_check()
     fricke_check()
     d4_modules_check()
-    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, compact dual sphere, slope bound, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings, N vertex and global three-term complex")
+    print("OK: 61 polygons, 30 semigroups, 126 ordered spectra, D6 and D5, elliptic model, blowups, Hori-Vafa coordinates and flops, canonical quadric charts, mixed and total periods through degree 18, three spheres, vertex charts, minors, cyclic words through length 14, Morse indices and disk elimination for three choices, chain sections, sphere probes, both determinants, divisor operations, marked quadrics, uv=qr^3, cone weights, node charts, eighth object tests, McKay charts, five-step modules, forbidden paths to length 30, D4 weights, contact degrees, 125 torus charts, double-cover blowup, Fricke, transverse degrees and Gram determinant 40, tube signs, eight half-winding characters, two rank-two blocks, axis syzygy, exterior algebra, numerical extension, mixed real ball, compact dual sphere, 129 slope windows, 8 filtered branch counts through 24, nine factorizations, syzygy maps, two twists, simultaneous branch changes, punctured splittings, N vertex and global three-term complex")
