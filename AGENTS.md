@@ -1,13 +1,13 @@
 # 研究リポジトリの作業指示
 
-2026-12-25 / v0.22
+2026-12-25 / v0.23
 
 ## 入口と正本
 
 - 全体の入口：[research-hub](https://github.com/uedakazushi/research-hub)。再開時に該当研究の概要、他研究との関係、再開先を確認する。
 - 最初に読む研究方針：`00_research_plan.md`。本AGENTS.mdと方針を短い必読入口とし、`01_research_notes.md`、原稿・検証記録は着手課題に必要な箇所だけ読む。入口に詳細todo・証明・計算を重複記載せず、全資料の通読を再開条件にしない。
 - 主たる公表用原稿：`papers/sl2-logcy-mirror.tex`。リポジトリ直下からの相対パスであり、本文のある主原稿とする。節のソースを別ファイルから読み込んでもよい。独立した別論文には内容を表す名前を付け、役割をREADMEと研究方針に記す。
-- 独立稿 `papers/conic-bundles.tex` は固有写像と円錐曲線束を扱う。`papers/sections/geometry.tex` と `papers/sections/preamble.tex` は共通なので変更後は両稿の組版と相互参照を検査する。
+- 主稿はトーラス上の円錐曲線束。楕円型は elliptic-logcy、二円錐曲線と Fricke 補集合は d4-logcy で扱う。
 - 本研究の現行ソース・入力・再現資産の正本はGitHubの `main`。研究以外の日常todoは別に管理する。
 
 共通原則の参照先は [CHATGPT_CUSTOM_INSTRUCTIONS.md](https://github.com/uedakazushi/research-hub/blob/main/CHATGPT_CUSTOM_INSTRUCTIONS.md)。実行に必要な規則は以下にも記載し、hubへ接続できない場合にも対象研究の既存資料に基づく作業と保存を進める。未確認のhub情報は推測しない。
