@@ -31,7 +31,8 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 さらにアフィン三次元空間の Fricke 曲面の補集合の Gross--Siebert 環を計算し、
 その解消上の完全圏を、二円錐曲線のミラーから一つの対象を殺して得る。
 シンプレクティック側でも指数三のハンドル一つによる商を得る。
-両方の商を対応させる問題を一つの余芯の像の台に帰着する。
+余芯の自己射環を巻き数ごとに計算し、平面の構造層の自己 Ext 環と同定する。
+実三球面と五つの球体を使って余芯の二項表示を決め、両方の商を対応させる。
 \end{abstract}
 
 \section{Introduction}
@@ -448,7 +449,7 @@ $[\C[s]\xrightarrow{s}\C[s]]$ 一個である
 格子上の移送群を決め、両ミラーの自己同値による作用を得る
 （定理\ref{th:d4-monodromy}、系\ref{cor:mirror-transport}）。
 
-分類稿 \cite[定理44.4, 44.11]{sl-intrinsic} と合わせると、周囲を指定せずに二つの同値を
+分類稿 \cite[定理44.4, 系44.15]{sl-intrinsic} と合わせると、周囲を指定せずに二つの同値を
 適用する条件が得られる（系\ref{cor:intrinsic-mirror}）。
 同じ一般ファイバー格子を持つ $\A^3$ の Fricke 補集合にも
 Gross--Siebert \cite{gs-intrinsic} の構成を適用する。
@@ -460,7 +461,17 @@ Gross--Siebert \cite{gs-intrinsic} の構成を適用する。
 一つだけ外れる。Ganatra--Pardon--Shende \cite[Proposition 11.2]{gps} の
 局所化を適用すると、Fricke 補集合そのものの wrapped 深谷圏も
 一つの余芯で割って得られる（定理\ref{th:fricke-handle}）。
-二つの核を一致させるための台の条件（系\ref{cor:fricke-support}）は未解決である。
+実余芯の切り口を二球面として表示し、底の偏角に沿う移送を二根を結ぶ弧で追う。
+これによる弦数の上界と重み付きの双対性から自己射環を決定し
+（定理\ref{th:fricke-self}）、$e$ を逆にした商の同値を得る。
+平面の構造層に当たる二つの射影分解を求めると、自己射環だけでは固定した同値での台を
+決められないことも分かる。そこで傾斜生成元との混合射の次数を調べる
+（系\ref{cor:fricke-amplitude}）。
+最後に消滅路の移送を選び、実三球面と五つの球体への射から
+原点で完備化した極小複体の項と向きを決める。
+これにより余芯の像はシフトを除き平面の構造層になる
+（定理\ref{th:fricke-five-hms}）。この対応が、既存の局所化定理に加えて
+二つの商を比較するために必要な部分である。
 
 未査読の分類稿 \cite{sl,sl-intrinsic} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
@@ -506,6 +517,11 @@ Gross--Siebert \cite{gs-intrinsic} の構成を適用する。
 \input{sections/intrinsic-mirror}
 \input{sections/fricke-theta}
 \input{sections/fricke-localization}
+\input{sections/fricke-real}
+\input{sections/fricke-kernel}
+\input{sections/fricke-self}
+\input{sections/fricke-route}
+\input{sections/fricke-mixed}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

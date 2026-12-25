@@ -638,6 +638,14 @@ def d4_modules_check():
         zp_ideal=[[0,e*d],[p,0]]
         assert mm(ze,re)==mm(re,z)
         assert mm(zp_ideal,rp)==mm(rp,z)
+        # Fricke plane.  Cokernel basis u,v is 1,b at s=0.
+        assert abs(determinant(re+rp))==s*s
+        if s==0:
+            ev=[[1,0,-1,0],[0,1,0,1]]
+            z_plane=[[0,e*(e*e+4*h)],[e,0]]
+            z_target=[row+[0,0] for row in ze]+[[0,0]+row for row in zp_ideal]
+            assert mm(ev,re+rp)==[[0]*4,[0]*4]
+            assert mm(ev,z_target)==mm(z_plane,ev)
         first=[[0]*4 for _ in range(2)]+[[-x for x in r] for r in re]+rp+[[0]*4 for _ in range(2)]+f
         one=[[1,0],[0,-e],[0,h],[0,0]]
         qe=[[0,s*d],[0,0],[1,0],[0,-1]]
@@ -878,7 +886,41 @@ def marked_fricke_check():
             assert a2!=0 and -c*a2/2+2*c+eps*value==0
     print("OK: D5 index, 21 walls, four contact bounds, both charts, kernel and 51 critical pencils")
 
+def fricke_cocore_check():
+    # Weight n is minus winding. Compare endpoint and circle counts
+    # with the two A-bases in weights (0,1), (2,3).
+    def coeff(n):
+        return 0 if n<0 else 1+n//2
+    for n in range(129):
+        assert coeff(n)+coeff(n-1)==n+1
+        assert coeff(n-2)+coeff(n-3)==max(0,n-1)
+    # C^2=m^2-1. Critical values other than the two vertices.
+    for m in map(F,range(6,65)):
+        c2=m*m-1
+        for a in (m+2,m-2):
+            r=c2/a
+            assert 2*m-r-c2/r == -3/a
+            assert (1<r and (r*r<c2)==(a>m))
+        for x,y,u in product([F(0),F(1,2),F(-2)],repeat=3):
+            if not u:
+                continue
+            c=m+u
+            t=((x*x+y*y)*c+2*(x*x-y*y)+c*c-1)/(1-c/m)
+            v=-t/m-u-x*x-y*y-2*m
+            assert u*v==c2+(m+2)*x*x+(m-2)*y*y
+            assert (u+v)**2-(u-v)**2==4*u*v
+            assert -t/m==x*x+y*y+u+v+2*m
+    # At s=0, verify the kernel map also on the conductor and the origin.
+    for h,e in product(range(-4,5),repeat=2):
+        b2=4*h+e*e
+        assert e*e*b2==(-e*e)*(-e*e-4*h)
+        for s in range(-3,4):
+            assert abs(determinant([[1,s,0,0],[0,0,0,1],
+                                    [1,0,0,0],[0,0,s,-1]]))==s*s
+    print("OK: Fricke cone determinant, normalization, 129 weights, 59 real parameters")
+
 if __name__=="__main__":
+    fricke_cocore_check()
     marked_fricke_check()
     if not __debug__:
         raise SystemExit("Use Python without -O")
