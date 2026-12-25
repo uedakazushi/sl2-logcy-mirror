@@ -810,7 +810,76 @@ def d4_modules_check():
             assert matrix(plus,h,s,h*s)==[[c,c*r],[c*r,c*r*r]]
             assert adj(matrix(plus,h,s,h*s))==[[c*r*r,-c*r],[-c*r,c]]
 
+def marked_fricke_check():
+    # Coordinates (a,d,c3,c4,c5) for the b=0 representative. The two
+    # component degrees give c1=a-d and c2=a-2d-c3-c4-c5.
+    def coordinates(a,d,c3,c4,c5):
+        return (a,)+(tuple(a-d-c for c in (a-2*d-c3-c4-c5,c3,c4,c5)))
+    basis=[coordinates(*(int(i==j) for j in range(5))) for i in range(5)]
+    assert abs(determinant(basis))==2 and all(sum(b)%2==0 for b in basis)
+    # A hyperplane is counted up to sign.
+    def root(a,d,coeffs):
+        c=[coeffs.get(j,0) for j in range(1,6)]
+        assert d+c[0]==2*d+sum(c[1:])==a
+        v=coordinates(a,d,*c[2:])
+        return max(v,tuple(-x for x in v))
+    walls={root(2,3,{i:-1 for i in range(1,6)})}
+    for i,j in combinations(range(2,6),2):
+        walls.add(root(0,0,{i:1,j:-1}))
+        walls.add(root(0,1,{1:-1,i:-1,j:-1}))
+    for i in range(2,6):
+        walls.add(root(1,1,{i:-1}))
+        walls.add(root(1,2,{j:-1 for j in range(1,6) if j!=i}))
+    # 2e0 represents ((1,-1),0), or ((2,0),h).
+    assert walls=={(2,0,0,0,0)} | {
+        tuple(int(k==i)+sign*int(k==j) for k in range(5))
+        for i,j in combinations(range(5),2) for sign in (-1,1)}
+    assert len(walls)==21
+    # Contact identity and effectiveness. Bounds follow from r<=I2,
+    # t<=I3 and 3n-r-t<=I1. Exclude the constant term here.
+    def effective(I):
+        m,a,b=I[1:]
+        return {(n,r,t) for n in range((m+a+b)//3+1)
+                for r in range(3*n-m-b,a+1) for t in range(3*n-m-r,b+1)
+                if n-r>=0 and 2*n-r-t>=0 and n-r-t<=I[0] and (n,r,t)!=(0,0,0)}
+    assert effective((1,1,0,0))=={(0,-1,0),(0,0,-1)}
+    assert effective((0,0,1,1))=={(0,-1,1)}
+    assert effective((2,0,0,0))==set()
+    assert {v for v in effective((1,1,1,1)) if v[0]>0}=={(1,1,1)}
+    # Polynomial identities of multidegree at most four in each variable.
+    grid=range(-2,3)
+    def double(h,s,e,z):
+        P=e*(s*h-e)
+        return z*z-P*(P-4*h)
+    for s,x,y,w in product(grid,repeat=4):
+        h=x+y
+        a=s*x*y-2*w
+        assert double(h,s,s*x,s*a)==4*s*s*(w*w-(s*w-x-y)*x*y)
+        assert double(h,s,s*x,s*a)==s*s*(a*a-x*(h-x)*(s*s*x*(h-x)-4*h))
+        e,t,b,h=x,s,w,y
+        assert double(h,e*t,e,e*b)==e*e*(b*b-(t*h-1)*(e*e*(t*h-1)-4*h))
+        assert double(F(b*b-e*e,4),0,e,e*b)==0
+    # Move the critical point to infinity using f=abc+a^2+b^2+c^2-1.
+    # At epsilon=0 the critical values are -1 (once), 3 (four times).
+    # At c=+-2 there are two points each, with t=3/(1-epsilon*c).
+    # At a=b=0 the two remaining roots are parametrized by q and 1/q.
+    for j in range(4,55):
+        q=F(1,j)
+        eps=2*q/(1+q*q)
+        for c in (q,1/q):
+            assert 2*c-eps*(c*c+1)==0 and c*c!=4
+            value=(c*c-1)/(1-eps*c)
+            assert value==-(1+c*c)
+            assert eps*eps*value==-4*c*c/(1+c*c)
+        for c in (-2,2):
+            value=3/(1-eps*c)
+            # b=-(c/2) a, so ab+2c+eps*t=0 fixes a^2.
+            a2=4+2*eps*value/c
+            assert a2!=0 and -c*a2/2+2*c+eps*value==0
+    print("OK: D5 index, 21 walls, four contact bounds, both charts, kernel and 51 critical pencils")
+
 if __name__=="__main__":
+    marked_fricke_check()
     if not __debug__:
         raise SystemExit("Use Python without -O")
     for a in range(1,31):

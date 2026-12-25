@@ -27,6 +27,11 @@ $y^2=x(x-p)^2+(pqx)^2$ の射影閉包のクレパント解消上の完全圏と
 自己準同型環の深さを決める。これにより大領域の一次自己射の消滅を示し、
 四小領域と一大領域に混合実形から作る拡大を加えて全圏の同値を得る。
 両大領域への射加群を、二重被覆の対合を用いて大域的な行列で記述する。
+二本の円錐曲線に順序を付け、周期を保つ移送が対の同型に由来することを示す。
+さらにアフィン三次元空間の Fricke 曲面の補集合の Gross--Siebert 環を計算し、
+その解消上の完全圏を、二円錐曲線のミラーから一つの対象を殺して得る。
+シンプレクティック側でも指数三のハンドル一つによる商を得る。
+両方の商を対応させる問題を一つの余芯の像の台に帰着する。
 \end{abstract}
 
 \section{Introduction}
@@ -435,8 +440,29 @@ $[\C[s]\xrightarrow{s}\C[s]]$ 一個である
 この複体の両微分を中心全体で明示する。完備局所では一次自己射の消滅から
 基底変換を求め、大域的には切断からの射に $Z_+$ が現れることと反射性を使う。
 
-最後に楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
-未査読の分類稿 \cite{sl} は対象の選択、網羅性とモジュライの説明に使う。
+さらに楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
+二円錐曲線の族でも大域復元ができる。交線の一般化 Jacobian を使うと、
+標識付きパラメータ空間は五次元トーラスから二十一の部分トーラスを除いたものになり、
+平行移送による Lutz の問題 \cite[Conjecture 1.1]{lutz} をこの順序付きの族内で解ける
+（定理\ref{th:d4-marked-open}、\ref{th:d4-transport-torelli}）。
+格子上の移送群を決め、両ミラーの自己同値による作用を得る
+（定理\ref{th:d4-monodromy}、系\ref{cor:mirror-transport}）。
+
+分類稿 \cite[定理44.4, 44.11]{sl-intrinsic} と合わせると、周囲を指定せずに二つの同値を
+適用する条件が得られる（系\ref{cor:intrinsic-mirror}）。
+同じ一般ファイバー格子を持つ $\A^3$ の Fricke 補集合にも
+Gross--Siebert \cite{gs-intrinsic} の構成を適用する。
+定理\ref{th:fricke-five-theta}で三つの積を求め、
+定理\ref{th:fricke-localization}で二重被覆の解消の順序を替えることにより、
+新しいミラー候補が一枚の平面を除いて得られることを示す。
+完全圏での局所化には \cite{vdb-flop,iw-bo} を使う。
+他方で単元射の臨界点の一つを無限遠に送ると、指数三の Weinstein ハンドルが
+一つだけ外れる。Ganatra--Pardon--Shende \cite[Proposition 11.2]{gps} の
+局所化を適用すると、Fricke 補集合そのものの wrapped 深谷圏も
+一つの余芯で割って得られる（定理\ref{th:fricke-handle}）。
+二つの核を一致させるための台の条件（系\ref{cor:fricke-support}）は未解決である。
+
+未査読の分類稿 \cite{sl,sl-intrinsic} は対象の選択、網羅性とモジュライの説明に使う。
 個々の方程式についての証明は分類の完成に依存しない。
 
 \setcounter{tocdepth}{1}
@@ -476,6 +502,10 @@ $[\C[s]\xrightarrow{s}\C[s]]$ 一個である
 \input{sections/d4-modifying}
 \input{sections/d4-global}
 \input{sections/period}
+\input{sections/d4-marked}
+\input{sections/intrinsic-mirror}
+\input{sections/fricke-theta}
+\input{sections/fricke-localization}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
